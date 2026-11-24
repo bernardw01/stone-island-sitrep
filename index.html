@@ -160,13 +160,6 @@
 <div class="feed" id="feed"></div>
 <p class="legend">Rating is <code>source reliability</code> (A to F) followed by <code>information credibility</code> (1 to 6), the Admiralty scale used in intelligence reporting. Claude assigned each rating from the outlet type and whether other sources confirm the item. Previews are short summaries in Claude's words, not excerpts. Open the source for the full story.</p>
 </section>
-<section id="coverage">
-<h2><span class="no">06</span>Collection status</h2>
-<div class="tablewrap"><table>
-<thead><tr><th>Source</th><th>Status</th><th>Items</th></tr></thead>
-<tbody id="cov"></tbody>
-</table></div>
-</section>
 <footer>
 <div><a href="/terms.html">Terms of use</a> &middot; <a href="/">Latest report</a></div>
 <div>SITREP 002, compiled by Claude from open sources at 241555R NOV 26. Refreshed twice daily, about 7:15 AM and 5:15 PM Eastern. Earlier versions are linked at the top of the page.</div>
@@ -378,19 +371,6 @@ var TIMELINE = [
 { t: "24 NOV", x: "Sanford gauge reaches major flood stage at 8.0 ft. Water and sewer shut off on the island. Homes surrounded and boats in regular use.", id: "nws-1124" },
 { t: "24 NOV PM", x: "Gauge reads 8.13 ft at 2:30 PM. NWS holds its outlook: crest near 8.4 ft Wednesday evening, steady through the weekend. Record crest upstream at Lake Harney still moving down the river.", id: "nws-1124b", now: true }
 ];
-var COVERAGE = [
-{ src: "WESH 2", st: "Collected", cls: "st-ok", match: "WESH 2" },
-{ src: "WFTV 9", st: "Collected", cls: "st-ok", match: "WFTV 9" },
-{ src: "News 6", st: "Collected", cls: "st-ok", match: "News 6" },
-{ src: "Spectrum 13", st: "Collected", cls: "st-ok", match: "Spectrum 13" },
-{ src: "FOX 35", st: "Collected through Yahoo syndication. Direct site not yet pulled.", cls: "st-ok", match: "FOX 35" },
-{ src: "Orlando Sentinel", st: "No Stone Island coverage found in search. Site may need a direct visit.", cls: "st-gap", count: 0 },
-{ src: "NWS Melbourne", st: "Collected through republished bulletins and gauge trackers. Official live gauge page could not be pulled.", cls: "st-gap", match: "NWS" },
-{ src: "Volusia County Emergency Management", st: "Reached only through its Instagram posts and sandbag page. Main site not yet pulled.", cls: "st-gap", count: 0 },
-{ src: "Facebook", st: "One post sampled from Stone Island Estates Community Page. Other groups not yet chosen.", cls: "st-gap", match: "Facebook" },
-{ src: "Instagram", st: "Signed in as bernard.l.williams. Searched flood tags and scanned the home feed. Public and official posts added. No posts from friends were identified.", cls: "st-gap", match: "Instagram" },
-{ src: "Email (Jane Rourke / SIHOA)", st: "Searched info@godeap.io. Jane forwards Stone Island HOA notices relaying county updates. The flood-related ones from Nov 4 to Nov 24 are added. Social and event emails left out.", cls: "st-ok", match: "Email (SIHOA)" },
-];
 var state = { outlet: "ALL", topic: "ALL", q: "", sort: "new", unreadOnly: false, allOpen: false, open: {}, read: {} };
 try { var saved = localStorage.getItem("si-sitrep-read"); if (saved) state.read = JSON.parse(saved) || {}; } catch (e) {}
 function persist() { try { localStorage.setItem("si-sitrep-read", JSON.stringify(state.read)); } catch (e) {} }
@@ -472,12 +452,6 @@ return '<article class="item' + (isOpen ? ' open' : '') + (rd ? ' read' : '') + 
 '<button type="button" class="btn" data-act="read">' + (rd ? "Mark unread" : "Mark read") + '</button></div></article>';
 }).join("");
 }
-function renderCoverage() {
-document.getElementById("cov").innerHTML = COVERAGE.map(function (c) {
-var n = typeof c.count === "number" ? c.count : ITEMS.filter(function (i) { return i.outlet === c.match; }).length;
-return '<tr><td>' + esc(c.src) + '</td><td class="' + c.cls + '">' + esc(c.st) + '</td><td class="n">' + n + '</td></tr>';
-}).join("");
-}
 document.getElementById("feed").addEventListener("click", function (e) {
 var b = e.target.closest("button[data-act]"); if (!b) return;
 var card = b.closest(".item"), id = card.getAttribute("data-id");
@@ -493,7 +467,7 @@ document.getElementById("reset").addEventListener("click", function () {
 state.outlet = "ALL"; state.topic = "ALL"; state.q = ""; state.unreadOnly = false; state.allOpen = false; state.open = {};
 document.getElementById("q").value = ""; document.getElementById("exp").textContent = "Expand all"; syncChips(); renderFeed();
 });
-renderTiles(); renderTimeline(); renderChips(); syncChips(); renderFeed(); renderCoverage();
+renderTiles(); renderTimeline(); renderChips(); syncChips(); renderFeed();
 })();
 </script>
 <script>

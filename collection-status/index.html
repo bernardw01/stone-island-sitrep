@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Collection status</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="banner">INTERNAL // COLLECTION STATUS</div>
+<div class="wrap">
+<section id="coverage">
+<h2>Collection status</h2>
+<p class="srcline">Internal working page, not linked from the report. Item counts are read live from the current report.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Source</th><th>Status</th><th>Items</th></tr></thead>
+<tbody id="cov"><tr><td colspan="3">Loading</td></tr></tbody>
+</table></div>
+</section>
+</div>
+<script>
+var COVERAGE = [
+{ src: "WESH 2", st: "Collected", cls: "st-ok", match: "WESH 2" },
+{ src: "WFTV 9", st: "Collected", cls: "st-ok", match: "WFTV 9" },
+{ src: "News 6", st: "Collected", cls: "st-ok", match: "News 6" },
+{ src: "Spectrum 13", st: "Collected", cls: "st-ok", match: "Spectrum 13" },
+{ src: "FOX 35", st: "Collected through Yahoo syndication. Direct site not yet pulled.", cls: "st-ok", match: "FOX 35" },
+{ src: "Orlando Sentinel", st: "No Stone Island coverage found in search. Site may need a direct visit.", cls: "st-gap", count: 0 },
+{ src: "NWS Melbourne", st: "Collected through republished bulletins and gauge trackers. Official live gauge page could not be pulled.", cls: "st-gap", match: "NWS" },
+{ src: "Volusia County Emergency Management", st: "Reached only through its Instagram posts and sandbag page. Main site not yet pulled.", cls: "st-gap", count: 0 },
+{ src: "Facebook", st: "One post sampled from Stone Island Estates Community Page. Other groups not yet chosen.", cls: "st-gap", match: "Facebook" },
+{ src: "Instagram", st: "Signed in as bernard.l.williams. Searched flood tags and scanned the home feed. Public and official posts added. No posts from friends were identified.", cls: "st-gap", match: "Instagram" },
+{ src: "Email (Jane Rourke / SIHOA)", st: "Searched info@godeap.io. Jane forwards Stone Island HOA notices relaying county updates. The flood-related ones from Nov 4 to Nov 24 are added. Social and event emails left out.", cls: "st-ok", match: "Email (SIHOA)" },
+];
+function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+function render(txt) {
+document.getElementById("cov").innerHTML = COVERAGE.map(function (c) {
+var n = "n/a";
+if (typeof c.count === "number") n = c.count;
+else if (txt !== null) n = (txt.split('outlet: "' + c.match + '"').length - 1);
+return '<tr><td>' + esc(c.src) + '</td><td class="' + c.cls + '">' + esc(c.st) + '</td><td class="n">' + n + '</td></tr>';
+}).join("");
+}
+fetch("/", { cache: "no-store" }).then(function (r) { return r.text(); }).then(render, function () { render(null); });
+</script>
+</body>
+</html>
