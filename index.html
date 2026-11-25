@@ -150,7 +150,7 @@
 </section>
 <section id="timeline">
 <h2><span class="no">04</span>Event timeline</h2>
-<ol class="timeline" id="tl"></ol>
+<div id="tl"></div>
 </section>
 <section id="feed-sec">
 <h2><span class="no">05</span>Source feed</h2>
@@ -160,13 +160,13 @@
 <div class="row"><span class="lab">Topic</span><span id="topics" class="row"></span></div>
 <div class="row"><span class="lab">Order</span>
 <select id="sort" aria-label="Sort order"><option value="new">Newest first</option><option value="old">Oldest first</option></select>
-<button class="chip" id="exp" type="button">Expand all</button>
 <button class="chip" id="unread" type="button" aria-pressed="false">Unread only</button>
 <button class="chip" id="reset" type="button">Reset filters</button>
 </div>
 </div>
-<div class="feed" id="feed"></div>
-<p class="legend">Rating is <code>source reliability</code> (A to F) followed by <code>information credibility</code> (1 to 6), the Admiralty scale used in intelligence reporting. Claude assigned each rating from the outlet type and whether other sources confirm the item. Previews are short summaries in Claude's words, not excerpts. Open the source for the full story.</p>
+<div class="cardgrid" id="feed"></div>
+<dialog class="modal" id="modal" aria-labelledby="mtitle"><div class="mbar"><span>Source detail</span><button type="button" class="btn" data-act="close">Close</button></div><div class="mbody" id="mcontent"></div></dialog>
+<p class="legend">Rating is <code>source reliability</code> (A to F) followed by <code>information credibility</code> (1 to 6), the Admiralty scale used in intelligence reporting. Claude assigned each rating from the outlet type and whether other sources confirm the item. Select View on a card for the full summary, Claude's assessment and a link to the original source. Summaries are in Claude's words, not excerpts.</p>
 </section>
 <footer>
 <div><a href="/terms.html">Terms of use</a> &middot; <a href="/">Latest report</a></div>
@@ -619,10 +619,35 @@ document.getElementById("feed-sec").scrollIntoView({ behavior: "smooth", block: 
 });
 }
 function renderTimeline() {
-document.getElementById("tl").innerHTML = TIMELINE.map(function (e) {
+var yr = 2000 + (parseInt((document.getElementById("dtg").textContent.match(/(\d{2})\s*$/) || [0, "26"])[1], 10) || 26);
+var DAY = 86400000;
+function dateOf(e) {
+var m = /^(\d{1,2})\s+([A-Z]{3})/.exec(e.t);
+if (m && MON.indexOf(m[2]) > -1) return new Date(Date.UTC(yr, MON.indexOf(m[2]), parseInt(m[1], 10)));
+var it = byId(e.id);
+if (it) { var p = it.ts.slice(0, 10).split("-"); return new Date(Date.UTC(+p[0], +p[1] - 1, +p[2])); }
+return null;
+}
+function fmt(d) { return d.getUTCDate() + " " + MON[d.getUTCMonth()]; }
+var groups = [], lastKey = null;
+TIMELINE.slice().reverse().forEach(function (e) {
+var d = dateOf(e), key = lastKey, mon = null;
+if (d) { mon = new Date(d.getTime() - ((d.getUTCDay() + 6) % 7) * DAY); key = mon.getTime(); }
+if (key === null) key = 0;
+if (!groups.length || groups[groups.length - 1].key !== key) groups.push({ key: key, mon: mon || (groups.length ? groups[groups.length - 1].mon : null), rows: [] });
+groups[groups.length - 1].rows.push(e);
+lastKey = key;
+});
+document.getElementById("tl").innerHTML = groups.map(function (g, gi) {
+var start = g.mon, end = start ? new Date(start.getTime() + 6 * DAY) : null;
+var head = '<div class="wkhead"><span>Week of ' + (start ? esc(fmt(start)) : "") + '</span>' +
+(start ? '<span class="wkrange">' + esc(fmt(start) + " to " + fmt(end) + " " + end.getUTCFullYear()) + '</span>' : '') +
+'<span class="wkn">' + (gi === 0 ? "LATEST WEEK // " : "") + g.rows.length + (g.rows.length === 1 ? " event" : " events") + '</span></div>';
+return '<section class="tlweek">' + head + '<ol class="timeline">' + g.rows.map(function (e) {
 var it = byId(e.id);
 return '<li' + (e.now ? ' class="now"' : '') + '><span class="t">' + esc(e.t) + '</span><span class="x">' + esc(e.x) +
 (it && it.url ? ' <a href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer">[source ' + esc(it.outlet) + ']</a>' : '') + '</span></li>';
+}).join("") + '</ol></section>';
 }).join("");
 }
 function renderChips() {
@@ -654,37 +679,53 @@ function renderFeed() {
 var list = ITEMS.filter(matches).sort(function (a, b) { return state.sort === "new" ? (a.ts < b.ts ? 1 : -1) : (a.ts > b.ts ? 1 : -1); });
 document.getElementById("count").textContent = "Showing " + list.length + " of " + ITEMS.length;
 var feed = document.getElementById("feed");
-if (!list.length) { feed.innerHTML = '<div class="empty">No sources match these filters. Reset filters to see everything.</div>'; return; }
+if (!list.length) { feed.innerHTML = '<div class="empty" style="grid-column: 1 / -1">No sources match these filters. Reset filters to see everything.</div>'; return; }
 feed.innerHTML = list.map(function (it) {
-var isOpen = state.allOpen || state.open[it.id];
 var rd = state.read[it.id];
-var topics = it.tags.map(function (t) { return '<span class="badge alt">' + esc(TOPIC_LABEL[t]) + '</span>'; }).join("");
-var link = it.url ? '<a class="btn primary" href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer">Open source</a>' : '<span class="btn" aria-disabled="true">No public link</span>';
-var title = it.url ? '<a href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer">' + esc(it.title) + '</a>' : esc(it.title);
-return '<article class="item' + (isOpen ? ' open' : '') + (rd ? ' read' : '') + '" data-id="' + it.id + '">' +
-'<div class="top"><span class="badge">' + esc(it.outlet) + '</span><span>' + esc(dtg(it)) + '</span>' +
-'<span class="rating" title="Source reliability A to F, information credibility 1 to 6">' + esc(it.rating) + '</span>' + topics + '</div>' +
-'<h3>' + title + '</h3>' + (IMG[it.id] ? '<img class="thumb" loading="lazy" referrerpolicy="no-referrer" src="' + IMG[it.id] + '" alt="Share image from ' + esc(it.outlet) + ' article: ' + esc(it.title) + '">' + '<div class="thumb-cap">SHARE IMAGE // ' + esc(it.outlet) + '</div>' : '') + '<p class="sum">' + esc(it.sum) + '</p>' +
-'<div class="more"><b>Assessment</b>' + esc(it.rel) + '</div>' +
-'<div class="acts">' + link +
-'<button type="button" class="btn" data-act="more" aria-expanded="' + (isOpen ? "true" : "false") + '">' + (isOpen ? "Hide assessment" : "Show assessment") + '</button>' +
-'<button type="button" class="btn" data-act="read">' + (rd ? "Mark unread" : "Mark read") + '</button></div></article>';
+var img = IMG[it.id] ? '<img loading="lazy" referrerpolicy="no-referrer" src="' + IMG[it.id] + '" alt="Share image from ' + esc(it.outlet) + ' article" onerror="this.remove()">' : '';
+return '<article class="card' + (rd ? ' read' : '') + '" data-id="' + it.id + '">' +
+'<div class="media" data-act="view"><span class="ph">' + esc(it.outlet) + '</span>' + img + '</div>' +
+'<div class="body"><div class="top"><span class="badge">' + esc(it.outlet) + '</span><span>' + esc(dtg(it)) + '</span>' +
+'<span class="rating" title="Source reliability A to F, information credibility 1 to 6">' + esc(it.rating) + '</span></div>' +
+'<h3 data-act="view">' + esc(it.title) + '</h3>' +
+'<button type="button" class="btn primary view" data-act="view" aria-label="View details: ' + esc(it.title) + '">View</button></div></article>';
 }).join("");
 }
+var modal = document.getElementById("modal"), modalId = null;
+function openModal(id) {
+var it = byId(id); if (!it) return;
+modalId = id;
+var rd = state.read[id];
+var topics = it.tags.map(function (t) { return '<span class="badge alt">' + esc(TOPIC_LABEL[t]) + '</span>'; }).join("");
+var link = it.url ? '<a class="btn primary" href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer">Open original source</a>' : '<span class="btn" aria-disabled="true">No public link</span>';
+var img = IMG[it.id] ? '<img class="mimg" referrerpolicy="no-referrer" src="' + IMG[it.id] + '" alt="Share image from ' + esc(it.outlet) + ' article" onerror="this.remove()">' : '';
+document.getElementById("mcontent").innerHTML =
+'<div class="mtop"><span class="badge">' + esc(it.outlet) + '</span><span>' + esc(dtg(it)) + '</span>' +
+'<span class="rating" title="Source reliability A to F, information credibility 1 to 6">' + esc(it.rating) + '</span>' + topics + '</div>' +
+'<h3 id="mtitle">' + esc(it.title) + '</h3>' + img +
+'<p class="sum">' + esc(it.sum) + '</p>' +
+'<div class="assess"><b>Assessment</b>' + esc(it.rel) + '</div>' +
+'<div class="acts">' + link + '<button type="button" class="btn" data-act="read">' + (rd ? "Mark unread" : "Mark read") + '</button></div>';
+if (modal.showModal) { if (!modal.open) modal.showModal(); } else { modal.setAttribute("open", ""); }
+modal.scrollTop = 0;
+}
 document.getElementById("feed").addEventListener("click", function (e) {
-var b = e.target.closest("button[data-act]"); if (!b) return;
-var card = b.closest(".item"), id = card.getAttribute("data-id");
-if (b.getAttribute("data-act") === "more") { state.open[id] = !(state.allOpen || state.open[id]); state.allOpen = false; }
-if (b.getAttribute("data-act") === "read") { state.read[id] = !state.read[id]; persist(); }
+var el = e.target.closest('[data-act="view"]'); if (!el) return;
+var card = el.closest(".card"); if (card) openModal(card.getAttribute("data-id"));
+});
+modal.addEventListener("click", function (e) {
+if (e.target === modal || e.target.closest('[data-act="close"]')) { modal.close ? modal.close() : modal.removeAttribute("open"); return; }
+var b = e.target.closest('[data-act="read"]'); if (!b || !modalId) return;
+state.read[modalId] = !state.read[modalId]; persist();
+b.textContent = state.read[modalId] ? "Mark unread" : "Mark read";
 renderFeed();
 });
 document.getElementById("q").addEventListener("input", function (e) { state.q = e.target.value.trim(); renderFeed(); });
 document.getElementById("sort").addEventListener("change", function (e) { state.sort = e.target.value; renderFeed(); });
-document.getElementById("exp").addEventListener("click", function (e) { state.allOpen = !state.allOpen; if (!state.allOpen) state.open = {}; e.target.textContent = state.allOpen ? "Collapse all" : "Expand all"; renderFeed(); });
 document.getElementById("unread").addEventListener("click", function () { state.unreadOnly = !state.unreadOnly; syncChips(); renderFeed(); });
 document.getElementById("reset").addEventListener("click", function () {
-state.outlet = "ALL"; state.topic = "ALL"; state.q = ""; state.unreadOnly = false; state.allOpen = false; state.open = {};
-document.getElementById("q").value = ""; document.getElementById("exp").textContent = "Expand all"; syncChips(); renderFeed();
+state.outlet = "ALL"; state.topic = "ALL"; state.q = ""; state.unreadOnly = false;
+document.getElementById("q").value = ""; syncChips(); renderFeed();
 });
 renderTiles(); renderTimeline(); renderChips(); syncChips(); renderFeed();
 })();
