@@ -167,11 +167,11 @@
 </div>
 <div class="cardgrid" id="feed"></div>
 <dialog class="modal" id="modal" aria-labelledby="mtitle"><div class="mbar"><span>Source detail</span><button type="button" class="btn" data-act="close">Close</button></div><div class="mbody" id="mcontent"></div></dialog>
-<p class="legend">Rating is <code>source reliability</code> (A to F) followed by <code>information credibility</code> (1 to 6), the Admiralty scale used in intelligence reporting. Claude assigned each rating from the outlet type and whether other sources confirm the item. Select View on a card for the full summary, Claude's assessment and a link to the original source. Summaries are in Claude's words, not excerpts.</p>
+<p class="legend">Rating is <code>source reliability</code> (A to F) followed by <code>information credibility</code> (1 to 6), the Admiralty scale used in intelligence reporting. Automation (AI) assigned each rating from the outlet type and whether other sources confirm the item. Select View on a card for the full summary, the automated assessment and a link to the original source. Summaries are AI-written paraphrases, not excerpts.</p>
 </section>
 <footer>
 <div><a href="/terms.html">Terms of use</a> &middot; <a href="/">Latest report</a></div>
-<div>SITREP 010, compiled by Claude from open sources at 251646R NOV 26. Sources checked this run: A NOAA gauge SNFF1 and the four nearby gauges, checked through the NOAA National Water Prediction Service data feed (forecast issued 2:04 PM ET 25 NOV, crest 8.7 ft, unchanged since SITREP 009 and re-checked at 4:46 PM). The gauge web page itself is script-driven and was not separately read. B NWS Melbourne, checked: the 2:28 PM Flood Warning for Sanford and the 2:29 PM forecast discussion (unchanged since the last report). C WESH 2, WFTV 9, News 6 and FOX 35, checked from their front pages (new items from WFTV only; the News 6 live-updates page was not separately read); Spectrum News 13, checked, nothing new for Stone Island; Orlando Sentinel, read through its Instagram account only (nothing new on flooding) because the website blocks automated access; Daytona Beach News-Journal, gap (blocks automated access, and NewsAPI returned nothing from it). D Volusia County news releases and Instagram, checked, nothing new since the cleanup and FEMA notices; City of Deltona, Seminole County and Florida Division of Emergency Management, checked, nothing new on Stone Island found; FEMA, checked through the OpenFEMA data feed (declaration 4956 does not include Volusia), while the FEMA website itself and DisasterAssistance.gov were not opened (gap). E CFDR flood tracker, checked; St. Johns River Water Management District, gap (site blocks automated access). F Gmail, checked: nothing new from the HOA or the county since the stop-use notice already reported, and the other messages are older HOA forwards already covered. G Facebook, checked (Stone Island Estates group, Volusia Sheriff's Office page); the County of Volusia Facebook page opened but its posts were not readable, gap; Instagram, checked (Volusia Sheriff, Orlando Sentinel, NWS Melbourne and County of Volusia accounts, nothing new on flooding beyond what is already reported). H NewsAPI, checked: the index lags about a day (newest article 24 Nov 3:07 PM ET) and returned nothing new for Stone Island. Refreshed twice daily, about 7:15 AM and 5:15 PM Eastern. Earlier versions are linked at the top of the page.</div>
+<div>SITREP 010, compiled with AI assistance from open sources at 251646R NOV 26. Refreshed twice daily, about 7:15 AM and 5:15 PM Eastern. Earlier versions are linked at the top of the page.</div>
 <div>Conditions change quickly. For emergencies call 911. For shelter, utility and sandbag information use Volusia County Emergency Management.</div>
 </footer>
 </div>
@@ -677,7 +677,7 @@ lastKey = key;
 });
 document.getElementById("tl").innerHTML = groups.map(function (g, gi) {
 var start = g.mon, end = start ? new Date(start.getTime() + 6 * DAY) : null;
-var head = '<div class="wkhead"><span>Week of ' + (start ? esc(fmt(start)) : "") + '</span>' +
+var head = '<div class="wkhead" role="button" tabindex="0" aria-expanded="true"><span class="wktog" aria-hidden="true">&minus;</span><span>Week of ' + (start ? esc(fmt(start)) : "") + '</span>' +
 (start ? '<span class="wkrange">' + esc(fmt(start) + " to " + fmt(end) + " " + end.getUTCFullYear()) + '</span>' : '') +
 '<span class="wkn">' + (gi === 0 ? "LATEST WEEK // " : "") + g.rows.length + (g.rows.length === 1 ? " event" : " events") + '</span></div>';
 return '<section class="tlweek">' + head + '<ol class="timeline">' + g.rows.map(function (e) {
@@ -686,6 +686,12 @@ return '<li' + (e.now ? ' class="now"' : '') + '><span class="t">' + esc(e.t) + 
 (it && it.url ? ' <a href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer">[source ' + esc(it.outlet) + ']</a>' : '') + '</span></li>';
 }).join("") + '</ol></section>';
 }).join("");
+if (!document.getElementById("tl").getAttribute("data-wired")) {
+document.getElementById("tl").setAttribute("data-wired", "1");
+var tlToggle = function (h) { var sec = h.parentNode, c = sec.classList.toggle("collapsed"); h.setAttribute("aria-expanded", String(!c)); h.querySelector(".wktog").innerHTML = c ? "+" : "&minus;"; };
+document.getElementById("tl").addEventListener("click", function (e) { var h = e.target.closest(".wkhead"); if (h) tlToggle(h); });
+document.getElementById("tl").addEventListener("keydown", function (e) { var h = e.target.closest(".wkhead"); if (h && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); tlToggle(h); } });
+}
 }
 function renderChips() {
 var outlets = []; ITEMS.forEach(function (i) { if (outlets.indexOf(i.outlet) < 0) outlets.push(i.outlet); });
