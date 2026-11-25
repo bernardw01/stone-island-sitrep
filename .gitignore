@@ -1,3 +1,4 @@
 .tiiny-key
 *.zip
 .DS_Store
+.newsapi-key
