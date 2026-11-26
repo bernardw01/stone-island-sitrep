@@ -806,10 +806,10 @@ lastKey = key;
 });
 document.getElementById("tl").innerHTML = groups.map(function (g, gi) {
 var start = g.mon, end = start ? new Date(start.getTime() + 6 * DAY) : null;
-var head = '<div class="wkhead" role="button" tabindex="0" aria-expanded="true"><span class="wktog" aria-hidden="true">&minus;</span><span>Week of ' + (start ? esc(fmt(start)) : "") + '</span>' +
+var head = '<div class="wkhead" role="button" tabindex="0" aria-expanded="' + (gi === 0 ? 'true' : 'false') + '"><span class="wktog" aria-hidden="true">' + (gi === 0 ? '&minus;' : '+') + '</span><span>Week of ' + (start ? esc(fmt(start)) : "") + '</span>' +
 (start ? '<span class="wkrange">' + esc(fmt(start) + " to " + fmt(end) + " " + end.getUTCFullYear()) + '</span>' : '') +
 '<span class="wkn">' + (gi === 0 ? "LATEST WEEK // " : "") + g.rows.length + (g.rows.length === 1 ? " event" : " events") + '</span></div>';
-return '<section class="tlweek">' + head + '<ol class="timeline">' + g.rows.map(function (e) {
+return '<section class="tlweek' + (gi === 0 ? '' : ' collapsed') + '">' + head + '<ol class="timeline">' + g.rows.map(function (e) {
 var it = byId(e.id);
 return '<li' + (e.now ? ' class="now"' : '') + '><span class="t">' + esc(e.t) + '</span><span class="x">' + esc(e.x) +
 (it && it.url ? ' <a href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer">[source ' + esc(it.outlet) + ']</a>' : '') + '</span></li>';
@@ -864,6 +864,12 @@ return '<article class="card' + (rd ? ' read' : '') + '" data-id="' + it.id + '"
 }).join("");
 }
 var modal = document.getElementById("modal"), modalId = null;
+var SUMMAX = 500;
+function sumHtml(t) {
+if (t.length <= SUMMAX) return '<p class="sum">' + esc(t) + '</p>';
+var cut = t.lastIndexOf(" ", SUMMAX); if (cut < SUMMAX - 60) cut = SUMMAX;
+return '<p class="sum"><span>' + esc(t.slice(0, cut)) + '</span><span class="sumrest" hidden>' + esc(t.slice(cut)) + '</span> <a href="#" class="moreln" data-act="more">more...</a></p>';
+}
 function openModal(id) {
 var it = byId(id); if (!it) return;
 modalId = id;
@@ -875,7 +881,7 @@ document.getElementById("mcontent").innerHTML =
 '<div class="mtop"><span class="badge">' + esc(it.outlet) + '</span><span>' + esc(dtg(it)) + '</span>' +
 '<span class="rating" title="Source reliability A to F, information credibility 1 to 6">' + esc(it.rating) + '</span>' + topics + '</div>' +
 '<h3 id="mtitle">' + esc(it.title) + '</h3>' + img +
-'<p class="sum">' + esc(it.sum) + '</p>' +
+sumHtml(it.sum) +
 '<div class="assess"><b>Assessment</b>' + esc(it.rel) + '</div>' +
 '<div class="acts">' + link + '<button type="button" class="btn" data-act="read">' + (rd ? "Mark unread" : "Mark read") + '</button></div>';
 if (modal.showModal) { if (!modal.open) modal.showModal(); } else { modal.setAttribute("open", ""); }
@@ -886,6 +892,8 @@ var el = e.target.closest('[data-act="view"]'); if (!el) return;
 var card = el.closest(".card"); if (card) openModal(card.getAttribute("data-id"));
 });
 modal.addEventListener("click", function (e) {
+var mo = e.target.closest('[data-act="more"]');
+if (mo) { e.preventDefault(); var r = mo.parentNode.querySelector(".sumrest"); if (r) r.hidden = false; mo.remove(); return; }
 if (e.target === modal || e.target.closest('[data-act="close"]')) { modal.close ? modal.close() : modal.removeAttribute("open"); return; }
 var b = e.target.closest('[data-act="read"]'); if (!b || !modalId) return;
 state.read[modalId] = !state.read[modalId]; persist();
