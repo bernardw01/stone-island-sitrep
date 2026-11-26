@@ -8,6 +8,38 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css">
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DH580G33ST"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-DH580G33ST', { transport_type: 'beacon' });
+(function () {
+  function txt(el) { return ((el.getAttribute('aria-label') || el.innerText || el.value || el.alt || '') + '').replace(/\s+/g, ' ').trim().slice(0, 100); }
+  document.addEventListener('click', function (e) {
+    try {
+      var el = e.target.closest('a, button, input, select, summary, [role="button"], [data-act], .card, .tile, .chip');
+      if (!el) return;
+      var card = el.closest('.card'), tile = el.closest('.tile'), sec = el.closest('section');
+      var href = el.href || (el.closest('a') && el.closest('a').href) || '';
+      var out = href && href.indexOf(location.host) < 0;
+      gtag('event', 'ui_click', {
+        click_text: txt(el),
+        click_tag: el.tagName.toLowerCase(),
+        click_id: el.id || '',
+        click_action: el.getAttribute('data-act') || '',
+        link_url: href.slice(0, 200),
+        outbound: out ? 'yes' : 'no',
+        card_id: card ? (card.getAttribute('data-id') || '') : '',
+        tile_key: tile ? (tile.getAttribute('data-key') || '') : '',
+        section: sec ? sec.id : '',
+        page_path: location.pathname
+      });
+    } catch (err) {}
+  }, true);
+})();
+</script>
 </head>
 <body>
 <div class="banner">OPEN SOURCE // STONE ISLAND FLOOD MONITORING</div>
