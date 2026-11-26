@@ -922,5 +922,17 @@ document.getElementById("vcur").textContent=(no?no.textContent:"Report")+(arch?"
 if(arch)document.getElementById("archnote").hidden=false;
 })();
 </script>
+<script>
+(function(){
+var p=document.querySelector("#bluf .bluf > p"); if(!p) return;
+var t=p.textContent.trim(), MAX=500; if(t.length<=MAX) return;
+var cut=t.lastIndexOf(" ",MAX); if(cut<MAX-60) cut=MAX;
+p.textContent=""; var a=document.createElement("span"); a.textContent=t.slice(0,cut);
+var r=document.createElement("span"); r.textContent=t.slice(cut); r.hidden=true;
+var l=document.createElement("a"); l.href="#"; l.className="moreln"; l.textContent="more...";
+l.addEventListener("click",function(e){e.preventDefault(); r.hidden=false; l.remove();});
+p.appendChild(a); p.appendChild(r); p.appendChild(document.createTextNode(" ")); p.appendChild(l);
+})();
+</script>
 </body>
 </html>

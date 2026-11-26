@@ -200,3 +200,5 @@ dialog.modal::backdrop { background: rgba(2, 10, 6, .78); }
 
 .modal .sum .moreln { color: var(--gold); font-family: var(--mono); font-size: 13px; text-decoration: underline; white-space: nowrap; }
 .modal .sum .moreln:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.bluf .moreln { color: var(--gold); font-family: var(--mono); font-size: 13px; text-decoration: underline; white-space: nowrap; }
+.bluf .moreln:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
