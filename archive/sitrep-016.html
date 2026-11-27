@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stone Island SITREP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DH580G33ST"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-DH580G33ST', { transport_type: 'beacon' });
+(function () {
+  function txt(el) { return ((el.getAttribute('aria-label') || el.innerText || el.value || el.alt || '') + '').replace(/\s+/g, ' ').trim().slice(0, 100); }
+  document.addEventListener('click', function (e) {
+    try {
+      var el = e.target.closest('a, button, input, select, summary, [role="button"], [data-act], .card, .tile, .chip');
+      if (!el) return;
+      var card = el.closest('.card'), tile = el.closest('.tile'), sec = el.closest('section');
+      var href = el.href || (el.closest('a') && el.closest('a').href) || '';
+      var out = href && href.indexOf(location.host) < 0;
+      gtag('event', 'ui_click', {
+        click_text: txt(el),
+        click_tag: el.tagName.toLowerCase(),
+        click_id: el.id || '',
+        click_action: el.getAttribute('data-act') || '',
+        link_url: href.slice(0, 200),
+        outbound: out ? 'yes' : 'no',
+        card_id: card ? (card.getAttribute('data-id') || '') : '',
+        tile_key: tile ? (tile.getAttribute('data-key') || '') : '',
+        section: sec ? sec.id : '',
+        page_path: location.pathname
+      });
+    } catch (err) {}
+  }, true);
+})();
+</script>
+</head>
+<body>
+<div class="banner">OPEN SOURCE // STONE ISLAND FLOOD MONITORING</div>
+<nav class="versions" aria-label="Report versions">
+<a class="brand" href="/">Stone Island SITREP</a>
+<div class="right">
+<span class="vcur" id="vcur" aria-current="page">Current report</span>
+<div class="dd">
+<button type="button" class="ddbtn" id="ddbtn" aria-expanded="false" aria-controls="vmenu" aria-haspopup="true">Report versions &#9662;</button>
+<ul class="ddmenu" id="vmenu" hidden>
+<li><a href="/">Latest report (current)</a></li>
+<!--ARCHIVE-LINKS-START-->
+<li><a href="/archive/sitrep-015.html">SITREP 015 &middot; 26 NOV 13:14</a></li>
+<li><a href="/archive/sitrep-014.html">SITREP 014 &middot; 26 NOV 10:39</a></li>
+<li><a href="/archive/sitrep-013.html">SITREP 013 &middot; 26 NOV 07:46</a></li>
+<li><a href="/archive/sitrep-012.html">SITREP 012 &middot; 25 NOV 21:47</a></li>
+<li><a href="/archive/sitrep-011.html">SITREP 011 &middot; 25 NOV 17:19</a></li>
+<li><a href="/archive/sitrep-010.html">SITREP 010 &middot; 25 NOV 16:46</a></li>
+<li><a href="/archive/sitrep-009.html">SITREP 009 &middot; 25 NOV 16:13</a></li>
+<li><a href="/archive/sitrep-008.html">SITREP 008 &middot; 25 NOV 11:01</a></li>
+<li><a href="/archive/sitrep-007.html">SITREP 007 &middot; 25 NOV 08:08</a></li>
+<li><a href="/archive/sitrep-006.html">SITREP 006 &middot; 24 NOV 21:59</a></li>
+<li><a href="/archive/sitrep-005.html">SITREP 005 &middot; 24 NOV 18:55</a></li>
+<li><a href="/archive/sitrep-004.html">SITREP 004 &middot; 24 NOV 17:51</a></li>
+<li><a href="/archive/sitrep-003.html">SITREP 003 &middot; 24 NOV 15:55</a></li>
+<li><a href="/archive/sitrep-002.html">SITREP 002 &middot; 24 NOV 14:23</a></li>
+<li><a href="/archive/sitrep-001.html">SITREP 001 &middot; 24 NOV 11:02</a></li>
+<!--ARCHIVE-LINKS-END-->
+</ul>
+</div>
+</div>
+</nav>
+<div class="archnote" id="archnote" hidden>You are viewing an archived report. <a href="/">Go to the latest report</a>.</div>
+<div class="wrap">
+<header class="title">
+<h1>Stone Island Situation Report</h1>
+<dl class="meta">
+<div><dt>Report</dt><dd id="sitrepno">SITREP 016</dd></div>
+<div><dt>DTG</dt><dd id="dtg">261850R NOV 26</dd></div>
+<div><dt>Area of operations</dt><dd>Stone Island, Volusia County, FL (near Enterprise, on Lake Monroe)</dd></div>
+<div><dt>Hazard</dt><dd>St. Johns River flooding</dd></div>
+<div><dt>Prepared for</dt><dd>Stone Island Residents</dd></div>
+<div><dt>Collection</dt><dd>TV and web outlets, NOAA gauge data, Instagram, Facebook, HOA email</dd></div>
+</dl>
+</header>
+<section id="bluf">
+<h2><span class="no">01</span>Bottom line up front</h2>
+<div class="bluf">
+<p>Stone Island is still in major flood and the river is holding right at its forecast crest. The gauge nearest the island read 8.69 feet at 5:30 PM Thursday, 0.69 feet over the 8.0 foot major flood mark and up 0.05 foot since 12:30 PM. NOAA's forecast has not changed: it is still the 8:36 AM Thursday forecast, crest about 8.7 feet around 1 AM Friday, holding 8.7 feet until about 1 AM Wednesday 2 December, then easing to 8.6 feet through Thursday 3 December. NWS Melbourne's flood warning still says steady at 8.6 to 8.7 feet through early next week, with the next statement due at 11 PM. Rain: NWS Melbourne's 2:00 PM discussion (reissued 6:06 PM) has dry, cooler weather through Sunday afternoon, rain chances returning Sunday night, growing Monday and peaking Tuesday (50 to 70 percent, low confidence). More basin rain could push the river above the 8.7 foot plateau. New since the last report: in the Stone Island group, residents report the island's comfort station shower pans are full and need draining, and Amazon and FedEx are not delivering to the island. Neighbors are canoeing to their homes and sharing parked-vehicle space on dry ground, and one household offered a hot Thanksgiving dinner to anyone who had not eaten. WFTV reports Volusia has asked the state for help elevating Morgan Alderman Road in Lake Harney Woods, upriver, where the only access road is under about 30 inches of water, and says the county's free Crisis Cleanup hotline (813-278-7632) runs through 11 December. Still no federal declaration for Volusia: FEMA's record still shows DR-4956 covering seven counties (Brevard, Hardee, Indian River, Martin, Okeechobee, Palm Beach and St. Lucie), not Volusia or Seminole, though Volusia asks residents to apply anyway. The state Multi-Agency Resource Center opens in Daytona Beach Friday, 1 to 7 PM. The DeLand gauge is at 6.1 feet and forecast to pass its former record at about 6.4 feet on Saturday. Residents still must not use toilets or drains.
+<p>Select a status tile to filter the source feed below to that topic.</p>
+</div>
+</section>
+<section id="metrics">
+<h2><span class="no">02</span>Key metrics</h2>
+<p class="gauge-name">GAUGE: ST. JOHNS RIVER NEAR SANFORD (NWS SNFF1 / USGS 02234500). THE GAUGE NWS USES FOR LAKE MONROE, ENTERPRISE AND STONE ISLAND IMPACTS.</p>
+<div class="metrics">
+<div class="metric crit"><span class="k">Current stage</span><span class="big">8.69<small>ft</small></span><span class="d">Official NOAA reading, 5:30 PM ET 26 NOV. Major flood begins at 8.0 ft. Up 0.05 ft from 8.64 ft at 12:30 PM, 0.08 ft from 8.61 ft at 9:30 AM, 0.12 ft from 8.57 ft at 6:30 AM and 0.19 ft from 8.50 ft at 8:30 PM on 25 Nov, so it is still creeping up about 0.01 ft an hour.</span></div>
+<div class="metric"><span class="k">Target crest height</span><span class="big">~8.7<small>ft</small></span><span class="d">NOAA forecast issued 8:36 AM ET 26 NOV (re-checked at 6:50 PM ET, no newer forecast). Same 8.7 ft crest as every forecast since 2:04 PM Wednesday, which raised it from 8.5 ft and from 8.4 ft earlier. About 0.01 ft more rise.</span></div>
+<div class="metric"><span class="k">Target crest date</span><span class="big txt">Fri 27 Nov, 1 AM</span><span class="d">Unchanged since the 8:36 AM forecast, which moved the crest from 7 PM Thu to about 1 AM Fri. It then holds at 8.7 ft until about 1 AM Wed 2 Dec and eases to 8.6 ft through the end of the forecast, Thu 3 Dec at 7 AM. NWS Melbourne&#39;s 8:54 AM warning says steady between 8.6 and 8.7 ft through early next week.</span></div>
+<div class="metric"><span class="k">Above flood stage</span><span class="big">3.19<small>ft</small></span><span class="d">Flood stage at this gauge is 5.5 ft. Moderate is 7.0 ft.</span></div>
+<div class="metric"><span class="k">Expected duration</span><span class="big txt">Weeks, possibly into Dec</span><span class="d">Seminole County emergency management says water could stay in homes until about Christmas and State Road 46 could stay closed until at least 18 Dec. News 6 says it could take more than a month to recede after the crest. The St. Johns River Water Management District outlook (20 Nov, 2 to 3 weeks at or above moderate flood) could not be re-checked this run (site blocks automated access).</span></div>
+</div>
+<div class="panel">
+<h3>Stage trend and outlook</h3>
+<div class="chartwrap">
+<svg class="chart" viewBox="0 0 640 262" role="img" aria-label="Line chart of the St. Johns River stage near Sanford. Observed: 5.4 feet on Nov 13, 6.2 on Nov 19, 7.6 on Nov 22, 8.69 on the evening of Nov 26. Forecast: crest of 8.7 feet around 1 AM on Nov 27, steady through Nov 29.">
+<rect class="band-major" x="48" y="20" width="572" height="40"></rect>
+<rect class="band-mod" x="48" y="60" width="572" height="40"></rect>
+<rect class="band-minor" x="48" y="100" width="572" height="60"></rect>
+<line class="gl" x1="48" y1="220" x2="620" y2="220"></line>
+<line class="gl" x1="48" y1="20" x2="48" y2="220"></line>
+<line class="th th-minor" x1="48" y1="160" x2="620" y2="160"></line>
+<line class="th th-mod" x1="48" y1="100" x2="620" y2="100"></line>
+<line class="th th-major" x1="48" y1="60" x2="620" y2="60"></line>
+<text x="42" y="224" text-anchor="end">4</text>
+<text x="42" y="184" text-anchor="end">5</text>
+<text x="42" y="144" text-anchor="end">6</text>
+<text x="42" y="104" text-anchor="end">7</text>
+<text x="42" y="64" text-anchor="end">8</text>
+<text x="42" y="24" text-anchor="end">9</text>
+<text class="lab-minor" x="614" y="173" text-anchor="end">Flood stage 5.5 ft</text>
+<text class="lab-mod" x="614" y="113" text-anchor="end">Moderate 7.0 ft</text>
+<text class="lab-major" x="614" y="53" text-anchor="end">Major 8.0 ft</text>
+<text x="80" y="238" text-anchor="middle">13 Nov</text>
+<text x="175" y="238" text-anchor="middle">16 Nov</text>
+<text x="270" y="238" text-anchor="middle">19 Nov</text>
+<text x="366" y="238" text-anchor="middle">22 Nov</text>
+<text x="461" y="238" text-anchor="middle">25 Nov</text>
+<text x="557" y="238" text-anchor="middle">28 Nov</text>
+<text x="48" y="256">River stage in feet</text>
+<polyline class="obs" points="80,163 112,164 144,165 175,165 207,165 239,163 271,153 303,130 334,108 366,91 398,78 430,64 462,51 493,38 513,32"></polyline>
+<polyline class="fc" points="513,32 525,32 589,32"></polyline>
+<circle class="pt" cx="112" cy="164" r="4.5"></circle>
+<circle class="pt" cx="303" cy="130" r="4.5"></circle>
+<circle class="pt" cx="398" cy="78" r="4.5"></circle>
+<circle class="pt" cx="493" cy="38" r="4.5"></circle>
+<circle class="pt pt-now" cx="513" cy="32" r="5.5"></circle>
+<circle class="pt" cx="525" cy="32" r="4.5"></circle>
+<text class="val" x="112" y="186" text-anchor="middle">5.4</text>
+<text class="val" x="295" y="134" text-anchor="end">6.2</text>
+<text class="val" x="390" y="82" text-anchor="end">7.6</text>
+<text class="val" x="479" y="64" text-anchor="end">8.69 now</text>
+<text class="val" x="550" y="22" text-anchor="end">8.7 crest Fri 1 AM</text>
+<text x="603" y="24" text-anchor="middle">steady</text>
+</svg>
+</div>
+<p class="srcline"><span class="tag-now">SOLID</span> official NOAA observed readings, last reading of each day plus the latest, 5:30 PM ET 26 NOV (8.69 ft). <span class="tag-fc">DASHED</span> NOAA forecast issued 8:36 AM ET on 26 NOV (still the latest at the final check), crest 8.7 ft about 1:00 AM ET on 27 NOV, steady until about 1:00 AM Wed 2 Dec, then 8.6 ft through Thu 3 Dec at 7:00 AM (the chart ends 29 NOV). Data: NOAA National Water Prediction Service, gauge SNFF1.</p>
+</div>
+<div class="panel">
+<h3>What the stages mean here</h3>
+<div class="tablewrap"><table>
+<thead><tr><th>Stage</th><th>Category</th><th>Impact per NWS</th></tr></thead>
+<tbody>
+<tr><td class="n">5.5 ft</td><td>Flood stage</td><td>Water surrounds homes and covers some driveways in the Stone Island area. Docks flood in River Oaks Estates.</td></tr>
+<tr><td class="n">7.0 ft</td><td>Moderate</td><td>Reached Nov 21 to 22. No separate impact text pulled.</td></tr>
+<tr><td class="n">8.0 ft</td><td>Major <span class="tag-now">REACHED 24 NOV</span></td><td>Flooding becomes more significant for low-lying structures and marinas along the river in Volusia and Seminole counties, including Sanford, Enterprise and Lake Monroe.</td></tr>
+<tr><td class="n">~8.7 ft</td><td>Forecast plateau <span class="tag-fc">FRI 27 NOV</span></td><td>Crest height unchanged since the 2:04 PM forecast on 25 Nov (raised from 8.5 ft and from 8.4 ft before that). The 8:36 AM forecast on 26 Nov moves the crest to about 1 AM Friday and holds 8.7 ft until about 1 AM Wed 2 Dec. Check the live gauge for newer forecasts.</td></tr>
+</tbody>
+</table></div>
+<p class="srcline">Sources:
+<a href="https://www.defconlevel.com/alert/2026-11-24-nws-noaa-weather-flood-warning-issued-november-24-at-9-29am-est-by-nws-melbourne-fl" target="_blank" rel="noopener noreferrer">NWS bulletin, 24 Nov 0929R</a>
+<a href="https://www.defconlevel.com/alert/2026-11-13-nws-noaa-weather-flood-warning-issued-november-13-at-10-28am-est-by-nws-melbourne-fl" target="_blank" rel="noopener noreferrer">NWS bulletin, 13 Nov</a>
+<a href="https://isitflooding.com/gauge/st-johns-river-near-sanford-fl-02234500" target="_blank" rel="noopener noreferrer">Gauge page and stage table</a>
+<a href="https://water.noaa.gov/gauges/SNFF1" target="_blank" rel="noopener noreferrer">Official live gauge</a>
+<a href="https://water.noaa.gov/#@=-81.0196838,28.8370076,9.8572598&b=topographic&g=obsFcst,1!1!1!1!1!1!1!1!1!1!1!1!1!1!1!0!0!0!0!0,0.5,1!1!1!1!0,0,0,true,5,10,1!1!1!1!1!1&ab=0,0,#D94B4A,1,1,1,#cccccc,1,0,0,#B243B1,1,0,0,#98E09A,1,false&a=hydrologic,0.35,false&s=0,0,0.9,0.9,false&n=false,#72afe9,0.9,0,0.9,0,0.9,false&p=false,0.75,0,7,0,1,2026,11,24,0,false&d=0,0,1,1,1,1,1,1,#006EFF,1,#006EFF,1,#006EFF,false&q=." target="_blank" rel="noopener noreferrer">NOAA flood map for the area</a>
+</p>
+</div>
+<div class="panel">
+<h3>Nearby gauges</h3>
+<div class="tablewrap"><table>
+<thead><tr><th>Gauge</th><th>Latest</th><th>Forecast</th><th>Category</th></tr></thead>
+<tbody>
+<tr><td>Above Lake Harney (Geneva)</td><td class="n">13.16 ft, 5:30 PM ET 26 NOV</td><td>Forecast 13.2 ft at its high (Thu 26 Nov), 12.8 ft by Thu 3 Dec (record crest passed 24 Nov)</td><td class="st-gap">Major</td></tr>
+<tr><td>Near DeLand</td><td class="n">6.1 ft, 5:30 PM ET 26 NOV</td><td>Forecast 6.1 ft now, high near 6.4 ft (Sat 28 Nov), 6.4 ft by Thu 3 Dec, above its former record per NWS</td><td class="st-gap">Major</td></tr>
+<tr><td>At Astor</td><td class="n">4.4 ft, 5:30 PM ET 26 NOV</td><td>Forecast high near 4.4 ft, 4.3 ft by Thu 3 Dec</td><td class="st-gap">Major</td></tr>
+<tr><td>Near Cocoa</td><td class="n">18.32 ft, 6:15 PM ET 26 NOV</td><td>Forecast high near 18.3 ft, 18 ft by Thu 3 Dec</td><td class="st-gap">Major</td></tr>
+</tbody>
+</table></div>
+<p class="srcline">Sources:
+<a href="https://www.cfldr.com/florida-flooding" target="_blank" rel="noopener noreferrer">Flood tracker</a>
+<a href="https://www.wesh.com/article/st-johns-river-flooding-cocoa-astor/74494860" target="_blank" rel="noopener noreferrer">WESH, district outlook</a>
+</p>
+</div>
+</section>
+<section id="status">
+<h2><span class="no">03</span>Status indicators</h2>
+<div class="tiles" id="tiles"></div>
+</section>
+<section id="timeline">
+<h2><span class="no">04</span>Event timeline</h2>
+<div id="tl"></div>
+</section>
+<section id="feed-sec">
+<h2><span class="no">05</span>Source feed</h2>
+<div class="controls">
+<div class="row"><span class="lab">Search</span><input type="search" id="q" placeholder="Filter by keyword, for example sewer, FEMA, rescue" aria-label="Search sources"><span class="count" id="count"></span></div>
+<div class="row"><span class="lab">Outlet</span><span id="outlets" class="row"></span></div>
+<div class="row"><span class="lab">Topic</span><span id="topics" class="row"></span></div>
+<div class="row"><span class="lab">Order</span>
+<select id="sort" aria-label="Sort order"><option value="new">Newest first</option><option value="old">Oldest first</option></select>
+<button class="chip" id="unread" type="button" aria-pressed="false">Unread only</button>
+<button class="chip" id="reset" type="button">Reset filters</button>
+</div>
+</div>
+<div class="cardgrid" id="feed"></div>
+<dialog class="modal" id="modal" aria-labelledby="mtitle"><div class="mbar"><span>Source detail</span><button type="button" class="btn" data-act="close">Close</button></div><div class="mbody" id="mcontent"></div></dialog>
+<p class="legend">Rating is <code>source reliability</code> (A to F) followed by <code>information credibility</code> (1 to 6), the Admiralty scale used in intelligence reporting. Automation (AI) assigned each rating from the outlet type and whether other sources confirm the item. Select View on a card for the full summary, the automated assessment and a link to the original source. Summaries are AI-written paraphrases, not excerpts.</p>
+</section>
+<footer>
+<div><a href="/terms.html">Terms of use</a> &middot; <a href="/">Latest report</a></div>
+<div>SITREP 016, compiled with AI assistance from open sources at 261850R NOV 26 (NOAA gauges re-checked at 6:50 PM ET just before publishing). Checked this run: NOAA gauges (stage and forecast feeds for SNFF1, GENF1, DLAF1, ASTF1 and COCF1, plus the gauge page), NWS Melbourne (flood statements and the 2:00 PM forecast discussion), WESH 2, WFTV 9, News 6 (local news page and the live-updates page, last edited 24 Nov), FOX 35, Spectrum News 13 (pages loaded, no dated stories visible), Volusia County (volusia.gov, volusia.org releases, County of Volusia Facebook and Instagram), City of Deltona, Florida Division of Emergency Management, FEMA (OpenFEMA declarations feed), the CFDR flood tracker, Gmail (SIHOA mail, nothing new), Facebook (Stone Island Estates group, Volusia Sheriff and County of Volusia) and Instagram (Volusia Sheriff, Orlando Sentinel, NWS Melbourne, County of Volusia) and NewsAPI (results about a day old, nothing relevant). Not reachable this run: Orlando Sentinel and Daytona Beach News-Journal websites (both block automated access, the Sentinel was read through Instagram, nothing on flooding since 25 Nov), St. Johns River Water Management District (access error), the FEMA and DisasterAssistance.gov websites (blocked, the feed was used), Seminole County emergency management page (no dated text) and Facebook posts from friends (not reviewed). Details are on the collection status page. Refreshed twice daily, about 7:15 AM and 5:15 PM Eastern. Earlier versions are linked at the top of the page.</div>
+<div>Conditions change quickly. For emergencies call 911. For shelter, utility and sandbag information use Volusia County Emergency Management.</div>
+</footer>
+</div>
+<script>
+(function () {
+var MON = ["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
+// ts is Eastern local time. tk is true when the story gives a clock time.
+var ITEMS = [
+{ id: "noaa-1126d", outlet: "NOAA", ts: "2026-11-26T17:30", tk: true, rating: "A1", tags: ["river"],
+title: "NOAA gauge SNFF1, St. Johns River near Sanford: 8.69 ft at 5:30 PM, forecast still the 8:36 AM one, crest 8.7 ft about 1 AM Friday",
+url: "https://water.noaa.gov/gauges/SNFF1",
+sum: "The official gauge read 8.69 feet at 5:30 PM Thursday, up 0.05 foot from 8.64 feet at 12:30 PM and still in major flood. NOAA has not issued a new forecast since 8:36 AM Thursday: crest about 8.7 feet around 1:00 AM Friday, steady until about 1:00 AM Wednesday 2 December, then 8.6 feet through 7:00 AM Thursday 3 December. Nearby gauges: Geneva 13.16 ft, DeLand 6.1 ft (forecast to pass its former record near 6.4 ft on Saturday), Astor 4.4 ft and Cocoa 18.32 ft, all in major flood.",
+rel: "Primary data. Forecast crest height and timing did not change since the morning report. The river is still creeping up about 0.01 foot an hour and is not forecast to fall in this window. Check the live gauge for anything newer." },
+{ id: "nws-afd-1126c", outlet: "NWS", ts: "2026-11-26T18:06", tk: true, rating: "B1", tags: ["weather", "river"],
+title: "NWS Melbourne discussion, 2:00 PM key messages (reissued 6:06 PM): dry through Sunday afternoon, rain chances grow Monday and peak Tuesday",
+url: "https://forecast.weather.gov/product.php?site=MLB&issuedby=MLB&product=AFD",
+sum: "Drier, cooler air moves down the peninsula behind a reinforcing front, with central Florida mostly dry through Sunday afternoon, highs in the 60s and lows in the 40s and 50s. Isolated to scattered rain returns Sunday night and increases Monday and Tuesday as a front crosses, with a weak Gulf low early Tuesday. The highest chance is Tuesday at 50 to 70 percent, with isolated lightning Monday and Tuesday and low confidence. The hydrology section says river flood warnings remain for Cocoa, Geneva, Astor, DeLand and Sanford, all five in major flood, and that more rain across the basin may lead to additional rises.",
+rel: "Official source, same message as the 12:42 PM discussion with a few more details. Rain Monday and Tuesday is the main thing that could lift the river above the 8.7 foot plateau, so watch the totals. The next flood statements are due at 11 PM." },
+{ id: "wftv-lakeharney", outlet: "WFTV 9", ts: "2026-11-26T16:59", tk: true, rating: "B2", tags: ["access", "aid"],
+title: "Lake Harney Woods residents demand lasting fix after flooding cuts off only access road",
+url: "https://www.wftv.com/news/local/lake-harney-woods-residents-demand-lasting-fix-after-flooding-cuts-off-only-access-road/743FKJVJMBADPMOWDQCPKXL2WY/",
+sum: "WFTV reports flooding on Morgan Alderman Road, the only way out of the roughly 258-home Lake Harney Woods community, is cutting residents off from work, groceries and medical appointments. The HOA president said the last measurement was about 30 to 32 inches of water and still rising, and one resident said their shop is at least 2 feet underwater. Volusia County confirmed it has asked the state for help elevating the road, which does not guarantee construction, and says it is towing vehicles to State Road 46 so residents can get transportation. Residents say they had the same problem four years ago after Hurricane Ian.",
+rel: "A TV report, B2. Lake Harney Woods is upriver from Stone Island on the same river system, so it shows the same access problem and the county response. It is not about Stone Island itself." },
+{ id: "n6-piggyback", outlet: "News 6", ts: "2026-11-26T17:24", tk: true, rating: "B2", tags: ["access"],
+title: "Good Samaritan gives woman piggyback through flooded downtown Sanford",
+url: "https://www.clickorlando.com/news/local/2026/11/26/good-samaritan-gives-woman-piggyback-through-flooded-downtown-sanford/",
+sum: "News 6 posted video shared by a viewer showing a stranded woman being carried through floodwater in downtown Sanford on Thanksgiving.",
+rel: "A TV report, B2, with limited detail. It is about Sanford, not Stone Island, and is included as another sign of how deep the water is on the Seminole side of the river." },
+{ id: "wesh-portorange-thanks", outlet: "WESH 2", ts: "2026-11-26T18:38", tk: true, rating: "B3", tags: ["background"],
+title: "'How it always was': Port Orange family keeps Thanksgiving tradition after flooding",
+url: "https://www.wesh.com/article/port-orange-family-thanksgiving-after-flooding/74543464",
+sum: "WESH reports a Port Orange family whose home took 8 inches of water days before Thanksgiving, leaving floors removed and walls opened up, still cooked the holiday dinner as they start to rebuild.",
+rel: "A human-interest story from the Volusia coast, B3. It is not about the St. Johns or Stone Island. Included as background on the wider flooding in the county." },
+{ id: "wftv-crisis", outlet: "WFTV 9", ts: "2026-11-26T11:30", tk: true, rating: "B2", tags: ["aid"],
+title: "Free cleanup services offered to flood victims via Crisis Cleanup hotline",
+url: "https://www.wftv.com/news/local/volusia-county/free-cleanup-services-offered-flood-victims-via-crisis-cleanup-hotline/2I2JC25O65AATA7OPZDGP4XOKI/",
+sum: "WFTV reports Volusia County is facilitating access to Crisis Cleanup, which connects residents with volunteer disaster recovery organizations for free cleanup and debris removal. Residents call 813-278-7632 to describe their damage. The hotline is for cleanup only and cannot be used for money, housing or other social services, a request does not guarantee help, and it stays open through Friday 11 December. The county posted the same notice on its Facebook page.",
+rel: "Confirms the 25 Nov county release with a TV report, B2. Useful now for gutting and debris once water drops. Crews depend on volunteers, so expect waits." },
+{ id: "fb-sie-delivery", outlet: "Facebook", ts: "2026-11-26T18:30", tk: false, rating: "C3", tags: ["access", "social"],
+title: "Stone Island Estates Community Page: a member asks if Amazon is still delivering to dry spots on the island, neighbors say no",
+url: "https://www.facebook.com/groups/697895013629750",
+sum: "A member asked whether Amazon is still delivering to dry locations on Stone Island. A neighbor said they would not deliver on Tuesday, and another said she does not think anyone is, with packages sitting on FedEx trucks for a week while delivery dates keep changing.",
+rel: "Neighbor posts in a private group, so C3. It is a sign that carriers have stopped reaching the island, so plan to have orders sent somewhere off the island." },
+{ id: "fb-sie-canoe", outlet: "Facebook", ts: "2026-11-26T18:15", tk: false, rating: "C3", tags: ["access", "social"],
+title: "Stone Island Estates Community Page: a resident thanks a neighbor for parking space and says they are canoeing to their house",
+url: "https://www.facebook.com/groups/697895013629750",
+sum: "A resident thanked a neighbor for letting them park a pickup in their driveway on higher ground, saying it was too deep to park at their own place anymore and they are now canoeing to their house. A photo showed the truck with a canoe on it in a lot off the island.",
+rel: "A neighbor post in a private group, so C3. It shows how far the water now is from some homes and that residents are sharing dry parking." },
+{ id: "fb-sie-dinner", outlet: "Facebook", ts: "2026-11-26T17:45", tk: false, rating: "C3", tags: ["aid", "social"],
+title: "Stone Island Estates Community Page: a resident offers a full Thanksgiving dinner to anyone who has not eaten",
+url: "https://www.facebook.com/groups/697895013629750",
+sum: "A resident on Stone Island Road posted that they had a whole Thanksgiving dinner cooked and invited anyone who had not eaten to come by, with plenty of food. The post had about 18 reactions and 10 comments within the hour, and neighbors thanked them.",
+rel: "A neighbor offer in a private group, so C3. Included as a sign of residents feeding each other on the holiday. The offer was for Thursday evening." },
+{ id: "fb-sie-comfort", outlet: "Facebook", ts: "2026-11-26T16:45", tk: false, rating: "C3", tags: ["utilities", "social"],
+title: "Stone Island Estates Community Page: a member says the comfort station shower pans are full and need draining",
+url: "https://www.facebook.com/groups/697895013629750",
+sum: "A member posted a notice that all the shower pans at the comfort stations were full and needed to be drained or emptied, hoping it gets resolved soon so people can shower safely. Another member asked whether a phone number was posted for reporting problems, and noted people may not know who to call.",
+rel: "Neighbor posts in a private group, so C3 and not an official notice. It matches the HOA message that the island is on comfort stations, so check the county relief station or the HOA for who services them." },
+{ id: "noaa-1126c", outlet: "NOAA", ts: "2026-11-26T12:30", tk: true, rating: "A1", tags: ["river"],
+title: "NOAA gauge SNFF1, St. Johns River near Sanford: 8.64 ft at 12:30 PM, forecast still the 8:36 AM one, crest 8.7 ft about 1 AM Friday",
+url: "https://water.noaa.gov/gauges/SNFF1",
+sum: "The official gauge read 8.64 feet at 12:30 PM Thursday, up 0.03 foot from 8.61 feet at 9:30 AM and still in major flood. The latest forecast is still the one NOAA issued at 8:36 AM Thursday: crest about 8.7 feet around 1:00 AM Friday, steady until about 1:00 AM Wednesday 2 December, then 8.6 feet through 7:00 AM Thursday 3 December. Nearby gauges: above Lake Harney 13.17 ft, DeLand 6.06, Astor 4.42, Cocoa 18.32. DeLand is still forecast to reach about 6.4 feet by Saturday.",
+rel: "Primary data. Forecast crest height and timing did not change since the morning report, and there is no newer forecast. The river is still creeping up about 0.01 foot an hour and is not forecast to fall in this window. Check the live gauge for anything newer." },
+{ id: "nws-afd-1126b", outlet: "NWS", ts: "2026-11-26T12:42", tk: true, rating: "B1", tags: ["weather", "river"],
+title: "NWS Melbourne 12:42 PM discussion: dry Friday and Saturday, best rain chance Tuesday afternoon, river points all stay in major flood",
+url: "https://forecast.weather.gov/product.php?site=MLB&issuedby=MLB&product=AFD",
+sum: "The 12:42 PM Thursday discussion keeps the earlier outlook. A reinforcing front brings drier, cooler air through Saturday with near-zero rain chances Friday and Saturday. Isolated rain chances return Sunday and grow in coverage Monday. By Tuesday a low along a front brings the highest chances of the period, 50 to 70 percent in the afternoon, though confidence is low. A cold front clears the area by Wednesday. The hydrology section says all five St. Johns River points (Cocoa, Geneva, Astor, DeLand, Sanford) are in major flood, prolonged impacts are expected, and any additional basin rain may lead to more rises. This issuance updated the aviation section; the forecast text is the same as the 2:30 AM version.",
+rel: "Official source. Rain chances matter because more rain over the basin could push the river above the 8.7 foot forecast plateau. Sunday and Monday amounts are not given and forecasters flag low confidence for Tuesday." },
+{ id: "nws-fls-deland-1126", outlet: "NWS", ts: "2026-11-26T08:57", tk: true, rating: "B1", tags: ["river"],
+title: "NWS Melbourne Flood Statement, 8:57 AM Thursday: St. Johns near DeLand to pass its former record, about 6.4 ft this weekend",
+url: "https://forecast.weather.gov/product.php?site=MLB&issuedby=MLB&product=FLS",
+sum: "The Flood Warning continues for the St. Johns River near DeLand in Lake and Volusia counties. The stage was 6.0 feet at 8:30 AM Thursday. NWS says the river is forecast to rise above its former record crest this weekend, reaching 6.4 feet, and to linger there into early next week. Major flood at DeLand starts at 5.3 feet, where many structures and marinas along the river and in the Hontoon Island area are affected. The next statement was due at 11 PM Thursday.",
+rel: "Official source. DeLand is downstream of Stone Island on the same river, so its rise shows the high water still moving down the St. Johns. It does not change the Sanford gauge forecast." },
+{ id: "fb-sie-ian", outlet: "Facebook", ts: "2026-11-26T11:30", tk: false, rating: "C3", tags: ["river", "social"],
+title: "Stone Island Estates Community Page: residents say water is at or just above Hurricane Ian levels and ask why the gauge numbers look lower",
+url: "https://www.facebook.com/groups/697895013629750",
+sum: "A resident compared the water marks on trees and inside their house and said the water is right at Hurricane Ian levels, maybe an inch higher. They noted water came into the house at 8.3 feet during Ian and at 8.1 feet this time, and wondered why the numbers are off a bit. Neighbors replied that the water at their homes is as high or slightly higher than after Ian, and one member suggested the extra building on and around the island since Ian may play a part.",
+rel: "Neighbor posts in a private group, so C3. The official gauge is near Sanford, not on the island, so local water levels can differ from it. Included because it tells residents how this flood compares with Ian on the island itself." },
+{ id: "fb-sie-totalloss", outlet: "Facebook", ts: "2026-11-26T12:30", tk: false, rating: "C3", tags: ["aid", "social"],
+title: "Stone Island Estates Community Page: a resident says their house will likely be a total loss, has no flood insurance and asks about options",
+url: "https://www.facebook.com/groups/697895013629750",
+sum: "A resident of Stone Island Road wrote that they think their house will be a total loss, they do not have flood insurance and they do not see a way to make repairs to live there. They asked whether anyone knows their options, including selling as is with their belongings. The post had a dozen comments within the hour. One neighbor replied that the state and county bought a house near the wooden bridge as is.",
+rel: "Neighbor post in a private group, so C3 and not a source of facts on buyouts. It shows the scale of the financial hit for uninsured households. Volusia says to apply for FEMA assistance anyway and the state resource center opens Friday in Daytona Beach." },
+{ id: "fb-sie-showers", outlet: "Facebook", ts: "2026-11-26T12:30", tk: false, rating: "C3", tags: ["utilities", "social"],
+title: "Stone Island Estates Community Page: moderator asks how residents are washing up without working plumbing",
+url: "https://www.facebook.com/groups/697895013629750",
+sum: "A group moderator posted a question asking how people are washing their hair, and how many days they go between washes, if they cannot get to the shower facilities. Neighbors answered with workarounds, such as an outdoor shower and a small sump pump to drain a bath out of a window.",
+rel: "Neighbor posts in a private group, so C3. Included as a sign of how residents are coping while water and sewer service stay off. The county relief station on the island has showers, restrooms and laundry." },
+{ id: "fb-sie-helping", outlet: "Facebook", ts: "2026-11-26T13:15", tk: false, rating: "C3", tags: ["rescue", "social"],
+title: "Stone Island Estates Community Page: video post titled Neighbors helping neighbors shows people wading into flooded homes",
+url: "https://www.facebook.com/groups/697895013629750",
+sum: "A member posted a video, titled Neighbors helping neighbors, showing neighbors in waders working in knee-deep water around a house and sliding glass doors, with plants and pet gear visible inside. No further text accompanied the video.",
+rel: "Neighbor post in a private group, so C3. The video was posted about 17 minutes before the page was read. Included as a signal that residents are still helping each other reach and protect homes." },
+{ id: "noaa-1126b", outlet: "NOAA", ts: "2026-11-26T09:30", tk: true, rating: "A1", tags: ["river"],
+title: "NOAA gauge SNFF1, St. Johns River near Sanford: 8.61 ft at 9:30 AM, new forecast keeps the 8.7 ft crest but moves it to about 1 AM Friday",
+url: "https://water.noaa.gov/gauges/SNFF1",
+sum: "The official gauge read 8.61 feet at 9:30 AM Thursday, up 0.04 foot from 8.57 feet at 6:30 AM and still in major flood. NOAA issued a new forecast at 8:36 AM Thursday. The crest height is unchanged at about 8.7 feet, but the timing moved later: the river is now forecast to reach 8.7 feet around 1:00 AM Friday (the 8:12 PM Wednesday forecast had it at about 7:00 PM Thursday), hold there until about 1:00 AM Wednesday 2 December, then ease to 8.6 feet through the end of the forecast at 7:00 AM Thursday 3 December. Nearby gauges: above Lake Harney 13.17 ft, DeLand 6.05, Astor 4.41, Cocoa 18.31. DeLand is still forecast to reach about 6.4 feet by Saturday.",
+rel: "Primary data. The 8.7 foot crest height did not change, but the crest time slipped about six hours later and the 8.7 foot plateau now runs about six hours longer. The river is still creeping up about 0.01 foot an hour and is not forecast to fall in this window. Check the live gauge for anything newer." },
+{ id: "nws-fw-1126", outlet: "NWS", ts: "2026-11-26T08:54", tk: true, rating: "B1", tags: ["river"],
+title: "NWS Melbourne Flood Warning, 8:54 AM Thursday: St. Johns near Sanford steady at 8.6 to 8.7 ft through early next week",
+url: "https://forecast.weather.gov/product.php?site=MLB&issuedby=MLB&product=FLW",
+sum: "The warning continues for the St. Johns River near Sanford in Seminole County. It says major flooding is occurring and forecast, until further notice, and that previous rainfall working through the basin is keeping the river in major flood. At 8:30 AM Thursday the stage was 8.6 feet. The river is forecast to stay steady between 8.6 and 8.7 feet through early next week. Bankfull is 4.2 feet. The impact text it quotes is for 9.0 feet, where flooding becomes more significant for the Sanford waterfront, which is above the forecast.",
+rel: "Official confirmation that NWS expects a long plateau rather than a fall. The wording range matches the 8:30 PM Wednesday warning, so the message did not change, but it now rests on the 8:36 AM NOAA forecast." },
+{ id: "n6-zoo", outlet: "News 6", ts: "2026-11-26T07:54", tk: true, rating: "B2", tags: ["access"],
+title: "Central Florida Zoo extends closure due to flooding",
+url: "https://www.clickorlando.com/news/local/2026/11/26/central-florida-zoo-extends-closure-due-to-flooding/",
+sum: "News 6 reports the Central Florida Zoo and Botanical Gardens in Sanford has extended its temporary closure indefinitely because floodwaters are still affecting the property, including the entrance road. It had hoped to reopen Friday. Video released earlier in the week showed exhibits and walkways under water. Zoo staff say all animals are safe and animal care teams remain on site.",
+rel: "A TV report, B2. It is about Sanford, not Stone Island, but it is a useful marker of how high Lake Monroe and the river are on the Seminole side, and it fits the long plateau NOAA and NWS describe." },
+{ id: "wftv-mayor-dinner", outlet: "WFTV 9", ts: "2026-11-26T10:22", tk: true, rating: "B2", tags: ["aid"],
+title: "Daytona Beach Mayor hosts free Thanksgiving dinner for flood victims",
+url: "https://www.wftv.com/news/local/daytona-beach-mayor-hosts-free-thanksgiving-dinner-flood-victims/2RX5ICUMQBBHHMYOL4ZC6HHHJQ/",
+sum: "WFTV reports Daytona Beach residents affected by the recent flooding can get a free Thanksgiving meal today starting at 1 PM. It is the same event FOX 35 reported on Wednesday.",
+rel: "Same event as the FOX 35 item, now confirmed by a second outlet on the morning of the event, so B2. It is in Daytona Beach, a drive from Stone Island, so check road and causeway conditions first." },
+{ id: "n6-fema-howto", outlet: "News 6", ts: "2026-11-25T16:03", tk: true, rating: "B2", tags: ["aid"],
+title: "Here's how Florida storm and flood victims apply for FEMA disaster assistance",
+url: "https://www.clickorlando.com/news/local/2026/11/25/heres-how-florida-storm-and-flood-victims-apply-for-fema-disaster-assistance/",
+sum: "News 6 reports the President approved a major disaster declaration for parts of Florida. The story says it currently covers Brevard, Indian River, Martin, Okeechobee, Palm Beach and St. Lucie counties, and that residents of other storm-hit areas, including Seminole and Volusia, are not yet eligible for federal help.",
+rel: "A TV report, B2. It lists six counties while FEMA's own declarations feed lists seven (it also includes Hardee), so the story is slightly behind the official record. Either way Volusia is not on the list yet." },
+{ id: "fb-sie-femalist", outlet: "Facebook", ts: "2026-11-26T10:00", tk: false, rating: "C3", tags: ["aid", "social"],
+title: "Stone Island Estates Community Page: a resident says Volusia still is not showing on the DisasterAssistance.gov site",
+url: "https://www.facebook.com/groups/697895013629750",
+sum: "A resident posted a link to the DisasterAssistance.gov home page and said Volusia County still is not showing there. A neighbor replied, about half an hour before the page was read, that they were told to be proactive and fill out the application anyway.",
+rel: "Neighbor posts in a private group, so C3. It matches the official record: FEMA's declaration still lists seven other counties and not Volusia. The county's advice has been to apply anyway." },
+{ id: "fb-sie-thanks", outlet: "Facebook", ts: "2026-11-26T10:15", tk: false, rating: "C3", tags: ["social"],
+title: "Stone Island Estates Community Page: a resident thanks a neighbor for helping with their dogs during the flood",
+url: "https://www.facebook.com/groups/697895013629750",
+sum: "A resident wrote a thank-you to a neighbor who has shown up for her family and their dogs during the flood, called the community lucky, wished everyone a safe Thanksgiving and said to reach out if anyone needs anything.",
+rel: "A neighbor post in a private group, so C3 and not a source of facts. Included as a morale signal on the holiday." },
+{ id: "fb-sie-diapers", outlet: "Facebook", ts: "2026-11-26T10:25", tk: false, rating: "C3", tags: ["aid", "social"],
+title: "Stone Island Estates Community Page: a member offers baby diapers to anyone who needs them",
+url: "https://www.facebook.com/groups/697895013629750",
+sum: "A member asked whether anyone needs baby diapers, offering newborn, size 1 and size 2.",
+rel: "A neighbor offer in a private group, so C3. Included as a sign of residents sharing supplies." },
+{ id: "noaa-1126a", outlet: "NOAA", ts: "2026-11-26T06:30", tk: true, rating: "A1", tags: ["river"],
+title: "NOAA gauge SNFF1, St. Johns River near Sanford: 8.57 ft at 6:30 AM Thursday, forecast unchanged at an 8.7 ft crest",
+url: "https://water.noaa.gov/gauges/SNFF1",
+sum: "The official gauge read 8.57 feet at 6:30 AM Thursday, up only 0.07 foot from 8.50 feet at 8:30 PM Wednesday and holding near 8.57 to 8.58 feet since about 3 AM. It is still in major flood. The latest forecast is still the one issued at 8:12 PM Wednesday: crest about 8.7 feet around 7:00 PM Thursday, holding through Tue 1 Dec at 7:00 PM, then 8.6 feet to the end of the forecast on Wed 2 Dec at 7:00 PM. No newer forecast had been issued when this was checked at 7:45 AM. Nearby gauges: above Lake Harney 13.20 ft, DeLand 6.02, Astor 4.40, Cocoa 18.37. DeLand is still forecast to reach about 6.4 feet on Saturday.",
+rel: "Primary data. The crest height and time did not change from the last report, so there is no new increase to report, and the rise has slowed to a crawl. Check the live gauge for anything newer." },
+{ id: "nws-afd-1126", outlet: "NWS", ts: "2026-11-26T07:06", tk: true, rating: "B1", tags: ["weather", "river"],
+title: "NWS Melbourne forecast discussion, 7:06 AM Thursday: dry and cooler, all five St. Johns river points stay in major flood",
+url: "https://forecast.weather.gov/product.php?site=MLB&issuedby=MLB&product=AFD",
+sum: "The hydrology section says river flood warnings remain in effect for Cocoa, Geneva, Astor, DeLand and Sanford on the St. Johns, and all five points are in major flood. NWS expects prolonged flooding and says any additional rain across the basin may lead to more rises. River forecasts go out twice a day from the Southeast River Forecast Center with NWS Melbourne. The point forecast table shows no rain chance Thursday or Friday, with highs in the upper 60s and lows around 50 in the Orlando and Sanford area. The coastal flood advisory ended at 11 AM Thursday. The key messages, readable this run, say a reinforcing cold front brings drier, cooler air through Saturday with near-zero rain chances Friday and Saturday, and that conditions trend wetter late this weekend into early next week. They also say additional river rises after rainfall cannot be ruled out.",
+rel: "Primary source. Nothing in it raises the river outlook, and the dry two days help. The key messages now confirm the weekend outlook: dry Friday and Saturday, then wetter late Sunday into early next week. That is the main thing that could change the river forecast, so watch Monday and Tuesday rain totals." },
+{ id: "fb-sie-subpumps", outlet: "Facebook", ts: "2026-11-26T01:00", tk: false, rating: "C3", tags: ["utilities", "social"],
+title: "Stone Island Estates Community Page: a resident asks for spare submersible pumps",
+url: "https://www.facebook.com/groups/697895013629750",
+sum: "A resident asked whether anyone has extra submersible pumps, saying everyone is closed tomorrow for Thanksgiving and a couple more are needed to keep up the fight against the water. No replies showed when the page was read.",
+rel: "A neighbor request in a private group, so C3. It fits other reports of residents pumping water out of homes around the clock. Contact the poster through the group if you have a pump to spare." },
+{ id: "n6-mosquito", outlet: "News 6", ts: "2026-11-25T23:11", tk: true, rating: "B3", tags: ["background"],
+title: "As floodwaters recede in Central Florida, health officials warn of increased mosquito risk",
+url: "https://www.clickorlando.com/news/local/2026/11/26/as-floodwaters-recede-in-central-florida-health-officials-warn-of-increased-mosquito-risk/",
+sum: "News 6 reports that after record rain and flooding, residents in some of the hardest-hit areas, including Port Orange, are bracing for a surge in mosquitoes fed by standing water. The story notes Florida is in one of its worst outbreaks of dengue fever on record, with 669 locally acquired cases reported this year, mostly in the Tampa Bay area counties.",
+rel: "A TV report, B3 because it is a general health outlook. The headline says floodwaters recede, but the St. Johns near Stone Island is still at its crest, so the mosquito concern applies to standing water now and to the weeks after the river falls." },
+{ id: "fb-sie-neighbors", outlet: "Facebook", ts: "2026-11-25T23:00", tk: false, rating: "C3", tags: ["social"],
+title: "Stone Island Estates Community Page: a couple staying on the island offers a hand to neighbors who need help",
+url: "https://www.facebook.com/groups/697895013629750",
+sum: "A resident wrote that she and her husband are staying home for Thanksgiving to keep an eye on their house as the water keeps rising. Their house is elevated so they are doing okay for now, and she says they know neighbors may need an extra helping hand. The post had about 25 reactions when the page was read, and the rest of the text was not expanded.",
+rel: "A neighbor post in a private group, so C3 and not a source of facts. Included as a sign of residents checking on each other during the holiday." },
+{ id: "n6-geneva", outlet: "News 6", ts: "2026-11-25T22:20", tk: true, rating: "B2", tags: ["access", "river"],
+title: "Flooding turns Geneva road into a parking lot, forcing residents to travel by boat",
+url: "https://www.clickorlando.com/news/local/2026/11/26/flooding-turns-geneva-road-into-parking-lot-forcing-residents-to-travel-by-boat/",
+sum: "News 6 reports much of Merganser Way in Geneva is underwater, so residents leave their cars on the flooded road and head home by boat or canoe. One resident said the water was three inches below his finished floor and still rising when he spoke with the reporter, and that his well and septic system are underwater.",
+rel: "A TV report from Geneva, upriver from Stone Island near the Lake Harney gauge that sits at a record 13.2 feet. It is not about Stone Island, but it shows the same flood and the same boat-to-the-car routine." },
+{ id: "fb-sie-markers", outlet: "Facebook", ts: "2026-11-25T21:00", tk: false, rating: "C3", tags: ["access", "social"],
+title: "Stone Island Estates Community Page: a couple asks for donated road markers to mark the main road in and out",
+url: "https://www.facebook.com/groups/697895013629750",
+sum: "A member asked whether anyone has extra road markers to donate for marking the main road on and off the island, saying she and her husband will put them out and that markers help a lot once the sun goes down. One person had reacted when the page was read.",
+rel: "A neighbor post in a private group, so C3. It is a practical safety need because the road edge is hard to see after dark with water over it. Contact the poster through the group if you have markers." },
+{ id: "fb-sie-water", outlet: "Facebook", ts: "2026-11-25T19:50", tk: false, rating: "C3", tags: ["utilities", "social"],
+title: "Stone Island Estates Community Page: a member asks how people staying on the island handle toilets and dishes",
+url: "https://www.facebook.com/groups/697895013629750",
+sum: "A member asked how residents who are staying in their homes are dealing with toilets and washing dishes with the sewer down. Three replies had come in when the page was read, and the same thread sits near a moderator-started light thread asking where everyone will go first once they can leave the island.",
+rel: "A neighbor question in a private group, so C3, and the replies were not read in full. It lines up with the HOA notice that residents must not use toilets or household drains and should use the comfort stations." },
+{ id: "fb-sie-morale", outlet: "Facebook", ts: "2026-11-25T21:15", tk: false, rating: "C3", tags: ["social"],
+title: "Stone Island Estates Community Page: a longtime resident writes about feeling helpless and invites neighbors to call",
+url: "https://www.facebook.com/groups/697895013629750",
+sum: "A resident in his seventies wrote that he has never felt so helpless and that this is the most humbling thing he has been through, and he invited anyone who feels the same to call him rather than suffer alone. Neighbors replied within minutes with support.",
+rel: "A personal post in a private group, so C3 and not a source of facts. Included as a sign of how neighbors are coping and checking on each other." },
+{ id: "wftv-femawait", outlet: "WFTV 9", ts: "2026-11-25T19:56", tk: true, rating: "B2", tags: ["aid", "access"],
+title: "Seminole County families wait for FEMA decision as hundreds remain flooded",
+url: "https://www.wftv.com/news/local/seminole-county-families-wait-fema-decision-hundreds-remain-flooded/VMIUJ2GLKRE55GSACQDW7ZND2I/",
+sum: "WFTV says flooding has affected nearly 500 homes in Seminole County and officials are doing damage assessments for a new disaster request. Only the headline and summary line were read for this report, so details are not included.",
+rel: "Seminole County, not Volusia, and only the summary was read, so B2. It matches the other TV reports that Seminole is waiting on a second federal request. Volusia is in the same position per FEMA's record." },
+{ id: "fox35-rising", outlet: "FOX 35", ts: "2026-11-25T19:56", tk: true, rating: "B2", tags: ["river", "access"],
+title: "FOX 35: Rising St. Johns River floods homes and roads across Central Florida",
+url: "https://www.fox35orlando.com/news/rising-st-johns-river-floods-homes-roads-across-central-florida",
+sum: "FOX 35 says water continues to rise along the St. Johns River, threatening homes and flooding streets across Seminole County, and that flooding is also getting worse in Volusia County where homeowners are worried about how much higher the water will go. Only the headline and summary line could be read for this report.",
+rel: "Reliable outlet but only the summary was read, so B2. It adds no new numbers and fits the NOAA forecast of a small further rise to about 8.7 ft." },
+{ id: "nws-1125d", outlet: "NWS", ts: "2026-11-25T20:30", tk: true, rating: "B1", tags: ["river", "weather"],
+title: "NWS Melbourne Flood Warnings, 8:17 to 8:32 PM Wednesday: Sanford steady at 8.6 to 8.7 ft into early next week",
+url: "https://forecast.weather.gov/product.php?site=MLB&issuedby=MLB&product=FLW",
+sum: "The evening warnings were reissued for the river points. For Sanford the stage was 8.5 feet at 7:30 PM and NWS expects it to stay steady between 8.6 and 8.7 feet through early next week, which matches the gauge forecast and drops the stray 8.5 foot wording from the afternoon text. Near DeLand the stage was 5.9 feet, forecast to rise above its former record to 6.4 feet this weekend and linger into early next week. Above Lake Harney is 13.2 feet and steady through late week, then a slow decline. Astor is 4.3 feet and steady between 4.3 and 4.4 feet.",
+rel: "Primary source, read through the NWS alerts feed. It agrees with NOAA's 8:12 PM forecast. The Sanford impact text starts at 9.0 feet, above the expected crest." },
+{ id: "noaa-1125e", outlet: "NOAA", ts: "2026-11-25T20:30", tk: true, rating: "A1", tags: ["river"],
+title: "NOAA gauge SNFF1, St. Johns River near Sanford: 8.50 ft at 8:30 PM, new forecast keeps the 8.7 ft crest",
+url: "https://water.noaa.gov/gauges/SNFF1",
+sum: "The official gauge read 8.50 feet at 8:30 PM Wednesday, up from 8.46 feet at 4:30 PM and still in major flood. NOAA issued a new forecast at 8:12 PM. The crest is unchanged at about 8.7 feet around 7:00 PM Thursday, holding through Tue 1 Dec at 7:00 PM, then 8.6 feet to the end of the forecast, now Wed 2 Dec at 7:00 PM (the window simply runs about six hours longer). Nearby gauges: above Lake Harney 13.19 feet, DeLand 5.93, Astor 4.34, Cocoa 18.40 at 8:15 PM. DeLand is still forecast to reach about 6.4 feet by the weekend.",
+rel: "Primary data. Compared with the 2:04 PM forecast the crest height and time did not change, so there is no new increase to report. Check the live gauge for anything newer." },
+{ id: "wesh-sanford2", outlet: "WESH 2", ts: "2026-11-25T18:51", tk: true, rating: "B1", tags: ["access", "aid", "river"],
+title: "WESH 2: Rising floodwaters close more Sanford roads, zoo and civil courthouse in Seminole County",
+url: "https://www.wesh.com/article/floodwaters-close-roads-civil-courthouse-seminole-county/74535289",
+sum: "Lake Monroe floodwater is closing more of Sanford: the civil courthouse, Riverwalk, Fort Mellon Park and Lee P. Moore Park are closed, along with State Road 46 near Geneva, Seminole Boulevard on the downtown lakefront and roads around Marina Isle. The Central Florida Zoo is closed indefinitely, with animals and staff safe. Seminole's emergency management director says SR 46 could stay closed until at least 18 Dec and water could stay in some homes until Christmas. He hopes FEMA staff on the ground will help get the county declared, and the county added two distribution sites, for four total. He urges people to photograph damage and gather insurance papers before leaving.",
+rel: "Reliable outlet, with named officials, so B1. It is Seminole County, not Stone Island, but it is the same river and the same wait for a federal declaration. The photograph-and-document advice applies to Stone Island residents too." },
+{ id: "nws-afd-1125c", outlet: "NWS", ts: "2026-11-25T18:40", tk: true, rating: "B1", tags: ["weather", "river"],
+title: "NWS Melbourne forecast discussion, 6:40 PM Wednesday: little rain left tonight, dry Thursday to Saturday, Sunday night and Monday uncertain",
+url: "https://forecast.weather.gov/product.php?site=MLB&issuedby=MLB&product=AFD",
+sum: "NWS says all St. Johns River points in east central Florida are in major flood and that additional rises after rainfall cannot be ruled out. The Flood Watch ends at 1 AM Thursday. Rain chances fall through the evening with most likely totals up to about a quarter inch and a high end of 0.1 to 0.5 inch. Thursday and Friday are drier, breezy and cooler, and Saturday stays dry. For Sunday night into Monday the models split: a Gulf low could bring more rain to east central Florida, or a dry cold front could pass instead.",
+rel: "Primary source. The 6:40 PM update keeps the same outlook as the 2:29 PM discussion and pins the uncertain rain window to Sunday night into Monday. Watch the weekend forecasts." },
+{ id: "wesh-astor2", outlet: "WESH 2", ts: "2026-11-25T18:29", tk: true, rating: "B2", tags: ["river", "access"],
+title: "WESH 2: St. Johns River near Astor keeps rising, Lake County activates its emergency center",
+url: "https://www.wesh.com/article/st-johns-river-near-astor-continues-to-rise/74535240",
+sum: "The river near Astor is still in major flood and officials say it could take weeks to come down. Lake County's emergency operations center is activated for Astor, Lake Mack and Pine Lakes, the director asks people to stay out of low-lying neighborhoods and off flooded roads, two sandbag sites are open, and county phone lines stay open through the holiday weekend. A long-time Astor landowner says some houses already have water inside.",
+rel: "Lake County, downstream of Stone Island, so B2. It matches the NWS Astor warning of steady 4.3 to 4.4 ft. Useful as a sign of how long the river may stay high along its whole length." },
+{ id: "wesh-stoneisland2", outlet: "WESH 2", ts: "2026-11-25T18:04", tk: true, rating: "B1", tags: ["utilities", "access", "aid"],
+title: "WESH 2: Flooding overwhelms homes and sewer systems in Volusia's Stone Island",
+url: "https://www.wesh.com/article/flooding-homes-sewer-systems-volusia-stone-island/74534887",
+sum: "WESH reports floodwater has pushed into homes on Stone Island and sewage is backing up as the river keeps rising. One homeowner was still moving sandbags to the front door after water had entered. A resident says neighbors have shared videos of ankle-deep water inside homes and reported alligators nearby, and that without working sewer they cannot do laundry, dishes or showers. The county relief station on the island offers showers, restrooms and laundry. Emergency Management Director Clint Mecham says the flooding will not go away quickly, the area could stay flooded for an extended period, and pumping the water out as the river falls is unlikely to work.",
+rel: "Reliable outlet, and it matches the HOA sewage notices and the earlier News 6 report, so B1. The story says the river is expected to crest Wednesday, which is out of date: NOAA's forecast is a crest of about 8.7 ft on Thursday evening." },
+{ id: "n6-sanford2", outlet: "News 6", ts: "2026-11-25T17:19", tk: true, rating: "B2", tags: ["access", "river"],
+title: "News 6: Rising St. Johns River threatens Sanford homes ahead of Thanksgiving",
+url: "https://www.clickorlando.com/news/local/2026/11/25/rising-st-johns-river-threatens-sanford-homes-ahead-of-thanksgiving/",
+sum: "In the St. Johns River Estates neighborhood of Sanford residents are getting around flooded streets on foot, by kayak and by canoe, with some reporting water close to 4 feet deep. Cars are parked along nearby roads and some water has reached garages. Seminole emergency managers warn many homes could flood inside and urge at-risk families to make evacuation plans. The story says the river is expected to crest this weekend and that it could take more than a month for the water to recede.",
+rel: "Reliable outlet, Seminole County rather than Stone Island, so B2. The crest wording (this weekend) differs from NOAA's Thursday evening forecast for the Sanford gauge, so treat the NOAA timing as the better figure." },
+{ id: "noaa-1125d", outlet: "NOAA", ts: "2026-11-25T16:30", tk: true, rating: "A1", tags: ["river"],
+title: "NOAA gauge SNFF1, St. Johns River near Sanford: 8.46 ft at 4:30 PM, forecast unchanged at an 8.7 ft crest",
+url: "https://water.noaa.gov/gauges/SNFF1",
+sum: "The official gauge read 8.46 feet at 4:30 PM Wednesday, up from 8.44 feet an hour earlier and still in major flood. No new forecast has come out since 2:04 PM: crest about 8.7 feet around 7:00 PM Thursday, holding through Tue 1 Dec at 7:00 PM, then 8.6 feet to the end on Wed 2 Dec, 1:00 PM. Nearby gauges barely moved: above Lake Harney 13.23 feet, DeLand 5.89, Astor 4.27, Cocoa 18.43. The 2:28 PM NWS warning text says 8.5 feet this weekend in one line and 8.7 feet tomorrow evening in another.",
+rel: "Primary data. The reading and the forecast agree with the NWS warning on the 8.7 foot crest. The warning's 8.5 foot line looks like carried-over wording, so rely on the gauge forecast. Check the live gauge for anything newer." },
+{ id: "fb-sie-drone", outlet: "Facebook", ts: "2026-11-25T17:15", tk: false, rating: "C3", tags: ["social"],
+title: "Stone Island Estates Community Page: a member asks whether anyone has posted drone footage of the flood",
+url: "https://www.facebook.com/groups/697895013629750",
+sum: "A member posted a short question asking if anyone has shared drone footage of the flooding. No replies were visible yet when the page was read. The group's other recent post is the hold-mail form already reported.",
+rel: "A neighbor question in a private group, so C3, and it carries no new facts about conditions. Included because aerial footage from residents could help others judge water depth and road access." },
+{ id: "deltona-closure", outlet: "City of Deltona", ts: "2026-11-25T17:00", tk: false, rating: "B2", tags: ["aid"],
+title: "City of Deltona: City Hall closed Thursday and Friday for Thanksgiving",
+url: "https://www.deltonafl.gov/",
+sum: "The City of Deltona website lists City Hall as closed Thursday 26 Nov and Friday 27 Nov for the Thanksgiving holiday. No flood, sandbag or road-closure notice specific to Stone Island was on the homepage when it was read. CFDR separately lists Volusia comfort stations, including Deltona's, as scheduled to close on Thanksgiving Day.",
+rel: "Official city site, but a homepage notice with no hours, so B2. Plan ahead for anything that needs city staff, and use 911 for emergencies and the county hotline at 866-345-0345 for flood help." },
+{ id: "nws-1125c", outlet: "NWS", ts: "2026-11-25T14:28", tk: true, rating: "B1", tags: ["river", "weather"],
+title: "NWS Melbourne Flood Warning, 2:28 PM Wednesday: St. Johns near Sanford to crest at 8.7 ft Thursday evening, approaching the flood of record",
+url: "https://forecast.weather.gov/product.php?site=MLB&issuedby=MLB&product=FLW",
+sum: "The Flood Warning for the St. Johns River near Sanford continues until further notice. It says the stage was 8.4 feet at 1:30 PM Wednesday, major flooding is occurring and forecast, and the river is expected to crest at 8.7 feet Thursday evening and linger into early next week. NWS says this approaches the flood of record. The Sanford impact text starts at 9.0 feet, when flooding becomes more significant on the waterfront. Same-day warnings for the other nearby points: Astor stage 4.3 feet, crest 4.4 feet Thursday afternoon, with major long-duration flooding at 4.5 feet; near DeLand stage 5.9 feet, forecast to pass its former record at 6.4 feet Saturday evening; above Lake Harney 13.2 feet, crest 13.3 feet Wednesday evening.",
+rel: "Primary source, and it matches the 2:04 PM NOAA forecast, so the two official products now agree on the 8.7 foot crest. The earlier 9:48 AM warning still said 8.5 feet. Note the text says 8.7 feet \"tomorrow evening\", which lines up with the gauge forecast of about 7 PM Thursday." },
+{ id: "wftv-declare", outlet: "WFTV 9", ts: "2026-11-25T13:13", tk: true, rating: "B1", tags: ["aid"],
+title: "Donald Trump approves disaster declaration for parts of Florida, but Seminole and Volusia still wait",
+url: "https://www.wftv.com/news/local/donald-trump-approves-disaster-declaration-parts-florida/7RPCMRLURVFVDDSJMRL76JJMYE/",
+sum: "WFTV says the president approved a Major Disaster Declaration for the first storm, with funding for individuals in Brevard, Indian River, Martin, Okeechobee, Palm Beach and St. Lucie counties, for flooding that began Oct. 31. The story says major flooding continues in Seminole and Volusia counties from the second storm, and that Gov. DeSantis has filed an expedited aid request covering eight counties. The state first asked for a declaration on Nov. 9.",
+rel: "Confirmed by FEMA's OpenFEMA record, which lists declaration 4956 dated 24 Nov for seven counties (it also lists Hardee) and none in Volusia. So Volusia residents are still waiting. The county advice stands: file a FEMA application now so your information is on record if Individual Assistance is added." },
+{ id: "wftv-courthouse", outlet: "WFTV 9", ts: "2026-11-25T15:08", tk: true, rating: "B2", tags: ["access", "aid"],
+title: "St. Johns River floods surround Sanford courthouse, causing closure",
+url: "https://www.wftv.com/news/local/seminole-county/st-johns-river-floods-surround-sanford-courthouse-causing-closure/BRWPOBYPQZADNMFG4BGH4FWJNA/",
+sum: "Seminole County closed the Civil Courthouse in Sanford on Wednesday as river water began surrounding it, officials said at a 1 PM briefing. Criminal court operations are not affected. Officials warned that people in stilt homes cut off by water cannot get ambulances to them. The county opened a mobile comfort station in northwest Seminole County with showers, restrooms and laundry, plus supply points at North Branch Library and Seminole Community Church. The river is still expected to crest near historic levels over the Thanksgiving weekend.",
+rel: "This is Seminole County, not Volusia, but it is the same river a few miles upstream and shows what the crest is doing to infrastructure. Single outlet so far, so rated B2. The emergency-access warning for cut-off homes applies on Stone Island too: call 911 early." },
+{ id: "wftv-furniture", outlet: "WFTV 9", ts: "2026-11-25T15:59", tk: true, rating: "B2", tags: ["aid"],
+title: "Daytona Beach furniture donation helps Volusia County families recover from floods",
+url: "https://www.wftv.com/news/local/daytona-beach-furniture-donation-helps-volusia-county-families-recover-floods/HLVCQIWH3NG7DNEYHRU7GEVGSY/",
+sum: "A donation of hundreds of pieces of hotel furniture from a Daytona Beach Hilton renovation, including beds, desks, dressers and lamps, is growing into a wider community effort. Local businesses, advocates and nonprofits are collecting furniture, clothing, food, toys and cleaning supplies for families in the hardest-hit neighborhoods, with volunteers moving and storing the items.",
+rel: "A recovery lead rather than a Stone Island item, since it centers on Daytona Beach neighborhoods like Midtown. It is a sign of how donation channels are forming. Watch for a way for river-area families to request items." },
+{ id: "fb-sie-mailhold", outlet: "Facebook", ts: "2026-11-25T16:30", tk: false, rating: "C3", tags: ["access", "social"],
+title: "Stone Island Estates Community Page: a neighbor shares the hold-mail form for residents who have evacuated",
+url: "https://www.facebook.com/groups/697895013629750",
+sum: "A member posted a photo of the Postal Service hold-mail form (PS Form 8076) and said evacuated residents can fill it out and return it to the Deltona Boulevard Post Office. Held mail can be picked up there during open hours with a driver license, the hold runs 30 days and can be cancelled sooner, and fewer trips in and out of the island helps. One neighbor thanked the poster.",
+rel: "A neighbor post in a private group, so C3. Check with the Post Office before relying on it. Useful for anyone who has left the island or is thinking about it." },
+{ id: "fb-sie-rain", outlet: "Facebook", ts: "2026-11-25T16:20", tk: false, rating: "C3", tags: ["weather", "social"],
+title: "Stone Island Estates Community Page: a resident reports about half an inch of rain in 24 hours",
+url: "https://www.facebook.com/groups/697895013629750",
+sum: "A neighbor reports about half an inch of rain in the last 24 hours, measured by a phone weather app and a home rain gauge that agree. The group also posted the 2:04 PM NOAA river chart again, showing 8.43 ft observed and the 8.70 ft forecast plateau, and a lost-and-found note about keys left at the comfort station bathrooms.",
+rel: "Neighbor report, so C3, but it fits the NWS forecast discussion that expected up to about half an inch. The chart posted matches the NOAA forecast in this report." },
+{ id: "noaa-1125c", outlet: "NOAA", ts: "2026-11-25T15:30", tk: true, rating: "A1", tags: ["river"],
+title: "NOAA gauge SNFF1, St. Johns River near Sanford: 8.44 ft at 3:30 PM, forecast crest raised again to 8.7 ft",
+url: "https://water.noaa.gov/gauges/SNFF1",
+sum: "The official gauge read 8.44 feet at 3:30 PM Wednesday, up from 8.36 feet at 9:30 AM and still in major flood. A new NOAA forecast issued at 2:04 PM puts the crest at about 8.7 feet around 7:00 PM Thursday, up 0.2 foot from the 8.5 foot crest issued that morning and 0.3 foot above the 8.4 foot crest shown through Tuesday night. It holds there through Tue 1 Dec at 7:00 PM, then settles at 8.6 feet through the end of the forecast on Wed 2 Dec, 1:00 PM. The nearby gauges did not change much: above Lake Harney 13.22 feet, DeLand 5.88, Astor 4.26, Cocoa 18.43.",
+rel: "Primary data, and the second forecast increase in one day. The crest is now about a day later and a couple tenths higher than the morning forecast, and the plateau runs longer. A Stone Island neighbor also posted the same NOAA chart in the Facebook group, so the numbers match what residents are seeing. Check the live gauge for anything newer." },
+{ id: "nws-afd-1125b", outlet: "NWS", ts: "2026-11-25T14:29", tk: true, rating: "B1", tags: ["weather", "river"],
+title: "NWS Melbourne forecast discussion, 2:29 PM Wednesday: rain tapering tonight, dry Thursday through Saturday",
+url: "https://forecast.weather.gov/product.php?site=MLB&issuedby=MLB&product=AFD",
+sum: "The afternoon discussion says widespread light rain is thinning out across east central Florida, and the latest high-resolution guidance shows little additional rainfall, usually up to a quarter inch overnight and at most about half an inch in the heavy end of the range. The Flood Watch for Brevard and south runs until 1 AM Thursday. Drier air arrives Thursday behind a cold front, with breezy west winds gusting 25 to 30 mph and cooler highs, and the dry weather holds through Saturday. Moisture returns Sunday, and forecasters say Sunday night into Monday could go two ways: a Gulf low with higher rainfall, or a front with lower totals. On the river, all St. Johns points in east central Florida are in major flood and additional rises after mid-week rain cannot be ruled out.",
+rel: "The primary weather source, and it trims the rain risk for this week compared with the morning outlook. The open question is Sunday night into Monday: more rain on saturated ground would slow the river's fall. Watch the NOAA forecast Friday and the weekend." },
+{ id: "volusia-cleanup", outlet: "Volusia County", ts: "2026-11-25T14:56", tk: true, rating: "A1", tags: ["aid"],
+title: "Flood-affected Volusia County residents can now submit requests for property cleanup assistance",
+url: "https://www.volusia.org/news/news-releases.stml?portalProcess_dd_0_1_1=showPublicPosting&calendar_entry_id=93234",
+sum: "Volusia County is connecting residents with Crisis Cleanup, a service that matches property owners with volunteer disaster recovery groups. Help can include removing water-damaged flooring and drywall, mucking out homes, hauling disaster debris and mold mitigation. Residents call the Crisis Cleanup hotline at 813-278-7632 to describe the damage and the work needed, and the line stays open through Friday 11 Dec. It is free, but a request does not guarantee help: volunteer groups review the database and choose projects by their capacity, then contact the resident directly. The hotline handles cleanup only, not financial aid, housing or other services.",
+rel: "A practical option once the water drops, and it works separately from FEMA and the state recovery center. Expect a wait while volunteer groups claim projects, and keep photos of the damage for insurance and FEMA before anything is hauled out." },
+{ id: "volusia-fema", outlet: "Volusia County", ts: "2026-11-25T14:10", tk: true, rating: "A1", tags: ["aid"],
+title: "Flood-impacted Volusia County residents encouraged to apply now for potential FEMA assistance",
+url: "https://www.volusia.org/news/news-releases.stml?portalProcess_dd_0_1_1=showPublicPosting&calendar_entry_id=93232",
+sum: "The county says Volusia is not yet in the presidential disaster declaration, but federal and state officials encourage affected residents to apply with FEMA now so their information is on file if Individual Assistance is later authorized. At DisasterAssistance.gov, residents enter the damaged property's ZIP code, choose Severe Storms and Flooding, Oct. 31, 2026 to present, and select Volusia County. A message saying the county is not in a declared area will appear, and the county says to ignore it and continue. Applicants can list property damage, emergency needs such as loss of utilities or access to the home, and other expenses. Applying does not guarantee money and does not mean assistance has been authorized for Volusia.",
+rel: "This answers the question many residents have been asking. It costs nothing to get on file, and it saves time if Volusia is added later. Insurance claims should still be filed first, per FEMA's guidance for the six declared counties." },
+{ id: "volusia-river", outlet: "Volusia County", ts: "2026-11-24T16:43", tk: true, rating: "A1", tags: ["river", "access"],
+title: "Volusia County provides update on St. Johns River conditions as prolonged impacts are anticipated",
+url: "https://www.volusia.org/news/news-releases.stml?portalProcess_dd_0_1_1=showPublicPosting&calendar_entry_id=93225",
+sum: "The county says impacts along the St. Johns are expected to last weeks or in some areas months. It lists the river points affecting Volusia: above Lake Harney near its crest and past the Hurricane Ian record, Sanford and Lake Monroe in major flood and rising into early next week, DeLand approaching the Ian record, and Astor rising for several days. It notes another half inch to 2 inches of basin rain through Wednesday afternoon and says no-wake rules for boaters are strictly enforced. Residents who can no longer safely reach their homes, supplies or utilities are urged to consider alternative accommodations and to download the Volusia Emergency Management app. The county says it is in contact with several HOA presidents along the river.",
+rel: "Posted Tuesday afternoon, so the crest timing it gives (early next week) is older than NOAA's latest forecast, which now puts the Sanford crest on Thursday and holds it into early next week. The advice to leave if you can no longer get in or out safely is the county's own wording." },
+{ id: "fox35-meal", outlet: "FOX 35", ts: "2026-11-25T10:57", tk: true, rating: "B2", tags: ["aid"],
+title: "Daytona Beach to host free Thanksgiving meal for residents affected by floods",
+url: "https://www.fox35orlando.com/news/daytona-beach-host-free-thanksgiving-meal-residents-affected-floods",
+sum: "Daytona Beach's mayor is inviting residents affected by the recent flooding to a free community Thanksgiving dinner at the Cherry Cultural and Educational Center at 1 PM Thursday. Meals are first come, first served for 300 people while supplies last, prepared by Bethune-Cookman University's dining team with local sponsors.",
+rel: "A drive from Stone Island, so check road and causeway conditions first. Limited to 300 meals, so arrive early if you plan to go." },
+{ id: "n6-help", outlet: "News 6", ts: "2026-11-25T13:49", tk: true, rating: "B2", tags: ["aid"],
+title: "Where Central Florida flood victims can find help",
+url: "https://www.clickorlando.com/news/local/2026/11/25/where-central-florida-flood-victims-can-find-help/",
+sum: "A News 6 roundup says residents can call 211 to be pointed to shelter, food and cleanup help. For Flagler, Volusia and Brevard counties the 211Brevard website lists resources, and a statewide animal response coalition has a phone line for livestock and pet help. FEMA individual assistance is open for Brevard residents, and the story points readers with insurance to file claims first. Most of the listed cleanup kits and portals are for Brevard County.",
+rel: "Mostly Brevard-focused, but the 211 line and the 211Brevard site cover Volusia. For Volusia-specific steps, use the county's FEMA and Crisis Cleanup notices above." },
+{ id: "fb-sie-rescue-q", outlet: "Facebook", ts: "2026-11-25T14:30", tk: false, label: "RECENT", rating: "C3", tags: ["rescue", "access", "social"],
+title: "Stone Island Estates Community Page: a resident asks who to contact for rescue, neighbors offer rides",
+url: "",
+sum: "A resident asked the group who to contact for a rescue. Neighbors replied within the hour: one said he has a lifted truck and can reach most roads on the island but warned the water is deep, and another offered to pick up residents on two of the streets. The thread had a handful of replies when checked.",
+rel: "Neighbor help is generous but risky in deep, moving water with alligators around. For anyone who needs to get out, call 911 first. Private group, so this is summarized without names or phone numbers." },
+{ id: "fb-sie-county-text", outlet: "Facebook", ts: "2026-11-25T13:30", tk: false, label: "RECENT", rating: "C3", tags: ["utilities", "social"],
+title: "Stone Island Estates Community Page: neighbor says to follow the HOA drain instructions over a county text and call",
+url: "",
+sum: "A resident posted that neighbors should disregard a text and phone call received from the county and follow the instructions the HOA posted the day before, with an image of the HOA notice that tells everyone to stop using toilets, sinks, showers and all household drains. The post does not say what the county message said.",
+rel: "Unverified and unclear: it is not stated what the county message told residents. The HOA notice itself matches the News 6 report and the stop-use warning already in this feed. If you got a county text or call, check it with the HOA or Volusia County before acting on either one." },
+{ id: "fb-sie-forecast", outlet: "Facebook", ts: "2026-11-25T14:50", tk: false, label: "RECENT", rating: "C2", tags: ["river", "social"],
+title: "Stone Island Estates Community Page: a resident shares the newest NOAA forecast chart",
+url: "",
+sum: "A resident posted a screenshot of the NOAA Sanford gauge chart showing the observed level at 8.43 feet and the forecast crest of 8.70 feet from the 2:04 PM forecast, holding flat past 2 December. A neighbor commented that it may be a wrap and to stay vigilant.",
+rel: "The screenshot matches the official NOAA numbers, so it is a reliable relay of the new forecast. It shows residents are already seeing the higher crest." },
+{ id: "ig-sheriff-livestock", outlet: "Instagram", ts: "2026-11-25T15:13", tk: false, label: "RECENT", rating: "B2", tags: ["rescue", "aid", "social"],
+title: "Volusia Sheriff's Office (Instagram): high-water trucks help ranchers, livestock emergency line",
+url: "https://www.instagram.com/volusia.sheriff/",
+sum: "A post from the Sheriff's Office says the Florida Cattlemen's Association is helping ranchers hit by the flooding and that sheriff's high-water trucks help get them to the animals. For livestock and animals at imminent risk, it gives a call line of 833-264-6250. It is the same number the News 6 help roundup lists for the statewide animal response coalition.",
+rel: "Official account and matches the News 6 roundup. It is about livestock rather than homes, but it shows the Sheriff's high-water trucks are working in the county, and the number helps if you have animals you cannot move." },
+{ id: "ig-sentinel-rain", outlet: "Instagram", ts: "2026-11-23T12:00", tk: false, rating: "B2", tags: ["weather", "river", "background"],
+title: "Orlando Sentinel (Instagram): NWS reports rainfall totals near 25 inches from the Central Florida deluge",
+url: "https://www.instagram.com/p/DgFjQn-oTn3/",
+sum: "The Sentinel's post says last week's storm dropped more than 20 inches of rain in three days in the hardest-hit areas, which keeps feeding the flooding along the St. Johns River, according to the National Weather Service. The graphic headline cites totals near 25 inches. The post links to a full story in the Sentinel, which blocks automated access, so only the post text was read. A commenter recommends checking moisture in wall bottoms before closing up drywall.",
+rel: "First look at the Sentinel through its Instagram account, since its website blocks automated access. It is two days old and background, not a Stone Island update. The rainfall totals match what other outlets reported." },
+{ id: "ig-nws-elnino", outlet: "Instagram", ts: "2026-11-12T12:00", tk: false, rating: "B2", tags: ["weather", "river", "background"],
+title: "NWS Melbourne (Instagram): strong El Nino winters raise river flooding risk in Florida",
+url: "https://www.instagram.com/p/DfpOH2YDnM8/",
+sum: "A 12 Nov post from the National Weather Service in Melbourne, part of Florida El Nino Awareness Week, says strong El Nino winters bring above normal rain to Florida and raise the chance of river flooding across the state. The account is described as a prototype to test how useful Instagram is for NWS. Its recent posts are seasonal outlooks and El Nino explainers, with nothing on the current Stone Island flooding.",
+rel: "Official but general background, posted before the November rains. It is a reminder that the winter outlook leans wet, which matters for how long the river stays high. For live river numbers, use the NOAA gauge." },
+{ id: "noaa-1125b", outlet: "NOAA", ts: "2026-11-25T09:30", tk: true, rating: "A1", tags: ["river"],
+title: "NOAA gauge SNFF1, St. Johns River near Sanford: 8.36 ft at 9:30 AM, forecast crest raised to 8.5 ft",
+url: "https://water.noaa.gov/gauges/SNFF1",
+sum: "The official gauge read 8.36 feet at 9:30 AM Wednesday, up from 8.33 feet at 7:30 AM and still in major flood. A new NOAA forecast issued at 9:19 AM puts the crest at about 8.5 feet around 7:00 PM Wednesday, up 0.1 foot from the 8.4 foot crest in every forecast since Tuesday. It holds there through Mon 30 Nov at 1:00 PM, then settles at 8.4 feet through the end of the forecast on Wed 2 Dec (the earlier forecast eased to 8.3).",
+rel: "Primary data, and the first change to the forecast crest since it was set at 8.4 feet. The river was already near the old crest, so the plateau is simply a little higher and a little longer. Check the live gauge for anything newer." },
+{ id: "nws-1125", outlet: "NWS", ts: "2026-11-25T09:48", tk: true, rating: "B1", tags: ["river", "access"],
+title: "Flood Warning updated November 25 at 9:48 AM EST by NWS Melbourne FL",
+url: "https://forecast.weather.gov/product.php?site=MLB&issuedby=MLB&product=FLW",
+sum: "NWS Melbourne's warning for the St. Johns River near Sanford says major flooding is occurring and forecast, until further notice. At 9:30 AM the stage was 8.4 feet, and the river is expected to crest at 8.5 feet this evening and stay steady near that level through late week and into the weekend. It repeats the impact language for 8.0 feet: more significant flooding of low-lying structures and marinas in Volusia and Seminole counties, including Enterprise and Lake Monroe.",
+rel: "Official confirmation of the 8.5 foot crest, so the NOAA forecast change is not a one-off. Warnings like this are reissued regularly, so expect more of them." },
+{ id: "nws-afd-1125", outlet: "NWS", ts: "2026-11-25T06:50", tk: true, rating: "B1", tags: ["weather", "river"],
+title: "NWS Melbourne forecast discussion, 6:50 AM Wednesday: low pressure brings rain, river flooding prolonged",
+url: "https://forecast.weather.gov/product.php?site=MLB&issuedby=MLB&product=AFD",
+sum: "A low pressure system passes near east central Florida Wednesday with rain chances of 70 to 90 percent. Most areas get 0.5 to 1.5 inches with up to 3 inches possible, and the heavier totals fall in the Flood Watch area from Brevard south. Forecasters say this system should keep moving instead of stalling, with a 20 to 40 percent chance of embedded storms and gusts up to 50 mph. They add that river flooding stays prolonged, all St. Johns points in east central Florida are in major flood, and extra rises after mid-week rain cannot be ruled out. Coastal flooding and rough surf continue through at least Thursday.",
+rel: "The primary weather source behind the rain outlook in the TV forecasts. Volusia is not under the Flood Watch, but the river is slow to respond, so watch the gauge Thursday and Friday for any bump." },
+{ id: "n6-stoneisland", outlet: "News 6", ts: "2026-11-25T08:24", tk: true, rating: "B2", tags: ["rescue", "access", "utilities"],
+title: "Stone Island flooding: 2 high-water rescues in 2 days as residents rely on FEMA facilities",
+url: "https://www.clickorlando.com/news/local/2026/11/25/stone-island-flooding-2-high-water-rescues-in-2-days-as-residents-rely-on-fema-facilities/",
+sum: "News 6 says the neighborhood of roughly 182 houses has one way in and one way out and has seen two high-water rescues in two days. After the deputies' raft rescue of a boy who uses a wheelchair and an infant, county fire rescue crews took high-water vehicles into an impassable area to reach two stranded couples, a dog and their luggage. County pumps keep running along the road, and residents who remain are using portable showers and bathrooms the station says FEMA brought in. Residents are told not to use home toilets or drains, and the county has brought dumpsters for flood trash, one already full. A resident says the river has not crested, flooding may last weeks, and many neighbors plan to stay.",
+rel: "The most current on-the-ground report from the island. It lines up with the HOA notices about the comfort stations and the plumbing shutdown. The FEMA label is the station's wording, so treat who runs the facilities as unconfirmed; the HOA and county describe them as temporary comfort stations." },
+{ id: "em-stopuse-1124", outlet: "Email (SIHOA)", ts: "2026-11-24T14:01", tk: false, rating: "B2", tags: ["utilities", "access"],
+title: "SIHOA urgent notice: stop all use of toilets and household drains, sewage backups reported",
+url: "",
+sum: "An HOA notice forwarded by Jane Rourke says several residents are already reporting sewage backing up into their homes because the lift stations can no longer pump sewage off the island. It tells every resident to stop using toilets, sinks, showers, tubs, washing machines, dishwashers and all other drains right away, without waiting for a backup, and to use the temporary comfort stations at the corner of Stone Island Road and Timber Trail. It asks neighbors to pass the word to anyone not on the HOA list. The forward reached the inbox the morning of 25 Nov.",
+rel: "Escalates the 22 Nov wastewater shutdown notice from a warning to reports of actual backups. It matches the News 6 report that residents are being told not to use drains. If you are on the island, follow it, and use the comfort stations." },
+{ id: "wesh-astor", outlet: "WESH 2", ts: "2026-11-24T22:30", tk: true, rating: "B2", tags: ["river", "access"],
+title: "Communities along St. Johns River continue to deal with flooding",
+url: "https://www.wesh.com/article/astor-st-johns-river-flooding/74525486",
+sum: "From Astor, downriver of Stone Island, residents say water is starting to enter garages and one man's dock is about two feet under. He expects it to get worse as the water moves up the river and says this is his third flood in six years. Lake County officials said Tuesday night the river was at major flood stage and forecast to keep rising, and the story also covers Volusia County.",
+rel: "Shows the same pattern a few miles away: slow rise, then a long plateau. Astor's gauge is forecast to peak near 4.4 feet on Thursday, so it lags Sanford by about a day." },
+{ id: "wftv-495", outlet: "WFTV 9", ts: "2026-11-24T17:52", tk: true, rating: "B1", tags: ["river", "aid"],
+title: "At least 495 homes damaged from St. Johns River flooding, Seminole County says",
+url: "https://www.wftv.com/news/local/least-495-homes-damaged-st-johns-river-flooding-seminole-county-says/C5IZRQ7WSFC4ZON54UFGJPKRHU/",
+sum: "Seminole County Emergency Management says at least 495 homes along the St. Johns River have reported flood damage, and homes will likely stay flooded through Christmas. The county expects four to six weeks for water to drain out of homes near Lake Harney if no more rain falls, with serious mold risk. One Geneva family returned by canoe to find nearly a foot of water inside and is now in a rented apartment.",
+rel: "Upstream, not Stone Island, but it is the best public estimate of how long a river-driven flood takes to drain. A weeks-long recovery timeline is realistic for the island as well." },
+{ id: "volusia-marc", outlet: "Volusia County", ts: "2026-11-24T12:00", tk: false, rating: "A1", tags: ["aid"],
+title: "Multi-Agency Resource Center to open Friday for Volusia County residents impacted by flooding",
+url: "https://www.volusia.org/news/news-releases.stml?portalProcess_dd_0_1_1=showPublicPosting&calendar_entry_id=93223",
+sum: "The State of Florida will open a Multi-Agency Resource Center at the Dickerson Community Center, 308 S. Dr. Martin Luther King Jr. Blvd. in Daytona Beach, where residents can meet state agencies and local organizations about recovery help. Hours are Friday 27 Nov from 1 to 7 PM, then daily including weekends from 7 AM to 7 PM from Saturday 28 Nov through Friday 11 Dec. It is open to flood-affected residents from anywhere in Volusia County, and the state emergency management division coordinates and funds it.",
+rel: "A concrete place to go for help even though the federal declaration does not yet include Volusia. It is a drive from Stone Island, so check conditions on the causeway before heading out. WFTV also reports the Daytona Beach resource center." },
+{ id: "volusia-loans", outlet: "Volusia County", ts: "2026-11-25T12:00", tk: false, rating: "A1", tags: ["aid"],
+title: "Volusia County small businesses impacted by flooding may apply for state emergency bridge loans",
+url: "https://www.volusia.org/news/news-releases.stml?portalProcess_dd_0_1_1=showPublicPosting&calendar_entry_id=93229",
+sum: "FloridaCommerce has activated the Florida Small Business Emergency Bridge Loan Program with $10 million statewide. Volusia is among 21 eligible counties, and the program offers short-term, zero-interest loans of up to $100,000 for small businesses, including sole proprietors, that had economic injury or physical damage from the flooding. The state emergency management site carries the same announcement.",
+rel: "Only relevant if you run a business hurt by the flood, but it is the first state money open to Volusia. Details and the application are on the county and FloridaCommerce pages." },
+{ id: "cfldr-1125", outlet: "Aggregator", ts: "2026-11-25T08:30", tk: true, rating: "C3", tags: ["aid", "river"],
+title: "Florida flooding tracker, 25 Nov: FEMA declaration DR-4956 and gauge round-up",
+url: "https://www.cfldr.com/florida-flooding",
+sum: "The tracker lists the federal declaration as DR-4956, declared 24 Nov for severe storms and flooding that began 31 Oct. Individual assistance covers six counties (Brevard, Indian River, Martin, Okeechobee, Palm Beach and St. Lucie) and debris help covers Brevard, Hardee, Indian River, Martin, Okeechobee and Palm Beach. It says Seminole, Volusia and Orange are not on the list yet and that FEMA said more counties could be added. Applications run through DisasterAssistance.gov or 1-800-621-3362. It also relays the morning river gauge readings.",
+rel: "A secondary source relaying FEMA and Fox 35, and FEMA's own site would not open for this run, so confirm the county list on DisasterAssistance.gov. Its gauge numbers match NOAA." },
+{ id: "fb-sie-parking", outlet: "Facebook", ts: "2026-11-25T09:30", tk: false, label: "RECENT", rating: "C3", tags: ["access", "aid", "social"],
+title: "Stone Island Estates Community Page: Deltona offers a parking lot for residents' cars",
+url: "",
+sum: "A group admin says Deltona's mayor reached out through a neighbor, and a fraternal lodge on Doyle Road in Deltona is offering its parking lot for temporary car parking for Stone Island residents. Cars should carry a note in the windshield with the owner's name, phone number and that they live on Stone Island. One resident commented that her van is already there and thanked them.",
+rel: "Helpful if your car is stuck behind the water. It is a neighbor-relayed offer, so a quick confirmation with the HOA or Deltona is wise. Private group, so this is summarized rather than copied." },
+{ id: "fb-sie-sos", outlet: "Facebook", ts: "2026-11-25T09:00", tk: false, label: "RECENT", rating: "F3", tags: ["rescue", "social"],
+title: "Stone Island Estates Community Page: a resident posts a video asking how to evacuate",
+url: "",
+sum: "A resident posted a video saying the first floor of their home is flooded, the water is now too deep to walk out, and several alligators are near the house. They said they need to leave today and are unsure how to get out safely. A neighbor replied that the Sheriff's Office handles rescues like this, and others offered support.",
+rel: "A single unverified post, but it fits the News 6 and Sheriff reports. If anyone is in danger or cannot get out, call 911 rather than relying on social posts. Details are left out for the family's privacy." },
+{ id: "fb-sheriff-nowake", outlet: "Facebook", ts: "2026-11-25T10:00", tk: false, label: "RECENT", rating: "B1", tags: ["access", "river"],
+title: "Volusia Sheriff's Office on Facebook: no wake zones along the St. Johns River",
+url: "https://www.facebook.com/VolusiaSheriff",
+sum: "A featured post from the Sheriff's Office says major flooding is occurring or forecast along much of the St. Johns River and that impacts will last a long time. It asks boaters to run at the slowest speed that still allows steering so they do not create a wake, which limits shoreline erosion and stops water being pushed into flooded homes and docks.",
+rel: "Matches the HOA's no-wake request for the flooded roads. A boat wake can push water into homes that are still dry." },
+{ id: "noaa-1125am", outlet: "NOAA", ts: "2026-11-25T07:30", tk: true, rating: "A1", tags: ["river"],
+title: "NOAA gauge SNFF1, St. Johns River near Sanford: 8.33 ft at 7:30 AM, forecast crest 8.4 ft",
+url: "https://water.noaa.gov/gauges/SNFF1",
+sum: "The official gauge read 8.33 feet at 7:30 AM Wednesday, up from 8.23 feet at the end of Tuesday and still in major flood. The latest NOAA forecast, issued 8:13 PM Tuesday, still has a crest of about 8.4 feet around 7 PM Wednesday. It holds there through Monday evening, then eases to 8.3 feet by 1 December. No newer forecast had been issued at the time of this report.",
+rel: "Primary data. The river is already within about a tenth of a foot of the forecast crest, so the rise is nearly done. Rain today is the main thing that could change the outlook." },
+{ id: "n6-wx", outlet: "News 6", ts: "2026-11-25T07:18", tk: true, rating: "B2", tags: ["weather","river"],
+title: "Rain, flooding concerns ahead of a cooler, drier Thanksgiving in Central Florida",
+url: "https://www.clickorlando.com/weather/2026/11/25/rain-flooding-concerns-ahead-of-a-cooler-drier-thanksgiving-in-central-florida/",
+sum: "A low pressure system crosses Florida Wednesday with rain chances of 70 to 90 percent, a half inch to an inch and a half across Central Florida and isolated amounts up to 3 inches. The Flood Watch is for Brevard County and south. News 6 says this one should keep moving instead of stalling. Showers taper early Thursday, Thanksgiving is breezy and dry, and rain chances return Sunday. All five St. Johns River forecast points stay in major flood for at least the next week, and more basin rain could cause further rises.",
+rel: "Matches the NWS discussion relayed elsewhere. Ground is saturated, so even moderate rain could slow the river's fall. Watch the NOAA forecast Thursday for any change." },
+{ id: "fox35-fema", outlet: "FOX 35", ts: "2026-11-24T23:22", tk: true, rating: "B2", tags: ["aid"],
+title: "Federal disaster aid approved for Florida as flood recovery continues: who's eligible?",
+url: "https://www.fox35orlando.com/news/federal-disaster-aid-approved-florida-flood-recovery-continues-whos-eligible",
+sum: "Fox 35 reports the president signed a major disaster declaration that names six counties: Brevard, Indian River, Martin, Okeechobee, Palm Beach and St. Lucie. Eligible residents may get help with temporary housing, home repairs and uninsured losses. A congressman expects the FEMA application to open as soon as Wednesday and urges people to document damage and file insurance claims first. Volusia is not among the named counties.",
+rel: "Answers the pending question from the earlier Facebook post: a declaration exists, but it does not yet cover Volusia. A flood tracker notes FEMA said more counties could be added. Check DisasterAssistance.gov and Volusia County for any change." },
+{ id: "wesh-seminole", outlet: "WESH 2", ts: "2026-11-24T17:26", tk: true, rating: "B2", tags: ["river","access"],
+title: "St. Johns River flooding swamps Seminole County streets as water rises to almost 8 feet",
+url: "https://www.wesh.com/article/st-johns-river-flooding-swamps-seminole-county/74521073",
+sum: "Upriver in Seminole County, streets in St. Johns River Estates hold 10 inches to nearly 3 feet of water, and residents get around by kayak, canoe and airboat. Emergency management expects 20 to 30 homes in the Black Bear Wilderness area to flood in the coming days. A resident says his septic will shut down if the river rises much above 8.2 feet. Residents also worry that alligators and snakes are being pushed toward homes.",
+rel: "Not Stone Island, but the same river system a few miles upstream. It shows the conditions you are in are shared across the corridor, and that the plateau near 8.4 feet is a problem for septic and sewer systems. Written when the gauge read just under 8 feet." },
+{ id: "fox35-monitor", outlet: "FOX 35", ts: "2026-11-24T19:49", tk: true, rating: "B2", tags: ["rescue","access"],
+title: "Volusia County families monitor rising St. Johns River, others forced from home",
+url: "https://www.fox35orlando.com/news/volusia-county-families-monitor-rising-st-johns-river",
+sum: "Fox 35 says residents in Stone Island have been trapped for days and that a family was rescued from the floodwaters Tuesday night. A resident says water has been getting into his house for four days and he has been pumping it back outside around the clock. It has reached his garage and is nearing the front door. The story is based on information from Stone Island residents.",
+rel: "The Tuesday night rescue is not clearly separate from the Monday raft rescue the sheriff described, so treat the date as unconfirmed. The resident account shows how hard it is to keep water out as the river holds near its crest." },
+{ id: "fox35-wx", outlet: "FOX 35", ts: "2026-11-24T21:47", tk: true, rating: "B2", tags: ["weather","river"],
+title: "Orlando weather: Flooding concerns as rain returns Wednesday",
+url: "https://www.fox35orlando.com/news/orlando-weather-flooding-concerns-rain-returns-wednesday",
+sum: "A fast-moving low is due Wednesday. Fox 35 expects 0.25 to 0.5 inch of rain around Orlando and more to the south, where a Flood Watch covers Brevard and counties farther south from 1 AM Wednesday. Volusia is not on that watch. Higher tides from the full moon add a coastal flood advisory. River Flood Warnings remain for Cocoa, Geneva, Sanford, DeLand and Astor, and extra rain across the basin could extend the high water.",
+rel: "Light rain should not change the Sanford crest much, but with saturated ground any basin rain can slow the fall afterward. Watch the NOAA forecast for changes after Wednesday." },
+{ id: "fox35-sanford", outlet: "FOX 35", ts: "2026-11-23T23:26", tk: true, rating: "B2", tags: ["river","access"],
+title: "Rising St. Johns River forces evacuations as crews fight flooding in Sanford",
+url: "https://www.fox35orlando.com/news/rising-st-johns-river-forces-evacuations-crews-fight-flooding-sanford",
+sum: "Upriver, crews are using pumps and water-filled Tiger Dam barriers to protect downtown Sanford businesses, the marina and a lakefront assisted living facility, and Seminole Boulevard is closed. In Geneva, Seminole County says hundreds of homes have flooded, with several water rescues and displaced families needing temporary housing.",
+rel: "Not Stone Island, but it is the same river a few miles upstream and shows how widespread the damage is. Published the night of 23 Nov, so some details may have moved on." },
+{ id: "fb-sheriff", outlet: "Facebook", ts: "2026-11-24T12:00", tk: false, label: "RECENT", rating: "B2", tags: ["rescue","social"],
+title: "Volusia Sheriff's Office and WFTV reporter posts on Facebook about Stone Island",
+url: "",
+sum: "A Facebook search for Stone Island flooding showed a Sheriff's Office post describing a high-water rescue of a family from Stone Island because of rising water and alligators, which drew thousands of reactions. It also showed a WFTV reporter's post saying several feet of standing water surrounds homes and is expected to rise, plus a Fox 35 post sharing its Stone Island story.",
+rel: "Official and outlet accounts that repeat reporting already in this feed. No new facts, but it shows how widely the island's situation is being shared. A few personal posts also appeared and were left out." },
+{ id: "noaa-1124late", outlet: "NOAA", ts: "2026-11-24T20:30", tk: true, rating: "A1", tags: ["river"],
+title: "NOAA gauge SNFF1, St. Johns River near Sanford: 8.19 ft at 8:30 PM, forecast crest 8.4 ft",
+url: "https://water.noaa.gov/gauges/SNFF1",
+sum: "The official gauge read 8.19 feet at 8:30 PM Tuesday, up from 8.16 feet at 5:30 PM, still in major flood. A new NOAA forecast issued at 8:13 PM keeps the crest at about 8.4 feet around 7 PM Wednesday. It holds there through Monday afternoon, then eases to 8.3 feet by Monday evening and stays at 8.3 through the end of the forecast on Tuesday 1 December.",
+rel: "Primary data, and the forecast is steady. The river is still creeping up about a hundredth of a foot per hour. Check the live gauge for anything newer." },
+{ id: "wftv-rescue2", outlet: "WFTV 9", ts: "2026-11-24T12:57", tk: true, rating: "B1", tags: ["rescue","access"],
+title: "Deputies rescue Florida family from flooded area as alligators linger near residence",
+url: "https://www.wftv.com/news/trending/deputies-rescue-florida-family-flooded-area-alligators-linger-near-residence/CQTVVCSP5BDNDBY7KJRH3FZ77E/",
+sum: "Channel 9's national desk recaps the Monday raft rescue in Stone Island, citing the Volusia Sheriff's Office. The family, including a 6-month-old and an 8-year-old in a wheelchair, asked for help because of rising water and alligators around the house. Deputies saw baby alligators in the water but kept ferrying people out. The sheriff's office said everyone is safe and dry.",
+rel: "Confirms the earlier WESH report with the sheriff's own account. Nothing new on conditions, but a useful reminder that wildlife is a real hazard in the floodwater." },
+{ id: "noaa-1124pm", outlet: "NOAA", ts: "2026-11-24T17:30", tk: true, rating: "A1", tags: ["river"],
+title: "NOAA gauge SNFF1, St. Johns River near Sanford: 8.16 ft at 5:30 PM, forecast crest 8.4 ft",
+url: "https://water.noaa.gov/gauges/SNFF1",
+sum: "The official gauge crept from 8.13 to 8.16 feet between mid-afternoon and 5:30 PM Tuesday, still in major flood. The latest NOAA forecast, issued 11:36 AM, has the river reaching about 8.4 feet around 7 PM Wednesday and staying there through Monday evening. It then eases to 8.3 feet by early Tuesday 1 December. That is a slower fall than earlier outlooks showed.",
+rel: "Primary data and the best single number to watch. No new forecast has been issued since this morning, and forecasts can shift, so check the live gauge." },
+{ id: "n6-catholic", outlet: "News 6", ts: "2026-11-23T17:38", tk: true, rating: "B2", tags: ["aid"],
+title: "News 6 live log: Catholic Charities offers flood recovery help to Volusia residents",
+url: "https://www.clickorlando.com/news/2026/11/17/live-updates/",
+sum: "Catholic Charities of Central Florida is offering limited short-term financial help, case management and referrals to Volusia County residents hurt by the flooding. It also has food, water, muck-out kits and hygiene kits. The log lists flooding@cflcc.org and 407-658-1818 ext. 9100 for contact. The same log also notes the governor plans a supplemental federal assistance request covering more counties.",
+rel: "A concrete aid option while the FEMA decision is pending. Call to confirm availability. The live log itself closed at 9:57 AM on 24 Nov." },
+{ id: "n6-seminole-em", outlet: "News 6", ts: "2026-11-20T13:59", tk: true, rating: "B2", tags: ["river","background"],
+title: "News 6 live log: Seminole County says flooding may last until Christmas",
+url: "https://www.clickorlando.com/news/2026/11/17/live-updates/",
+sum: "Seminole County's emergency management director said on 20 Nov that flood levels would not peak until the weekend and might not fully recede until Christmas, even with no more rain. Lake Monroe in Sanford was expected to peak around Thanksgiving weekend. He warned of displaced wildlife such as alligators, bears and wild pigs.",
+rel: "Seminole County sits just upstream of Stone Island on the same river system. The long recovery timeline fits the NOAA plateau through early December." },
+{ id: "nws-1124b", outlet: "NWS", ts: "2026-11-24T11:53", tk: true, rating: "B1", tags: ["river","access"],
+title: "Flood Warning updated November 24 at 11:53 AM EST by NWS Melbourne FL",
+url: "https://www.defconlevel.com/alert/2026-11-24-nws-noaa-weather-flood-warning-issued-november-24-at-11-53am-est-by-nws-melbourne-fl",
+sum: "The warning for the St. Johns River near Sanford was reissued at midday, still listing major flooding as occurring and forecast. At 10:30 AM the stage was 8.1 feet. The river is expected to keep climbing through mid-week and then hold near 8.4 feet through late week and the weekend. The warning runs until 8 PM Tuesday, and these warnings are typically renewed.",
+rel: "Confirms the official outlook has not changed since this morning. The 2:30 PM gauge reading of 8.13 ft is tracking right on that path." },
+{ id: "newsweek-record", outlet: "Newsweek", ts: "2026-11-24T12:00", tk: false, rating: "B2", tags: ["river"],
+title: "Florida river breaks record as DeSantis seeks new disaster declaration amid major floods",
+url: "https://www.newsweek.com/florida-river-breaks-record-as-desantis-seeks-new-disaster-declaration-12760530",
+sum: "The St. Johns River above Lake Harney, upstream of Stone Island, crested at 13.11 feet on Monday, beating the 2022 record of 12.67 feet. NOAA projected it to ease only slightly, to about 13 feet by Tuesday evening. The piece also says the governor is seeking a new disaster declaration. Water moves slowly, so levels downstream can keep rising for days.",
+rel: "Explains why the Sanford gauge keeps rising even though the rain has stopped: the record crest upstream is still working its way down the river. The disaster-declaration wording is worth confirming with the state or FEMA." },
+{ id: "weatherboy-rain", outlet: "Weatherboy", ts: "2026-11-24T09:00", tk: false, rating: "C3", tags: ["weather","river"],
+title: "More rain threatens Florida's record-flooded St. Johns River basin",
+url: "https://weatherboy.com/more-rain-threatens-floridas-record-flooded-st-johns-river-basin/",
+sum: "A private weather outlet says more rain is forecast over the already saturated basin. It notes all five NWS river forecast points on the St. Johns are in major flood or forecast to reach it. The Sanford gauge read 7.99 feet Tuesday morning, and at that time it was forecast to reach 8.2 feet by Wednesday evening. Near Cocoa the river read 18.51 feet.",
+rel: "A secondary source, and its Sanford forecast is a little lower than the current NOAA 8.4 ft crest, so rely on the official numbers. Useful as a second voice on the rain risk." },
+{ id: "nws-1124", outlet: "NWS", ts: "2026-11-24T09:29", tk: true, rating: "B1", tags: ["river","access"],
+title: "Flood Warning issued November 24 at 9:29 AM EST by NWS Melbourne FL",
+url: "https://www.defconlevel.com/alert/2026-11-24-nws-noaa-weather-flood-warning-issued-november-24-at-9-29am-est-by-nws-melbourne-fl",
+sum: "A republished NWS bulletin for the St. Johns River near Sanford. The river reached major flood stage today and read 8.0 feet at 8:30 AM. NWS expects it to keep climbing through mid-week, then hold steady around 8.4 feet through late week and into the weekend.",
+rel: "Context for the 24 Nov update. The Key metrics now come from the official NOAA gauge data, so use the gauge links there for the latest numbers." },
+{ id: "wesh-levels", outlet: "WESH 2", ts: "2026-11-20T12:00", tk: false, rating: "B1", tags: ["river"],
+title: "Levels, timing: St. Johns River to reach record or major crest from Cocoa to Astor in coming days",
+url: "https://www.wesh.com/article/st-johns-river-flooding-cocoa-astor/74494860",
+sum: "Lists gauge readings, crest categories and timing from the St. Johns River Water Management District. Near Sanford it expected a major crest, with the river spending two to three weeks at or above moderate flood. Above Lake Harney it expected a record crest and near DeLand a major to near-record crest.",
+rel: "Best source for how long the high water may last. It is a few days old, so look for a newer district outlook." },
+{ id: "wesh-rescue", outlet: "WESH 2", ts: "2026-11-24T09:25", tk: true, rating: "B1", tags: ["rescue","access"],
+title: "Bodycam shows rescue of family, including 6-month-old baby, from flooded Volusia County home",
+url: "https://www.wesh.com/article/volusia-county-family-rescued-flooded-home-stone-island/74518770",
+sum: "Sheriff's deputies used a raft on Monday to bring a family out of a flooded Stone Island home, including a 6-month-old and an 8-year-old who uses a wheelchair. The family asked for help because of rising water and several alligators nearby. The sheriff's office released bodycam video of the rescue.",
+rel: "First confirmed rescue on the island in this event. Matches the Fox 35 report of a family evacuated after days trapped." },
+{ id: "wftv-surrounded", outlet: "WFTV 9", ts: "2026-11-24T08:00", tk: false, rating: "B1", tags: ["access","utilities"],
+title: "Stone Island residents surrounded by floodwaters as St. Johns River continues to rise",
+url: "https://www.wftv.com/news/local/stone-island-residents-surrounded-by-floodwaters-st-johns-river-continues-rise/MDL7QPT2FVFYDFIFZJBAOTN6GE/",
+sum: "Homes are ringed by several feet of standing water, about three feet deep in some spots, and many roads can't be driven. Channel 9 saw residents using boats to reach dry stretches of road for supplies. Volusia County has cut water and sewer service, and the sheriff's office said at the time that no rescue had been requested.",
+rel: "Best single snapshot of access and utilities. The rescue request came after this report was written." },
+{ id: "cfldr-map", outlet: "Aggregator", ts: "2026-11-24T08:30", tk: true, rating: "C3", tags: ["utilities","weather","river","rescue"],
+title: "Florida flooding, November 2026: where it flooded and what to do now",
+url: "https://www.cfldr.com/florida-flooding",
+sum: "A third-party tracker that rolls up Fox 35, NWS and county information. As of 8:30 AM it marks Stone Island as a rescue location. It says the county shut off water and sewer and set up temporary showers, washing machines and bathrooms in a dry part of the island. It also relays the NWS Melbourne outlook of mostly dry weather through Tuesday, with rain returning Tuesday night into Wednesday.",
+rel: "Useful for the weather outlook and utility details, but it is a secondary source. Check the NWS and county pages for official wording." },
+{ id: "fox35-trap", outlet: "FOX 35", ts: "2026-11-23T23:18", tk: true, rating: "B2", tags: ["access","rescue","utilities"],
+title: "Rising floodwaters trap families in Volusia County's Stone Island community",
+url: "https://www.yahoo.com/news/weather-news/articles/rising-floodwaters-trap-families-volusia-041800754.html",
+sum: "Five days after the heavy rain, some homes are surrounded by waist-deep water and alligators. Residents are moving belongings and getting around by kayak and other boats. Rescuers evacuated a family, including a son who uses a wheelchair, after five days inside. Temporary toilets and showers were provided.",
+rel: "Syndicated on Yahoo from Fox 35. Gives the human picture of the isolation on the island." },
+{ id: "wesh-precautions", outlet: "WESH 2", ts: "2026-11-23T17:44", tk: true, rating: "B2", tags: ["access","aid"],
+title: "‘Take ample precautions’: Flooding in Deltona leaves residents facing rising waters and wildlife",
+url: "https://www.wesh.com/article/flooding-deltona-residents-rising-waters-wildlife/74512076",
+sum: "Some Stone Island roads are flooded and residents expect conditions to worsen. One resident has sandbags at her front door and says she will have to leave if water reaches the house. A county spokesperson says the county has been in direct contact with HOA presidents.",
+rel: "The county is reaching out through HOA presidents, so your HOA contacts are a likely channel for official updates." },
+{ id: "spec-major", outlet: "Spectrum 13", ts: "2026-11-23T07:53", tk: true, rating: "B1", tags: ["river","access"],
+title: "Major flooding expected along St. Johns River in Volusia County",
+url: "https://mynews13.com/fl/orlando/news/2026/11/23/major-flooding-expected-along-st-johns-river-in-volusia-county",
+sum: "County officials expect major flooding in Astor, DeLand, Hontoon Island, Enterprise, Stone Island and Lake Harney, even though the rain has stopped. Homes, docks, marinas and neighborhood roads could be affected for weeks, and some areas could become unreachable. Astor is already at major flood stage and the river near Lake Harney has hit record levels.",
+rel: "Confirms the county's own forecast language for Stone Island. Matches WFTV and News 6." },
+{ id: "spec-desantis", outlet: "Spectrum 13", ts: "2026-11-23T12:00", tk: false, rating: "B2", tags: ["aid"],
+title: "Florida expects to hear soon about relief from feds on flooding, DeSantis says",
+url: "https://mynews13.com/fl/orlando/news/2026/11/23/florida-expects-to-hear-soon-for-relief-from-feds-on-flooding-relief--desantis-says",
+sum: "At a Monday news conference in Melbourne, the governor said the state has put 90 pumps and 22 vacuum trucks to work across several counties, including Volusia. The state is waiting on FEMA for a federal disaster declaration and is preparing a supplemental report for a later storm.",
+rel: "The federal declaration is the gate for FEMA individual assistance, which came up in the Facebook post below." },
+{ id: "wftv-record", outlet: "WFTV 9", ts: "2026-11-23T10:00", tk: false, rating: "B1", tags: ["river","access"],
+title: "Record flooding forecast for parts of St. Johns River in Volusia County",
+url: "https://www.wftv.com/news/local/record-flooding-forecast-parts-st-johns-river-volusia-county/SNWWKNIM3NFEZJPTZLWXYMZAUY/",
+sum: "NWS Melbourne projects river levels will keep climbing for days even as water recedes in other parts of the county. Rising water could hit secondary roads, residential property and travel access to parts of Stone Island and other low-lying communities.",
+rel: "Key forecast item. The river, not local rain, now drives the flooding on the island." },
+{ id: "n6-record", outlet: "News 6", ts: "2026-11-22T21:51", tk: true, rating: "B1", tags: ["river"],
+title: "St. Johns River flooding: Volusia County warns of major to record levels",
+url: "https://www.clickorlando.com/news/local/2026/11/23/st-johns-river-flooding-volusia-county-warns-of-major-to-record-levels/",
+sum: "The river is still rising after the rain ended. NWS forecasts major to record flooding along parts of the river. The river above Lake Harney has already reached record flood stage, and levels near DeLand are expected to approach records. Stone Island is on the county's list of communities of particular concern.",
+rel: "Explains why water keeps rising while skies are dry: runoff from earlier rain is still draining north." },
+{ id: "n6-live", outlet: "News 6", ts: "2026-11-22T12:00", tk: false, rating: "B2", tags: ["river","weather","aid"],
+title: "UPDATES: Here's the latest information about the Central Florida floods",
+url: "https://www.clickorlando.com/news/2026/11/17/live-updates/",
+sum: "News 6's running log of the flood event, updated by date. Recent entries cover rainwater from across Central Florida still draining into the St. Johns, flooding that could last several weeks, and the Nov. 20 flash flood warning for parts of Brevard, Seminole and Volusia counties.",
+rel: "Bookmark this one. It is the easiest single page to re-check for new entries." },
+{ id: "n6-cleanup", outlet: "News 6", ts: "2026-11-22T10:00", tk: false, rating: "B2", tags: ["aid"],
+title: "Floodwaters recede in Volusia County, leaving families to face costly cleanup",
+url: "https://www.clickorlando.com/news/local/2026/11/22/floodwaters-recede-in-volusia-county-leaving-families-to-face-costly-cleanup/",
+sum: "In parts of Volusia where water has gone down, more than 300 families have reported property damage and are racing to dry out homes before mold sets in. Residents say flood insurance payouts can take a long time.",
+rel: "Countywide, not Stone Island specific. It shows what the recovery phase looks like once the river falls." },
+{ id: "nws-1113", outlet: "NWS", ts: "2026-11-13T10:28", tk: true, rating: "B1", tags: ["river","access"],
+title: "Flood Warning issued November 13 at 10:28 AM EST by NWS Melbourne FL",
+url: "https://www.defconlevel.com/alert/2026-11-13-nws-noaa-weather-flood-warning-issued-november-13-at-10-28am-est-by-nws-melbourne-fl",
+sum: "A republished NWS bulletin for the St. Johns River near Sanford. It says that at 5.5 feet on that gauge, water surrounds homes and covers some driveways in the Stone Island area and floods docks in River Oaks Estates. The gauge read 5.4 feet that Friday morning against a bankfull stage of 4.2 feet.",
+rel: "Gives you a gauge number to watch. Compare against the current stage on the NWS river page." },
+{ id: "wftv-warns", outlet: "WFTV 9", ts: "2026-11-13T16:00", tk: false, rating: "B2", tags: ["river","access"],
+title: "Volusia County warns residents near St. Johns River to prepare for flooding",
+url: "https://www.wftv.com/news/local/volusia-county/volusia-county-warns-residents-near-st-johns-river-prepare-flooding/XZ47IAQO7BFKBLRANNIGQSLDSE/",
+sum: "A county update sent at 4 PM on Nov. 13 asked residents near Lake Harney, Astor and other low-lying areas to prepare as elevated water moves through the river system. Timing and severity vary by location and could change with more rain.",
+rel: "The first county-level warning in this sequence." },
+{ id: "wftv-boats", outlet: "WFTV 9", ts: "2026-11-08T15:41", tk: true, rating: "B2", tags: ["access"],
+title: "Volusia County boat ramps close due to rising water and king tide",
+url: "https://www.wftv.com/news/local/volusia-county/volusia-county-boat-ramps-close-due-rising-water-king-tide/EXZCYM5DANGXFMIPDAHCSVK7CA/",
+sum: "Several county-maintained boat ramps on the St. Johns River and Intracoastal Waterway closed because of high water and hazardous conditions. King tides added to the problem along the Intracoastal.",
+rel: "Background on early river impacts." },
+{ id: "wftv-prep", outlet: "WFTV 9", ts: "2026-11-06T20:23", tk: true, rating: "B2", tags: ["river","background"],
+title: "Stone Island residents prepare for flooding as St. Johns River levels rise",
+url: "https://www.wftv.com/news/local/stone-island-residents-prepare-flooding-st-johns-river-levels-rise/2YEJCJYZNFDHVFXUILKZSAVTIM/",
+sum: "Early coverage as rain in the upper basin pushed more water into the river. A resident who was stuck on the island for about a month after Hurricane Ian watched water creep up. A county spokesperson said officials were monitoring but not sounding the alarm yet.",
+rel: "Shows how quickly the tone changed over the following two weeks." },
+{ id: "n6-memories", outlet: "News 6", ts: "2026-11-06T12:00", tk: false, rating: "B2", tags: ["river","background"],
+title: "On Volusia County's Stone Island, rising St. Johns River triggers hurricane flooding memories",
+url: "https://www.clickorlando.com/news/local/2026/11/06/st-johns-river-flooding-threat-puts-volusia-county-on-alert/",
+sum: "County officials said they were watching closely and not panicking, with Stone Island among the places drawing the most attention and road flooding a real possibility. Sandbag sites opened in Osteen and Astor.",
+rel: "Sandbag locations were Osteen and Astor at this point. Confirm current sites with the county." },
+{ id: "wftv-soe", outlet: "WFTV 9", ts: "2026-11-04T12:00", tk: false, label: "EARLY NOV 26", rating: "B2", tags: ["aid","background"],
+title: "These Florida counties are now under a state of emergency for floods",
+url: "https://www.wftv.com/news/local/these-florida-counties-are-now-under-state-emergency-floods/GAXN3HO2C5HUDNQVFXVDWEHKVI/",
+sum: "The governor added Seminole, Volusia and Lake counties to his emergency order after deadly flooding earlier in the week, bringing the total to 14 counties. The order lets counties draw on state emergency funds. The story also cites a federal projection that at certain river levels, water would surround many homes in Stone Island and Still Brook and cut the roads in.",
+rel: "The state of emergency is in place. The federal declaration is a separate step and is still pending." },
+{ id: "ig-volusia-sandbags", outlet: "Instagram", ts: "2026-11-23T12:00", tk: false, label: "RECENT", rating: "B2", tags: ["aid","access"],
+title: "County of Volusia (Instagram): sandbag sites open at three locations",
+url: "https://www.volusia.gov/sandbags",
+sum: "The county's official Instagram account posted a flood update pointing residents to sandbag distribution at three locations. The county page linked here carries the current sites and hours.",
+rel: "Official government account, so reliability is high. The Instagram post itself has no stable public link in this report; the county sandbag page is the authoritative reference. Confirm hours before driving out." },
+{ id: "ig-sheriff-rescue", outlet: "Instagram", ts: "2026-11-23T12:00", tk: false, label: "RECENT", rating: "B2", tags: ["rescue","access"],
+title: "Volusia Sheriff (Instagram): deputies assist residents in flooded areas",
+url: "",
+sum: "The Sheriff's Office posted about deputies helping residents out of flooded areas along the St. Johns River. It matches the raft rescue reported by WESH on Nov 23.",
+rel: "Official account and consistent with outlet reporting. No direct link captured; open the account on Instagram to see the original post." },
+{ id: "ig-oldladyangler", outlet: "Instagram", ts: "2026-11-23T12:00", tk: false, label: "RECENT", rating: "D3", tags: ["access","social"],
+title: "oldladyangler (Instagram): Lake Monroe boat ramp under water",
+url: "",
+sum: "A personal fishing account posted photos of the Lake Monroe ramp area with the water well over normal levels.",
+rel: "Private individual and unverified, so treat as colour only. Useful as a visual check on how high the water is on the upper lake. This is the only personal account that turned up in the Instagram search." },
+{ id: "em-supplies", outlet: "Email (SIHOA)", ts: "2026-11-24T11:28", tk: false, rating: "B2", tags: ["utilities","aid","access"],
+title: "SIHOA notice: more dirt and sandbags delivered, ADA restroom coming, no wakes on flooded roads",
+url: "",
+sum: "The Stone Island HOA board relayed a county update. Volusia delivered more dirt and empty sandbags this morning near the temporary comfort stations at Stone Island Road and Timber Trail, and an ADA-compliant restroom is due today. The community dumpsters are for household trash only. Drivers on flooded roads are asked to go slowly and not make a wake, and the roads are for residents and people helping them only.",
+rel: "Board-written relay of county information, forwarded through Jane Rourke's island email list. Specific and actionable, and it matches the county deliveries described elsewhere." },
+{ id: "em-causeway", outlet: "Email (SIHOA)", ts: "2026-11-23T14:58", tk: false, rating: "B2", tags: ["access"],
+title: "SIHOA safety notice: one side of the causeway is flooded",
+url: "",
+sum: "Residents were told one side of the Stone Island causeway is under water because of rising floodwaters. Do not drive the flooded side. The opposite side stays open, so use it for both entering and leaving, yield to oncoming traffic, and take no unnecessary risks.",
+rel: "Board notice via Jane Rourke's list. This is the clearest statement of current road access on the island. Pair it with the river forecast, since a crest of 8.4 ft could close the remaining lane." },
+{ id: "em-dumpster", outlet: "Email (SIHOA)", ts: "2026-11-23T16:23", tk: false, rating: "B2", tags: ["utilities"],
+title: "SIHOA notice: second dumpster delivered, cameras now watch the area",
+url: "",
+sum: "The county is adding a dumpster for the island. It takes bagged household garbage and food waste only. No furniture, appliances, construction or renovation debris, yard waste or flood-damaged materials. The area is now monitored by security cameras, and the county may pursue anyone caught illegally dumping.",
+rel: "Board relay of county rules. The county has already complained about misuse of the first dumpster, which is why the warning is stronger." },
+{ id: "em-wastewater-1122", outlet: "Email (SIHOA)", ts: "2026-11-22T10:46", tk: false, rating: "B2", tags: ["utilities"],
+title: "SIHOA urgent notice: wastewater system shutting down immediately",
+url: "",
+sum: "Four of the island's five lift stations reached high-well status and could no longer pump, so the county began shutting down the wastewater system earlier than planned. Residents were told to stop using household plumbing at once: no flushing, showers, laundry, dishwashers or drains. Comfort stations at Stone Island Road and Timber Trail have restrooms, showers and laundry. The county will restore service when conditions allow.",
+rel: "Board relay of a county notice. It explains the water and sewer shutdown reported by the TV outlets and gives the practical rules for residents who stay." },
+{ id: "em-pumps-1121", outlet: "Email (SIHOA)", ts: "2026-11-21T17:13", tk: false, rating: "B2", tags: ["utilities"],
+title: "SIHOA notice: pump stations to shut down Sunday at 1 PM",
+url: "",
+sum: "The county announced a temporary shutdown of the pump stations that move sewage from the island to Deltona, scheduled for Sunday Nov 22 at 1 PM. The system serves about 184 homes. Temporary comfort stations with restrooms, showers and laundry were set up that morning at Stone Island Road and Timber Trail, with working exterior lighting.",
+rel: "Board relay of county information. Superseded the next morning by the earlier immediate shutdown." },
+{ id: "em-status-1120", outlet: "Email (SIHOA)", ts: "2026-11-20T12:43", tk: false, rating: "B2", tags: ["utilities","access"],
+title: "Flooding status update after a call with Volusia Emergency Management",
+url: "",
+sum: "After a conference call with the county, a board member reported that comfort stations with showers and laundry were coming to the same area as in 2022, that trash pickup was off that day, and that a dumpster was ordered for the Stone Island Road and Timber Trail area. The county planned to keep the lift stations running as long as possible, with no firm shutdown time, and asked everyone to drive slowly through the water because a small wake can flood a house.",
+rel: "Early notice of the service plan that played out over the next two days. Useful for seeing how the county's timeline moved." },
+{ id: "em-roads-1104", outlet: "Email (SIHOA)", ts: "2026-11-04T20:28", tk: false, rating: "C3", tags: ["river","access","background"],
+title: "Neighbor's road-flooding estimate and elevation map (Nov 4)",
+url: "",
+sum: "A resident wrote that at a forecast level of 6.4 ft, most of Sioux Trail, about two thirds of Stone Trail from the bridge to Old Mill, and a few spots on Warrior would have water on the road. He attached a map of road centerline elevations measured before the latest paving, so add an inch or two to the readings.",
+rel: "Individual's estimate, useful for planning which streets go under first. The river is now well above the 6.4 ft he assumed. The map is an attachment on the original email, not on this page." },
+{ id: "em-turtlehill", outlet: "Email (SIHOA)", ts: "2026-11-19T09:18", tk: false, rating: "D3", tags: ["social"],
+title: "Turtle Hill neighbors start their own Facebook group",
+url: "",
+sum: "A Turtle Hill resident wrote that people from the Turtle Hill community were removed from the Stone Island community Facebook page, so they created a group of their own to share information with Stone Island friends.",
+rel: "Single unverified message. Worth knowing because it means some neighbors may not be seeing posts on the main Stone Island page." },
+{ id: "fb-sie", outlet: "Facebook", ts: "2026-11-24T10:55", tk: true, rating: "F3", tags: ["aid","social"],
+title: "Stone Island Estates Community Page: resident reports on asking FEMA about hotel help",
+url: "",
+sum: "A resident wrote that FEMA told her it can't offer help with a hotel stay until the governor declares the county a disaster area, and that this had not yet happened. The local 211 line could not help either. She says her household is staying put for now but is worried about water levels. Other residents replied with their own experiences from 2022.",
+rel: "Unverified social post seen in your feed. It lines up with the pending federal declaration reported by Spectrum 13. No public link captured." },
+{ id: "n6-lawsuit", outlet: "News 6", ts: "2025-12-02T12:00", tk: false, rating: "B1", tags: ["background"],
+title: "Judge dismisses Stone Island residents' lawsuit against Deltona over flooded homes",
+url: "https://www.clickorlando.com/news/local/2025/12/03/judge-dismisses-stone-island-residents-lawsuit-against-deltona-over-flooded-homes/",
+sum: "A federal judge granted summary judgment to the City of Deltona in the suit over the post-Ian release of floodwater toward Stone Island. The judge agreed the city avoids liability because the situation was a genuine emergency posing imminent danger.",
+rel: "Background only. The case is closed." }
+];
+var TILES = [
+{ key: "access", k: "Access", v: "Roads impassable", lvl: "crit", pill: "CRITICAL", d: "Several feet of water in places, one way in and out. Residents use boats to reach dry road. Deltona offers a parking lot on Doyle Road for residents' cars." },
+{ key: "utilities", k: "Utilities", v: "Sewage backups reported", lvl: "crit", pill: "CRITICAL", d: "Water and sewer are shut off. The HOA says several homes have sewage backing up and everyone must stop using toilets and drains. WESH confirms a county relief station on the island with showers, restrooms and laundry. Temporary comfort stations are at Stone Island Road and Timber Trail. A resident post says the comfort station shower pans were full and needed draining on Thursday afternoon, and residents say Amazon and FedEx are not delivering to the island." },
+{ key: "rescue", k: "Rescue", v: "2 rescues in 2 days", lvl: "high", pill: "HIGH", d: "Deputies raft-rescued a family with an infant and a child who uses a wheelchair, and county fire rescue reached two stranded couples. Neighbors with high-clearance trucks are offering rides in the Facebook group, and a resident SOS post is unverified. Call 911 if you are in danger." },
+{ key: "river", k: "River outlook", v: "Major, near 8.7 ft", lvl: "high", pill: "HIGH", d: "Sanford gauge at 8.69 ft. NOAA's 8:36 AM forecast is still the latest: 8.7 ft crest about 1 AM Fri, holding until about 1 AM Wed 2 Dec, then 8.6 ft. NWS says all five St. Johns points stay in major flood." },
+{ key: "weather", k: "Weather, 48 hours", v: "Dry now, wetter from Sun night", lvl: "mod", pill: "MODERATE", d: "NWS Melbourne's 2:00 PM discussion, reissued 6:06 PM: drier, cooler air with no rain through Sunday afternoon, highs in the 60s and lows in the 40s to 50s. Isolated showers return Sunday night, more on Monday, and the best chance is Tuesday (50 to 70 percent, low confidence). NWS warns any new basin rain could add to the river rise." },
+{ key: "aid", k: "Aid", v: "Declared, not for Volusia yet", lvl: "pend", pill: "PENDING", d: "Federal declaration DR-4956 covers seven counties in FEMA's record (WFTV lists six), not Volusia, Seminole or Orange so far. The county urges residents to file a FEMA application anyway, and neighbors report Volusia still is not listed on DisasterAssistance.gov. A state recovery center opens Friday in Daytona Beach, a volunteer cleanup hotline is open, and small business bridge loans are open." }
+];
+var IMG = {"n6-geneva": "https://bc.gmg.io/image/upload/c_thumb,q_auto,w_700,f_jpg/media/video/wkmg/6c15ce4d-8129-4110-b556-9590ef07b468/image.jpg?api_key=clickorlando_488cff2bcc157b2e", "n6-mosquito": "https://bc.gmg.io/image/upload/c_thumb,q_auto,w_700,f_jpg/media/video/wkmg/9d95d664-18c2-4d6b-8abb-9e771214cdef/image.jpg?api_key=clickorlando_488cff2bcc157b2e", "fox35-meal": "https://images.foxtv.com/static.fox35orlando.com/www.fox35orlando.com/content/uploads/2026/11/1200/630/wofl-daytona-beach-floodwaters.jpg?ve=1&tl=1", "n6-help": "https://bc.gmg.io/image/upload/c_thumb,q_auto,w_700,f_jpg/media/gmg/GWSSXWSG4VACBD6R44QMHLNE3Q.png?api_key=clickorlando_488cff2bcc157b2e", "n6-stoneisland": "https://bc.gmg.io/image/upload/c_thumb,q_auto,w_700,f_jpg/media/video/wkmg/6432d9a9-92f8-4aef-8ab9-36426cb95a7e/image.jpg?api_key=clickorlando_488cff2bcc157b2e", "wesh-astor": "https://kubrick.htvapps.com/vidthumb/f9ac0f6a-bf69-46ca-af8e-9d2e91ebbcd6/9fbfc16b-62b1-48b9-9d4f-fa6147a50fde.jpg?crop=0.749xw%3A0.749xh%3B0%2C0.0751xh&resize=1200%3A*", "wftv-495": "https://cmg-cmg-tv-10070-prod.cdn.arcpublishing.com/resizer/v2/https%3A%2F%2Fcloudfront-us-east-1.images.arcpublishing.com%2Fcmg%2FDYFFZR3YTFEMNH2GSKXLMUVLZI.jpeg?auth=9568b919cddd552643a9cd1732dc0083bab617a31c80d0c0af5d5c561be10150&width=1200&height=630&smart=true", "n6-wx": "https://bc.gmg.io/image/upload/c_thumb,q_auto,w_700,f_jpg/media/gmg/JRWUZQKGJFE7RKC3MECGAPTNHU.png?api_key=clickorlando_488cff2bcc157b2e", "fox35-fema": "https://images.foxtv.com/static.fox35orlando.com/www.fox35orlando.com/content/uploads/2026/11/1200/630/wofl-flood-recovery-brevard.jpg?ve=1&tl=1", "wesh-seminole": "https://kubrick.htvapps.com/vidthumb/ffe99864-bd05-45df-87bd-e8a95dc0c9c3/077a2322-ff87-4077-a224-be95c5cf75fa.jpg?crop=0.819xw%3A0.818xh%3B0.134xw%2C0&resize=1200%3A*", "fox35-monitor": "https://images.foxtv.com/static.fox35orlando.com/www.fox35orlando.com/content/uploads/2026/11/1200/630/wofl-volusia-flooding-stone-island.png?ve=1&tl=1", "fox35-wx": "https://images.foxtv.com/static.fox35orlando.com/www.fox35orlando.com/content/uploads/2026/11/1200/630/aba72313-slot2-8.jpg?ve=1&tl=1", "fox35-sanford": "https://images.foxtv.com/static.fox35orlando.com/www.fox35orlando.com/content/uploads/2026/11/1200/630/wofl-sanford-flooding-and-tiger-dams.jpg?ve=1&tl=1", "wftv-rescue2": "https://cmg-cmg-tv-10070-prod.cdn.arcpublishing.com/resizer/v2/https%3A%2F%2Fcloudfront-us-east-1.images.arcpublishing.com%2Fcmg%2FONYESVWE4BEUHJDRFWBJO4EIZA.jpg?auth=3a7d5d1523d9fb2836903f9189b63baee74bb52746fe30acf9c11581abf66322&width=1200&height=630&smart=true", "n6-catholic": "https://bc.gmg.io/image/upload/c_thumb,q_auto,w_700,f_jpg/media/video/wkmg/f3149d0a-5269-4877-a3a0-3b6f9c576c0f/image.jpg?api_key=clickorlando_488cff2bcc157b2e", "n6-seminole-em": "https://bc.gmg.io/image/upload/c_thumb,q_auto,w_700,f_jpg/media/video/wkmg/f3149d0a-5269-4877-a3a0-3b6f9c576c0f/image.jpg?api_key=clickorlando_488cff2bcc157b2e", "wesh-rescue": "https://kubrick.htvapps.com/htv-prod/images/3367ccad-bbfc-40a3-acc7-c806bba00ce3.png?crop=0.712xw%3A0.926xh%3B0.135xw%2C0.0593xh&resize=1200%3A*", "wftv-surrounded": "https://cmg-cmg-tv-10070-prod.cdn.arcpublishing.com/resizer/v2/https%3A%2F%2Fcloudfront-us-east-1.images.arcpublishing.com%2Fcmg%2FH2ANZ3WJRZCNFKGGFVO5PPVIB4.jpeg?auth=dec9b79c4613d538b08111011afe3c84a4e4e27edaa05d90831c1d2e21a02571&width=1200&height=630&smart=true", "spec-desantis": "https://s7d2.scene7.com/is/image/TWCNews/desantis_brevard_presser_n13_112326", "spec-major": "https://s7d2.scene7.com/is/image/TWCNews/Screenshot-202026-11-23-20at-205.41.33-E2-80-AFAM_1795431415486", "wesh-precautions": "https://kubrick.htvapps.com/vidthumb/0700db45-5fc1-41dd-875e-ff60f93c7265/e9894e4d-be6d-433e-bfdb-a9b9ca1366b2.jpg?crop=0.813xw%3A0.812xh%3B0.0782xw%2C0&resize=1200%3A*", "fox35-trap": "https://s.yimg.com/lo/mysterio/api/5fbeae88e2a009f9d62b751a7bf3ca82435085c07f6a30ae927a85d2e01eee50/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fwofl_fox_local_articles_124%2F656b59caaf91df39627b9de02e86b800.png", "n6-cleanup": "https://bc.gmg.io/image/upload/c_thumb,q_auto,w_700,f_jpg/media/video/wkmg/bc7a1174-430c-4ecd-9aee-a297cf2b0974/image.jpg?api_key=clickorlando_488cff2bcc157b2e", "n6-record": "https://bc.gmg.io/image/upload/c_thumb,q_auto,w_700,f_jpg/media/video/wkmg/f1d70a0d-2589-4c90-99b1-542644f13e5c/image.jpg?api_key=clickorlando_488cff2bcc157b2e", "wftv-record": "https://cmg-cmg-tv-10070-prod.cdn.arcpublishing.com/resizer/v2/https%3A%2F%2Fcloudfront-us-east-1.images.arcpublishing.com%2Fcmg%2FTEN6BQGL6RC27LJFZMSMU7Y6GE.jpeg?auth=60221f2b4cfdf72d36f4af8a1b1b981638e92d4fb90ee5eed41b8a83d347ca6b&width=1200&height=630&smart=true", "wesh-levels": "https://kubrick.htvapps.com/vidthumb/b56d63e2-a059-405a-8151-797e19f05957/9091a400-7f8d-4147-a0c5-2e7b8299dae7.jpg?crop=0.824xw%3A0.824xh%3B0.168xw%2C0&resize=1200%3A*", "wftv-warns": "https://cmg-cmg-tv-10070-prod.cdn.arcpublishing.com/resizer/v2/https%3A%2F%2Fcloudfront-us-east-1.images.arcpublishing.com%2Fcmg%2FVASTV2AYYFCJVG5FDZJEYS2UJA.jpeg?auth=19c99cc03f0e93d12e8a37ea7eb9c868ab9c78d372a0d315372bcba18d43afa5&width=1200&height=630&smart=true", "wftv-boats": "https://www.wftv.com/resizer/ffD6Px6PiKZskPKoW00zvfkgUlk=/arc-anglerfish-arc2-prod-cmg/public/AL75OV4T2RFPTEYSEDO4EXY26Y.png", "n6-memories": "https://bc.gmg.io/image/upload/c_thumb,q_auto,w_700,f_jpg/media/video/wkmg/e04c8862-cbc5-45dc-ad5f-2862376ddffa/image.jpg?api_key=clickorlando_488cff2bcc157b2e", "wftv-soe": "https://cmg-cmg-tv-10070-prod.cdn.arcpublishing.com/resizer/v2/https%3A%2F%2Fcloudfront-us-east-1.images.arcpublishing.com%2Fcmg%2FDMA3CCGNABHXDAFAMCIUQGDAHI.jpeg?auth=fefa28231c0301748158ac6d65374e5c22daf39de938a5b3b19ce083a3e14023&width=1200&height=630&smart=true", "n6-lawsuit": "https://bc.gmg.io/image/upload/c_thumb,q_auto,w_700,f_jpg/media/gmg/V5YNBWYBHVEY5JWNO4BE52MWP4.png?api_key=clickorlando_488cff2bcc157b2e", "wftv-prep": "https://cmg-cmg-tv-10070-prod.cdn.arcpublishing.com/resizer/v2/https%3A%2F%2Fcloudfront-us-east-1.images.arcpublishing.com%2Fcmg%2FKUJ7UV2YC5AG3P5SHGSTPMKQVA.jpeg?auth=c6a77e96cc60777ff24c7ed2adbce52f83ea98a72bedec03660fe578e8b1f545&width=1200&height=630&smart=true", "n6-live": "https://bc.gmg.io/image/upload/c_thumb,q_auto,w_700,f_jpg/media/video/wkmg/f3149d0a-5269-4877-a3a0-3b6f9c576c0f/image.jpg?api_key=clickorlando_488cff2bcc157b2e", "wftv-declare": "https://cmg-cmg-tv-10070-prod.cdn.arcpublishing.com/resizer/v2/https%3A%2F%2Fcloudfront-us-east-1.images.arcpublishing.com%2Fcmg%2FEKVPTXTIBVBIFPNZFDMHJGMQFM.png?auth=3e3fc54f88f46a5e0f7676ee21bf12bc3e064a4affba85536372490a25da7e02&width=1200&height=630&smart=true", "wftv-courthouse": "https://cmg-cmg-tv-10070-prod.cdn.arcpublishing.com/resizer/v2/https%3A%2F%2Fcloudfront-us-east-1.images.arcpublishing.com%2Fcmg%2FOD6DADHXHYYH7MORXBYII25QGM.jpg?auth=0003c98f54d7a18e4d6f31eb139cf3658bb21ed8b71e6f39f70c6bdf05de3a2e&width=1200&height=630&smart=true", "wftv-furniture": "https://cmg-cmg-tv-10070-prod.cdn.arcpublishing.com/resizer/v2/https%3A%2F%2Fcloudfront-us-east-1.images.arcpublishing.com%2Fcmg%2FKWSPGZUDAJHE5BT2GQJWFHFQCU.png?auth=8c297ec709331f6251ec34b7e285db35020879482e40d945d0c31ae875561716&width=1200&height=630&smart=true", "wftv-femawait": "https://cmg-cmg-tv-10070-prod.cdn.arcpublishing.com/resizer/v2/https%3A%2F%2Fcloudfront-us-east-1.images.arcpublishing.com%2Fcmg%2FGS46HVG6IJCDRLOJSSYGF43KSA.png?auth=460f705bfd0b32dad02e5cf6a229b4d075cff628bb1deecd2ef656f5a762c577&width=1200&height=630&smart=true", "fox35-rising": "https://images.foxtv.com/static.fox35orlando.com/www.fox35orlando.com/content/uploads/2026/11/1200/630/wofl-sanford-flooding-1.png?ve=1&tl=1", "wesh-sanford2": "https://kubrick.htvapps.com/vidthumb/0e2c9171-a138-4393-aa6c-933779c9c1e9/f9926121-ca09-4188-a36b-61f2134844a1.jpg?crop=0.818xw%3A0.815xh%3B0.0928xw%2C0&resize=1200%3A*", "wesh-astor2": "https://kubrick.htvapps.com/vidthumb/2181171c-7c92-4051-93e1-f0a915c91044/6e209621-3863-4118-9770-06c67aec9ea4.jpg?crop=0.814xw%3A0.812xh%3B0%2C0&resize=1200%3A*", "wesh-stoneisland2": "https://kubrick.htvapps.com/vidthumb/afacb7b9-d9a0-4965-aabe-285909e35a4f/384d7c64-c4e7-4546-a14e-d20d87d17e5b.jpg?crop=0.816xw%3A0.815xh%3B0.0635xw%2C0&resize=1200%3A*", "n6-sanford2": "https://bc.gmg.io/image/upload/c_thumb,q_auto,w_700,f_jpg/media/video/wkmg/e114e23d-fee1-4684-bb3a-860461de6f31/image.jpg?api_key=clickorlando_488cff2bcc157b2e", "n6-zoo": "https://bc.gmg.io/image/upload/c_thumb,q_auto,w_700,f_jpg/media/video/wkmg/aba20b7c-d2bd-4240-bba2-61cb7c3ac817/image.jpg?api_key=clickorlando_488cff2bcc157b2e", "n6-fema-howto": "https://bc.gmg.io/image/upload/c_thumb,q_auto,w_700,f_jpg/media/video/wkmg/d0353f1a-4ffe-4bd6-a118-8ad31cb21490/image.jpg?api_key=clickorlando_488cff2bcc157b2e", "wftv-mayor-dinner": "https://cmg-cmg-tv-10070-prod.cdn.arcpublishing.com/resizer/v2/https%3A%2F%2Fcloudfront-us-east-1.images.arcpublishing.com%2Fcmg%2FDZGJSO5YBVHO5IOBOHLOJWCSOQ.jpeg?auth=bed877e1906b35e03dbb799d6aa5daf0e3b4df78384669635c6a6aac10b5d999&width=1200&height=630&smart=true", "wftv-lakeharney": "https://cmg-cmg-tv-10070-prod.cdn.arcpublishing.com/resizer/v2/https%3A%2F%2Fcloudfront-us-east-1.images.arcpublishing.com%2Fcmg%2FYHSPR6QVENBR3GXHMSJWJX3HGM.jpg?auth=f03b5d22f15c59ae55255769d42956db45ef23639bdd322d846ef18b0e278f88&width=1200&height=630&smart=true", "wftv-crisis": "https://cmg-cmg-tv-10070-prod.cdn.arcpublishing.com/resizer/v2/https%3A%2F%2Fcloudfront-us-east-1.images.arcpublishing.com%2Fcmg%2F2N2XXH35WZHTTBGF2EMTF2DXAM.jpg?auth=af184304946c280af7ee5c0c0da491f04d221ea07774cbae2c23bf8c4690a354&width=1200&height=630&smart=true", "n6-piggyback": "https://bc.gmg.io/image/upload/c_thumb,q_auto,w_700,f_jpg/media/video/wkmg/6698f6f6-8b2b-4340-83d3-3634b9e5cab4/image.jpg?api_key=clickorlando_488cff2bcc157b2e", "wesh-portorange-thanks": "https://kubrick.htvapps.com/vidthumb/3757eab3-3f32-485d-b7cb-b6fbdfa5bbb8/7675d89f-74cb-4bbb-8cf3-7c895e72f58a.jpg?crop=0.603xw%3A0.601xh%3B0.0847xw%2C0.199xh&resize=1200%3A*"};
+var TOPIC_LABEL = { access: "Access", utilities: "Utilities", rescue: "Rescue", river: "River", weather: "Weather", aid: "Aid", background: "Background", social: "Social" };
+var TIMELINE = [
+{ t: "EARLY NOV", x: "Heavy rain in Brevard County. State of emergency widened to 14 counties, including Volusia.", id: "wftv-soe" },
+{ t: "06 NOV", x: "First Stone Island coverage. County watching, sandbag sites open in Osteen and Astor.", id: "wftv-prep" },
+{ t: "08 NOV", x: "County boat ramps on the St. Johns close for high water.", id: "wftv-boats" },
+{ t: "13 NOV", x: "NWS flood warning. County tells river communities to prepare.", id: "nws-1113" },
+{ t: "20 NOV", x: "Flash flood warning for parts of Brevard, Seminole and Volusia after a second round of rain.", id: "n6-live" },
+{ t: "21 NOV", x: "HOA warns the county will shut down the island pump stations. Temporary comfort stations set up at Stone Island Road and Timber Trail.", id: "em-pumps-1121" },
+{ t: "22 NOV", x: "River above Lake Harney at record flood stage. Forecast raised to major or record for the lower river.", id: "n6-record" },
+{ t: "22 NOV", x: "Four of five lift stations fail. Wastewater system shut down immediately, residents told to stop using household plumbing.", id: "em-wastewater-1122" },
+{ t: "23 NOV", x: "Deputies rescue a family by raft. County expects major flooding in Stone Island. Governor says FEMA decision is awaited.", id: "wesh-rescue" },
+{ t: "23 NOV", x: "One side of the causeway floods. Residents told to use the remaining lane.", id: "em-causeway" },
+{ t: "24 NOV", x: "Sanford gauge reaches major flood stage at 8.0 ft. Water and sewer shut off on the island. Homes surrounded and boats in regular use.", id: "nws-1124" },
+{ t: "24 NOV 2:01 PM", x: "HOA warns that several homes have sewage backing up. All residents told to stop using toilets and household drains and use the comfort stations.", id: "em-stopuse-1124" },
+{ t: "24 NOV PM", x: "Gauge reads 8.13 ft at 2:30 PM. NWS holds its outlook: crest near 8.4 ft Wednesday evening, steady through the weekend. Record crest upstream at Lake Harney still moving down the river.", id: "nws-1124b" },
+{ t: "24 NOV 4:30 PM", x: "Gauge reads 8.15 ft, still in major flood. NOAA forecast unchanged: crest 8.4 ft Wednesday evening, holding through Monday 30 Nov, easing to 8.3 ft by 1 Dec.", id: "wftv-rescue2" },
+{ t: "24 NOV 5:30 PM", x: "Gauge reads 8.16 ft, rising about 0.01 ft per hour. No new NOAA forecast since 11:36 AM: crest 8.4 ft Wednesday evening, steady through Monday 30 Nov.", id: "noaa-1124pm" },
+{ t: "24 NOV 7:49 PM", x: "Fox 35 reports a family rescued Tuesday night and residents pumping water out of homes around the clock. Date of the rescue not confirmed as separate from Monday.", id: "fox35-monitor" },
+{ t: "24 NOV 8:30 PM", x: "Gauge reads 8.19 ft. New NOAA forecast at 8:13 PM keeps the crest at 8.4 ft Wednesday evening, holding through Monday 30 Nov, then 8.3 ft. Light rain due Wednesday.", id: "noaa-1124late" }
+,
+{ t: "24 NOV 11:22 PM", x: "A federal major disaster declaration is approved for six Florida counties. Volusia is not on the list so far.", id: "fox35-fema" },
+{ t: "25 NOV 7:18 AM", x: "Rain is likely Wednesday, drier and cooler for Thanksgiving. All five St. Johns forecast points stay in major flood for at least a week.", id: "n6-wx" },
+{ t: "25 NOV 7:30 AM", x: "Gauge reads 8.33 ft. NOAA forecast unchanged from 8:13 PM Tuesday: crest 8.4 ft about 7 PM Wednesday, holding through Monday 30 Nov, then 8.3 ft.", id: "noaa-1125am" },
+{ t: "25 NOV 8:24 AM", x: "News 6 reports two high-water rescues in two days and residents using portable showers and bathrooms. Residents still told not to use home toilets or drains.", id: "n6-stoneisland" },
+{ t: "25 NOV 9:30 AM", x: "Gauge reads 8.36 ft. NOAA forecast issued 9:19 AM raises the crest from 8.4 to 8.5 ft about 7:00 PM Wednesday, holding through Mon 30 Nov at 1:00 PM, then 8.4 ft. NWS Melbourne warning repeats the 8.5 ft crest.", id: "noaa-1125b" },
+{ t: "25 NOV 1:13 PM", x: "WFTV reports the federal disaster declaration covers Brevard and five other counties. Volusia and Seminole are still waiting, and the Governor has filed an expedited request for eight counties.", id: "wftv-declare" },
+{ t: "25 NOV 2:04 PM", x: "NOAA issues a new forecast that raises the crest again, from 8.5 to 8.7 ft, now about 7 PM Thursday, holding through Tue 1 Dec, then 8.6 ft.", id: "noaa-1125c" },
+{ t: "25 NOV 2:10 PM", x: "Volusia County urges flood-hit residents to file a FEMA application now, even though the county is not in the declaration yet.", id: "volusia-fema" },
+{ t: "25 NOV 2:28 PM", x: "NWS Melbourne Flood Warning for Sanford repeats the 8.7 ft crest Thursday evening and says it approaches the flood of record.", id: "nws-1125c" },
+{ t: "25 NOV 2:29 PM", x: "NWS Melbourne says rain tapers off tonight and Thursday through Saturday are dry and breezy. Rain may return Sunday into Monday.", id: "nws-afd-1125b" },
+{ t: "25 NOV 2:56 PM", x: "Volusia County opens a Crisis Cleanup hotline for volunteer muck-out and debris help, open through 11 Dec.", id: "volusia-cleanup" },
+{ t: "25 NOV 3:30 PM", x: "Gauge reads 8.44 ft, still in major flood and rising slowly toward the new 8.7 ft crest.", id: "noaa-1125c" },
+{ t: "25 NOV 3:08 PM", x: "Seminole County closes the Sanford civil courthouse as river water surrounds it. Mobile comfort station opens for cut-off stilt homes.", id: "wftv-courthouse" },
+{ t: "25 NOV 3:59 PM", x: "A Daytona Beach furniture donation grows into a Volusia flood recovery effort.", id: "wftv-furniture" },
+{ t: "25 NOV PM", x: "Stone Island group: neighbors share the hold-mail form for evacuees and report about half an inch of rain in 24 hours.", id: "fb-sie-mailhold" },
+{ t: "25 NOV 4:46 PM", x: "NOAA re-check: gauge still 8.44 ft and no new forecast since 2:04 PM. Crest 8.7 ft about 7 PM Thursday, steady through Tue 1 Dec, then 8.6 ft.", id: "noaa-1125c" },
+{ t: "25 NOV 5:00 PM", x: "City of Deltona: City Hall closed Thursday and Friday for Thanksgiving. No Stone Island notice on its homepage.", id: "deltona-closure" },
+{ t: "25 NOV 5:15 PM", x: "Stone Island group: a member asks if anyone has drone footage of the flood.", id: "fb-sie-drone" },
+{ t: "25 NOV 5:19 PM", x: "NOAA re-check: gauge 8.46 ft at 4:30 PM and no new forecast since 2:04 PM. Crest 8.7 ft about 7 PM Thursday, steady through Tue 1 Dec, then 8.6 ft.", id: "noaa-1125d" },
+{ t: "25 NOV 5:19 PM", x: "News 6: Sanford neighborhoods get around by kayak and canoe, some water near 4 ft deep. Seminole managers urge evacuation plans.", id: "n6-sanford2" },
+{ t: "25 NOV 6:04 PM", x: "WESH reports water inside Stone Island homes and sewage backing up. County relief station offers showers, restrooms and laundry. The county says the water will not leave quickly.", id: "wesh-stoneisland2" },
+{ t: "25 NOV 6:29 PM", x: "Lake County activates its emergency center for Astor, Lake Mack and Pine Lakes. Two sandbag sites open.", id: "wesh-astor2" },
+{ t: "25 NOV 6:40 PM", x: "NWS Melbourne: rain ends tonight, dry Thursday to Saturday. Sunday night into Monday is uncertain.", id: "nws-afd-1125c" },
+{ t: "25 NOV 6:51 PM", x: "Seminole County: civil courthouse, zoo, parks and State Road 46 closed. SR 46 could stay shut until at least 18 Dec.", id: "wesh-sanford2" },
+{ t: "25 NOV 7:56 PM", x: "FOX 35 says flooding is worsening in Volusia. WFTV says nearly 500 Seminole homes are flooded and a new FEMA request is pending.", id: "fox35-rising" },
+{ t: "25 NOV 8:12 PM", x: "NOAA issues a new forecast. The crest stays at 8.7 ft about 7 PM Thursday, holding through Tue 1 Dec, then 8.6 ft through Wed 2 Dec.", id: "noaa-1125e" },
+{ t: "25 NOV 8:30 PM", x: "Gauge reads 8.50 ft. NWS Melbourne warning for Sanford now says steady at 8.6 to 8.7 ft into early next week.", id: "nws-1125d" },
+{ t: "25 NOV PM", x: "Stone Island group: a road marker donation request, a question about toilets and dishes, and neighbors checking on each other.", id: "fb-sie-markers" },
+{ t: "25 NOV 4:03 PM", x: "News 6: FEMA disaster declaration covers Brevard, Indian River, Martin, Okeechobee, Palm Beach and St. Lucie in its story. Seminole and Volusia are not yet eligible.", id: "n6-fema-howto" },
+{ t: "25 NOV 9:47 PM", x: "NOAA re-check: gauge 8.50 ft at 8:30 PM and no newer forecast than the 8:12 PM one. Crest 8.7 ft about 7 PM Thursday, steady through Tue 1 Dec, then 8.6 ft.", id: "noaa-1125e" }
+,
+{ t: "25 NOV 10:20 PM", x: "News 6: Geneva residents leave cars on a flooded road and go home by boat or canoe. One man says the water is inches below his floor.", id: "n6-geneva" },
+{ t: "25 NOV PM", x: "Stone Island group: a couple staying home offers help to neighbors during Thanksgiving.", id: "fb-sie-neighbors" },
+{ t: "25 NOV 11:11 PM", x: "News 6 reports mosquito concerns as standing water lingers after the record rain.", id: "n6-mosquito" },
+{ t: "26 NOV 1:00 AM", x: "Stone Island group: a resident asks for spare submersible pumps, with everything closed for Thanksgiving.", id: "fb-sie-subpumps" },
+{ t: "26 NOV 7:06 AM", x: "NWS Melbourne: all five St. Johns points stay in major flood, more basin rain could add to the rise. No rain shown Thursday or Friday.", id: "nws-afd-1126" },
+{ t: "26 NOV 7:45 AM", x: "NOAA re-check: gauge 8.57 ft at 6:30 AM, nearly flat since 3 AM, and no newer forecast than the 8:12 PM Wednesday one. Crest 8.7 ft about 7 PM Thursday, steady through Tue 1 Dec, then 8.6 ft.", id: "noaa-1126a" },
+{ t: "26 NOV 7:54 AM", x: "News 6: the Central Florida Zoo in Sanford extends its closure indefinitely because floodwater is still on the property and the entrance road.", id: "n6-zoo" },
+{ t: "26 NOV 8:36 AM", x: "NOAA issues a new forecast: crest stays 8.7 ft but moves from 7 PM Thu to about 1 AM Fri, holding until about 1 AM Wed 2 Dec, then 8.6 ft through Thu 3 Dec.", id: "noaa-1126b" },
+{ t: "26 NOV 8:54 AM", x: "NWS Melbourne renews the Flood Warning: Sanford steady at 8.6 to 8.7 ft through early next week.", id: "nws-fw-1126" },
+{ t: "26 NOV 8:57 AM", x: "NWS Melbourne: St. Johns near DeLand forecast to pass its former record at about 6.4 ft this weekend and linger into early next week.", id: "nws-fls-deland-1126" },
+{ t: "26 NOV 10:00 AM", x: "Stone Island group: neighbors note Volusia still is not on DisasterAssistance.gov and say to apply anyway. Another resident thanks a neighbor for pet help, and a member offers baby diapers.", id: "fb-sie-femalist" },
+{ t: "26 NOV 10:22 AM", x: "WFTV: Daytona Beach hosts a free Thanksgiving dinner for flood victims starting at 1 PM.", id: "wftv-mayor-dinner" },
+{ t: "26 NOV 10:39 AM", x: "NOAA re-check: gauge 8.61 ft at 9:30 AM, forecast issued 8:36 AM still the latest. Crest 8.7 ft about 1 AM Fri, steady until about 1 AM Wed 2 Dec, then 8.6 ft.", id: "noaa-1126b" },
+{ t: "26 NOV 11:30 AM", x: "Stone Island group: residents say water is at or slightly above Hurricane Ian levels on the island.", id: "fb-sie-ian" },
+{ t: "26 NOV 11:30 AM", x: "WFTV: Volusia County is facilitating free Crisis Cleanup help for flood victims, hotline 813-278-7632 open through 11 Dec.", id: "wftv-crisis" },
+{ t: "26 NOV 12:30 PM", x: "Stone Island group: a resident expects a total loss with no flood insurance and asks about options. The moderator asks how people are washing up without plumbing.", id: "fb-sie-totalloss" },
+{ t: "26 NOV 12:42 PM", x: "NWS Melbourne: dry Friday and Saturday, isolated rain Sunday, best chance Tuesday afternoon (50 to 70 percent). All five St. Johns points stay in major flood.", id: "nws-afd-1126b" },
+{ t: "26 NOV 1:15 PM", x: "Stone Island group: a video post shows neighbors helping neighbors in flooded homes.", id: "fb-sie-helping" },
+{ t: "26 NOV 1:14 PM", x: "NOAA final check: gauge 8.64 ft at 12:30 PM, forecast issued 8:36 AM still the latest. Crest 8.7 ft about 1 AM Fri, steady until about 1 AM Wed 2 Dec, then 8.6 ft.", id: "noaa-1126c" },
+{ t: "26 NOV 4:45 PM", x: "Stone Island group: a member reports the comfort station shower pans are full and need draining.", id: "fb-sie-comfort" },
+{ t: "26 NOV 4:59 PM", x: "WFTV: Lake Harney Woods road under about 30 inches of water. Volusia asks the state for help elevating it and tows vehicles to State Road 46.", id: "wftv-lakeharney" },
+{ t: "26 NOV 5:24 PM", x: "News 6: a viewer video shows a woman carried through flooded downtown Sanford.", id: "n6-piggyback" },
+{ t: "26 NOV 5:45 PM", x: "Stone Island group: a resident offers a full Thanksgiving dinner to anyone who has not eaten.", id: "fb-sie-dinner" },
+{ t: "26 NOV 6:06 PM", x: "NWS Melbourne: dry through Sunday afternoon, rain chances grow Monday and peak Tuesday (50 to 70 percent). All five St. Johns points stay in major flood.", id: "nws-afd-1126c" },
+{ t: "26 NOV 6:15 PM", x: "Stone Island group: a resident is canoeing to their house and thanks a neighbor for parking space on dry ground.", id: "fb-sie-canoe" },
+{ t: "26 NOV 6:30 PM", x: "Stone Island group: neighbors say Amazon and FedEx are not delivering to the island.", id: "fb-sie-delivery" },
+{ t: "26 NOV 6:38 PM", x: "WESH: a Port Orange family cooks Thanksgiving dinner in a flood-damaged home.", id: "wesh-portorange-thanks" },
+{ t: "26 NOV 6:50 PM", x: "NOAA final check: gauge 8.69 ft at 5:30 PM, forecast issued 8:36 AM still the latest. Crest 8.7 ft about 1 AM Fri, steady until about 1 AM Wed 2 Dec, then 8.6 ft.", id: "noaa-1126d", now: true }
+];
+var state = { outlet: "ALL", topic: "ALL", q: "", sort: "new", unreadOnly: false, allOpen: false, open: {}, read: {} };
+try { var saved = localStorage.getItem("si-sitrep-read"); if (saved) state.read = JSON.parse(saved) || {}; } catch (e) {}
+function persist() { try { localStorage.setItem("si-sitrep-read", JSON.stringify(state.read)); } catch (e) {} }
+function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+function dtg(it) {
+if (it.label) return it.label;
+var p = it.ts.split("T"), d = p[0].split("-"), yy = d[0].slice(2), mon = MON[parseInt(d[1], 10) - 1];
+if (it.tk) { var hm = p[1].replace(":", ""); return d[2] + hm + "R " + mon + " " + yy; }
+return d[2] + " " + mon + " " + yy;
+}
+function byId(id) { for (var i = 0; i < ITEMS.length; i++) if (ITEMS[i].id === id) return ITEMS[i]; return null; }
+function renderTiles() {
+var el = document.getElementById("tiles");
+el.innerHTML = TILES.map(function (t) {
+var n = ITEMS.filter(function (i) { return i.tags.indexOf(t.key) > -1; }).length;
+return '<button type="button" class="tile lvl-' + t.lvl + '" data-key="' + t.key + '" aria-pressed="false">' +
+'<span class="k"><span>' + esc(t.k) + '</span><span class="pill">' + esc(t.pill) + '</span></span>' +
+'<span class="v">' + esc(t.v) + '</span><span class="d">' + esc(t.d) + '</span>' +
+'<span class="go">' + n + ' sources</span></button>';
+}).join("");
+el.addEventListener("click", function (e) {
+var b = e.target.closest(".tile"); if (!b) return;
+var key = b.getAttribute("data-key");
+state.topic = state.topic === key ? "ALL" : key;
+syncChips(); renderFeed();
+document.getElementById("feed-sec").scrollIntoView({ behavior: "smooth", block: "start" });
+});
+}
+function renderTimeline() {
+var yr = 2000 + (parseInt((document.getElementById("dtg").textContent.match(/(\d{2})\s*$/) || [0, "26"])[1], 10) || 26);
+var DAY = 86400000;
+function dateOf(e) {
+var m = /^(\d{1,2})\s+([A-Z]{3})/.exec(e.t);
+if (m && MON.indexOf(m[2]) > -1) return new Date(Date.UTC(yr, MON.indexOf(m[2]), parseInt(m[1], 10)));
+var it = byId(e.id);
+if (it) { var p = it.ts.slice(0, 10).split("-"); return new Date(Date.UTC(+p[0], +p[1] - 1, +p[2])); }
+return null;
+}
+function fmt(d) { return d.getUTCDate() + " " + MON[d.getUTCMonth()]; }
+var groups = [], lastKey = null;
+TIMELINE.slice().reverse().forEach(function (e) {
+var d = dateOf(e), key = lastKey, mon = null;
+if (d) { mon = new Date(d.getTime() - ((d.getUTCDay() + 6) % 7) * DAY); key = mon.getTime(); }
+if (key === null) key = 0;
+if (!groups.length || groups[groups.length - 1].key !== key) groups.push({ key: key, mon: mon || (groups.length ? groups[groups.length - 1].mon : null), rows: [] });
+groups[groups.length - 1].rows.push(e);
+lastKey = key;
+});
+document.getElementById("tl").innerHTML = groups.map(function (g, gi) {
+var start = g.mon, end = start ? new Date(start.getTime() + 6 * DAY) : null;
+var head = '<div class="wkhead" role="button" tabindex="0" aria-expanded="' + (gi === 0 ? 'true' : 'false') + '"><span class="wktog" aria-hidden="true">' + (gi === 0 ? '&minus;' : '+') + '</span><span>Week of ' + (start ? esc(fmt(start)) : "") + '</span>' +
+(start ? '<span class="wkrange">' + esc(fmt(start) + " to " + fmt(end) + " " + end.getUTCFullYear()) + '</span>' : '') +
+'<span class="wkn">' + (gi === 0 ? "LATEST WEEK // " : "") + g.rows.length + (g.rows.length === 1 ? " event" : " events") + '</span></div>';
+return '<section class="tlweek' + (gi === 0 ? '' : ' collapsed') + '">' + head + '<ol class="timeline">' + g.rows.map(function (e) {
+var it = byId(e.id);
+return '<li' + (e.now ? ' class="now"' : '') + '><span class="t">' + esc(e.t) + '</span><span class="x">' + esc(e.x) +
+(it && it.url ? ' <a href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer">[source ' + esc(it.outlet) + ']</a>' : '') + '</span></li>';
+}).join("") + '</ol></section>';
+}).join("");
+if (!document.getElementById("tl").getAttribute("data-wired")) {
+document.getElementById("tl").setAttribute("data-wired", "1");
+var tlToggle = function (h) { var sec = h.parentNode, c = sec.classList.toggle("collapsed"); h.setAttribute("aria-expanded", String(!c)); h.querySelector(".wktog").innerHTML = c ? "+" : "&minus;"; };
+document.getElementById("tl").addEventListener("click", function (e) { var h = e.target.closest(".wkhead"); if (h) tlToggle(h); });
+document.getElementById("tl").addEventListener("keydown", function (e) { var h = e.target.closest(".wkhead"); if (h && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); tlToggle(h); } });
+}
+}
+function renderChips() {
+var outlets = []; ITEMS.forEach(function (i) { if (outlets.indexOf(i.outlet) < 0) outlets.push(i.outlet); });
+var o = document.getElementById("outlets");
+o.innerHTML = ['ALL'].concat(outlets).map(function (n) { return '<button type="button" class="chip" data-o="' + esc(n) + '" aria-pressed="false">' + esc(n === "ALL" ? "All" : n) + '</button>'; }).join("");
+o.addEventListener("click", function (e) { var b = e.target.closest(".chip"); if (!b) return; state.outlet = b.getAttribute("data-o"); syncChips(); renderFeed(); });
+var tp = document.getElementById("topics");
+tp.innerHTML = ['ALL'].concat(Object.keys(TOPIC_LABEL)).map(function (k) { return '<button type="button" class="chip" data-t="' + k + '" aria-pressed="false">' + esc(k === "ALL" ? "All" : TOPIC_LABEL[k]) + '</button>'; }).join("");
+tp.addEventListener("click", function (e) { var b = e.target.closest(".chip"); if (!b) return; state.topic = b.getAttribute("data-t"); syncChips(); renderFeed(); });
+}
+function syncChips() {
+document.querySelectorAll("#outlets .chip").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-o") === state.outlet)); });
+document.querySelectorAll("#topics .chip").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-t") === state.topic)); });
+document.querySelectorAll(".tile").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-key") === state.topic)); });
+document.getElementById("unread").setAttribute("aria-pressed", String(state.unreadOnly));
+}
+function matches(it) {
+if (state.outlet !== "ALL" && it.outlet !== state.outlet) return false;
+if (state.topic !== "ALL" && it.tags.indexOf(state.topic) < 0) return false;
+if (state.unreadOnly && state.read[it.id]) return false;
+if (state.q) {
+var hay = (it.title + " " + it.sum + " " + it.rel + " " + it.outlet).toLowerCase();
+if (hay.indexOf(state.q.toLowerCase()) < 0) return false;
+}
+return true;
+}
+function renderFeed() {
+var list = ITEMS.filter(matches).sort(function (a, b) { return state.sort === "new" ? (a.ts < b.ts ? 1 : -1) : (a.ts > b.ts ? 1 : -1); });
+document.getElementById("count").textContent = "Showing " + list.length + " of " + ITEMS.length;
+var feed = document.getElementById("feed");
+if (!list.length) { feed.innerHTML = '<div class="empty" style="grid-column: 1 / -1">No sources match these filters. Reset filters to see everything.</div>'; return; }
+feed.innerHTML = list.map(function (it) {
+var rd = state.read[it.id];
+var img = IMG[it.id] ? '<img loading="lazy" referrerpolicy="no-referrer" src="' + IMG[it.id] + '" alt="Share image from ' + esc(it.outlet) + ' article" onerror="this.remove()">' : '';
+return '<article class="card' + (rd ? ' read' : '') + '" data-id="' + it.id + '">' +
+'<div class="media" data-act="view"><span class="ph">' + esc(it.outlet) + '</span>' + img + '</div>' +
+'<div class="body"><div class="top"><span class="badge">' + esc(it.outlet) + '</span><span>' + esc(dtg(it)) + '</span>' +
+'<span class="rating" title="Source reliability A to F, information credibility 1 to 6">' + esc(it.rating) + '</span></div>' +
+'<h3 data-act="view">' + esc(it.title) + '</h3>' +
+'<button type="button" class="btn primary view" data-act="view" aria-label="View details: ' + esc(it.title) + '">View</button></div></article>';
+}).join("");
+}
+var modal = document.getElementById("modal"), modalId = null;
+var SUMMAX = 500;
+function sumHtml(t) {
+if (t.length <= SUMMAX) return '<p class="sum">' + esc(t) + '</p>';
+var cut = t.lastIndexOf(" ", SUMMAX); if (cut < SUMMAX - 60) cut = SUMMAX;
+return '<p class="sum"><span>' + esc(t.slice(0, cut)) + '</span><span class="sumrest" hidden>' + esc(t.slice(cut)) + '</span> <a href="#" class="moreln" data-act="more">more...</a></p>';
+}
+function openModal(id) {
+var it = byId(id); if (!it) return;
+modalId = id;
+var rd = state.read[id];
+var topics = it.tags.map(function (t) { return '<span class="badge alt">' + esc(TOPIC_LABEL[t]) + '</span>'; }).join("");
+var link = it.url ? '<a class="btn primary" href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer">Open original source</a>' : '<span class="btn" aria-disabled="true">No public link</span>';
+var img = IMG[it.id] ? '<img class="mimg" referrerpolicy="no-referrer" src="' + IMG[it.id] + '" alt="Share image from ' + esc(it.outlet) + ' article" onerror="this.remove()">' : '';
+document.getElementById("mcontent").innerHTML =
+'<div class="mtop"><span class="badge">' + esc(it.outlet) + '</span><span>' + esc(dtg(it)) + '</span>' +
+'<span class="rating" title="Source reliability A to F, information credibility 1 to 6">' + esc(it.rating) + '</span>' + topics + '</div>' +
+'<h3 id="mtitle">' + esc(it.title) + '</h3>' + img +
+sumHtml(it.sum) +
+'<div class="assess"><b>Assessment</b>' + esc(it.rel) + '</div>' +
+'<div class="acts">' + link + '<button type="button" class="btn" data-act="read">' + (rd ? "Mark unread" : "Mark read") + '</button></div>';
+if (modal.showModal) { if (!modal.open) modal.showModal(); } else { modal.setAttribute("open", ""); }
+modal.scrollTop = 0;
+}
+document.getElementById("feed").addEventListener("click", function (e) {
+var el = e.target.closest('[data-act="view"]'); if (!el) return;
+var card = el.closest(".card"); if (card) openModal(card.getAttribute("data-id"));
+});
+modal.addEventListener("click", function (e) {
+var mo = e.target.closest('[data-act="more"]');
+if (mo) { e.preventDefault(); var r = mo.parentNode.querySelector(".sumrest"); if (r) r.hidden = false; mo.remove(); return; }
+if (e.target === modal || e.target.closest('[data-act="close"]')) { modal.close ? modal.close() : modal.removeAttribute("open"); return; }
+var b = e.target.closest('[data-act="read"]'); if (!b || !modalId) return;
+state.read[modalId] = !state.read[modalId]; persist();
+b.textContent = state.read[modalId] ? "Mark unread" : "Mark read";
+renderFeed();
+});
+document.getElementById("q").addEventListener("input", function (e) { state.q = e.target.value.trim(); renderFeed(); });
+document.getElementById("sort").addEventListener("change", function (e) { state.sort = e.target.value; renderFeed(); });
+document.getElementById("unread").addEventListener("click", function () { state.unreadOnly = !state.unreadOnly; syncChips(); renderFeed(); });
+document.getElementById("reset").addEventListener("click", function () {
+state.outlet = "ALL"; state.topic = "ALL"; state.q = ""; state.unreadOnly = false;
+document.getElementById("q").value = ""; syncChips(); renderFeed();
+});
+renderTiles(); renderTimeline(); renderChips(); syncChips(); renderFeed();
+})();
+</script>
+<script>
+(function(){
+var b=document.getElementById("ddbtn"),m=document.getElementById("vmenu");
+function close(){m.hidden=true;b.setAttribute("aria-expanded","false");}
+b.addEventListener("click",function(e){e.stopPropagation();var o=m.hidden;m.hidden=!o;b.setAttribute("aria-expanded",String(o));});
+document.addEventListener("click",function(e){if(!m.contains(e.target))close();});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){close();b.focus();}});
+var arch=location.pathname.indexOf("/archive/")===0,no=document.getElementById("sitrepno");
+document.getElementById("vcur").textContent=(no?no.textContent:"Report")+(arch?" (archived)":" (current)");
+if(arch)document.getElementById("archnote").hidden=false;
+})();
+</script>
+<script>
+(function(){
+var p=document.querySelector("#bluf .bluf > p"); if(!p) return;
+var t=p.textContent.trim(), MAX=500; if(t.length<=MAX) return;
+var cut=t.lastIndexOf(" ",MAX); if(cut<MAX-60) cut=MAX;
+p.textContent=""; var a=document.createElement("span"); a.textContent=t.slice(0,cut);
+var r=document.createElement("span"); r.textContent=t.slice(cut); r.hidden=true;
+var l=document.createElement("a"); l.href="#"; l.className="moreln"; l.textContent="more...";
+l.addEventListener("click",function(e){e.preventDefault(); r.hidden=false; l.remove();});
+p.appendChild(a); p.appendChild(r); p.appendChild(document.createTextNode(" ")); p.appendChild(l);
+})();
+</script>
+</body>
+</html>
