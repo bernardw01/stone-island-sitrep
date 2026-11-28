@@ -9,16 +9,12 @@
 <style>
 /* Layout: a river-gauge monitoring console. Sticky section nav, KPI strip, one chart/panel per question. Navy and river blue, teal accent, orange and red kept for flood severity only. */
 :root{
---bg:#051b30;--panel:#0a2a48;--panel2:#0d3358;--line:#21507c;--ink:#f4f1e4;--muted:#a3b8cc;
---navy:#0d3358;--river:#4d9be0;--teal:#d3af37;--minor:#6cc3d5;--mod:#f4a340;--major:#ff7a6b;--gold:#ffe08a;
---water:#1f6fa8;--water2:#4d9be0;--ground:#6b5d3a;--sky:#0d3358;--grid:#1a4670;
+--bg:#10251a;--panel:#173523;--panel2:#1e4430;--line:#2f6a45;--ink:#f6f1e3;--muted:#b4c7b8;
+--gold:#c3a66f;--gold-dim:#8a6d36;--crit:#ff8a6b;--high:#f4a340;--ok:#7fd17f;--brand:#007f00;--brand-deep:#0e550e;
+--navy:#1e4430;--river:#c3a66f;--teal:#c3a66f;--minor:#7fd17f;--mod:#f4a340;--major:#ff8a6b;
+--water:#2f7f93;--water2:#7fc4d6;--ground:#6b5a35;--sky:#1e4430;--grid:#2a5a3c;
 --display:"Barlow Condensed","Arial Narrow",sans-serif;--body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
---navbg:#0d3358;--navink:#f4f1e4;--onacc:#1b1500;color-scheme:dark}
-/* The SITREP is dark only. The Theme button offers a light view for printing or bright rooms. */
-:root[data-theme="light"]{
---bg:#f4f1e4;--panel:#ffffff;--panel2:#ebe7d6;--line:#c8c2a8;--ink:#0b1f3a;--muted:#4b6177;
---navy:#0b1f3a;--river:#1f6fb0;--teal:#9c7600;--minor:#2a8aa0;--mod:#c76a0a;--major:#c9322b;--gold:#9c7600;
---water:#4aa3df;--water2:#2b7fb6;--ground:#c9b88f;--sky:#dcecf8;--grid:#d5d0bb;--navbg:#0a2a48;--navink:#f4f1e4;--onacc:#ffffff;color-scheme:light}
+--navbg:#173523;--navink:#f6f1e3;--onacc:#1b1500;color-scheme:dark}
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.55;padding-block:0;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--navbg);z-index:30}
@@ -111,59 +107,85 @@ footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);font-si
 @media print{nav.top,.ctl,.tbtn,.burger,#sec-sim,#sec-current,#sec-enso .cv,#sec-trends .cv,#sec-hist .cv,.noprint{display:none!important}body{background:#fff;color:#000}.panel,.kpi{break-inside:avoid;animation:none}details.ev{display:block}details.ev[open] .body,details.ev .body{display:grid}}
 .printview nav.top,.printview .ctl{display:none}
 
-/* SITREP branding: Barlow Condensed caps headings, IBM Plex, gold accents, square corners, mono labels */
-h1{font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:.02em;line-height:1;font-size:clamp(34px,6vw,56px)}
-h2{font-family:var(--display);font-weight:600;text-transform:uppercase;letter-spacing:.08em;font-size:26px;border-bottom:1px solid var(--line);padding-bottom:6px}
-h3{font-family:var(--display);font-weight:600;text-transform:uppercase;letter-spacing:.06em;font-size:19px}
-a{color:var(--teal)}
-:root[data-theme="light"] a{color:var(--river)}
+/* Matches the SITREP home page (style.css): dark green, tan gold, Barlow Condensed caps, IBM Plex, square corners */
+body{font-size:16px}
+body::before{background:var(--brand)}
 .edge{margin-left:calc(-1*max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1*max(16px,env(safe-area-inset-right,0px)))}
-.versions{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:center;background:var(--navbg);border-bottom:1px solid var(--line);padding:8px 12px;font-family:var(--mono);font-size:12px;letter-spacing:.06em}
-.versions a{color:var(--navink);text-decoration:underline;text-underline-offset:3px}
-.versions a:hover,.versions a:focus-visible{color:var(--teal)}
-.versions a.brand{font-weight:500;color:var(--teal)}
-.versions a.vcur{color:var(--teal);font-weight:500}
-.banner{background:#d3af37;color:#1b1500;font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-align:center;padding:6px 12px;font-weight:500}
-nav.top .brand{font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:17px}
-nav.top ul a{font-family:var(--mono);font-size:12px;letter-spacing:.05em;text-transform:uppercase}
-.panel,.kpi,details.ev,.tablewrap,.disc,select,input[type=search],input[type=number],button.btn,.seg,.seg button,.status,svg.xs,.stat div,.imp li,.tbtn,.badge,.sev{border-radius:0}
-.kpi{border-top:0;border-left:4px solid var(--river)}
-.kpi.red{border-left-color:var(--major)}.kpi.teal{border-left-color:var(--teal)}.kpi.org{border-left-color:var(--mod)}
-.kpi .k,th,.badge,.small.mono,.ctl label{font-family:var(--mono);letter-spacing:.08em}
-.kpi .v,.simh,.stat b,details.ev summary .yr{font-family:var(--display);text-transform:uppercase;letter-spacing:.03em}
-.kpi .v{font-size:34px}
-button.btn{background:var(--teal);color:var(--onacc);border-color:var(--teal);font-weight:600}
-button.btn.alt{background:var(--panel2);color:var(--ink);border-color:var(--line);font-weight:500}
-.seg button[aria-pressed=true]{background:var(--teal);color:var(--onacc)}
-.sev{color:#1b1500}
-:root[data-theme="light"] .sev{color:#fff}
-.note{border-left:4px solid var(--teal);background:var(--panel2);padding:8px 12px}
-.take{margin:12px 0 0;padding:10px 12px;border-left:4px solid var(--teal);background:var(--panel2);font-size:14px;color:var(--ink);max-width:90ch}
-.take b{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);display:block;margin-bottom:2px}
-.disc{border:1px solid var(--line);border-left:4px solid var(--mod)}
+.banner{background:var(--brand);color:#fff;font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-align:center;padding:6px 12px;font-weight:500}
+.versions{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;background:var(--brand-deep);border-bottom:2px solid var(--gold-dim);padding:8px max(16px,env(safe-area-inset-left,0px));font-family:var(--mono);font-size:12px;letter-spacing:.06em}
+.versions .brand{font-weight:500;color:var(--ink);text-decoration:none;letter-spacing:.12em;text-transform:uppercase}
+.versions .right{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.versions .right a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.versions .right a:hover,.versions .right a:focus-visible,.versions .right a.vcur{color:var(--gold)}
+a{color:var(--gold)}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(34px,6vw,56px);line-height:1;letter-spacing:.02em;text-transform:uppercase;margin:0 0 16px;text-wrap:balance}
+h2{font-family:var(--display);font-weight:600;font-size:24px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 12px;display:flex;align-items:baseline;gap:12px;border:0;padding:0}
+h2 .no{font-family:var(--mono);font-size:12px;color:var(--gold);letter-spacing:.1em}
+h3{font-family:var(--display);font-weight:600;font-size:18px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 8px}
+section{padding-top:32px}
+header.hero{padding:28px 0 18px;border-bottom:1px solid var(--line)}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px 24px;margin:0 0 16px}
+.meta div{min-width:0}.meta dt{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--gold);text-transform:uppercase}.meta dd{margin:2px 0 0;font-size:14px}
+nav.top{background:var(--panel);border-bottom:1px solid var(--gold-dim)}
+nav.top .brand{font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:17px;color:var(--ink)}
+nav.top ul a{font-family:var(--mono);font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink)}
+nav.top ul a:hover,nav.top ul a.on{color:var(--gold);border-bottom-color:var(--gold)}
+@media (max-width:820px){nav.top ul{background:var(--panel);border-bottom:1px solid var(--gold-dim)}}
+.tbtn{border-color:var(--gold-dim);color:var(--gold);font-family:var(--mono);font-size:12px;text-transform:uppercase;border-radius:0}
+.tbtn:hover{background:var(--gold);color:var(--onacc)}
+.panel,.kpi,details.ev,.tablewrap,.disc,select,input[type=search],input[type=number],button.btn,.seg,.seg button,.status,svg.xs,.stat div,.imp li,.badge,.sev{border-radius:0}
+.panel{padding:14px 16px}
+.kpi{border:1px solid var(--line);border-top:3px solid var(--gold)}
+.kpi.red{border-top-color:var(--crit)}.kpi.org{border-top-color:var(--high)}.kpi.teal{border-top-color:var(--gold)}
+.kpi.red .v{color:var(--crit)}
+.kpi .k{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
+.kpi .v{font-family:var(--display);font-weight:700;font-size:40px;line-height:1.05;text-transform:none;letter-spacing:0}
+.kpi .v small{font-size:20px}
+.simh,.stat b,details.ev summary .yr{font-family:var(--display);letter-spacing:.02em}
+.ctl label,th,.badge{font-family:var(--mono);letter-spacing:.08em}
+th{font-size:11px;letter-spacing:.1em;color:var(--gold);background:var(--panel)}
+select,input[type=search],input[type=number]{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+button.btn{font-family:var(--mono);font-size:12px;background:transparent;color:var(--gold);border:1px solid var(--gold);padding:4px 12px;min-height:34px;font-weight:400}
+button.btn:hover{background:var(--gold);color:var(--onacc);filter:none}
+button.btn.alt{background:transparent;color:var(--ink);border-color:var(--line)}
+button.btn.alt:hover{border-color:var(--gold);color:var(--gold);background:transparent}
+.seg{border:1px solid var(--line)}
+.seg button{font-family:var(--mono);font-size:12px;background:transparent;color:var(--ink);padding:4px 12px;min-height:34px}
+.seg button[aria-pressed=true]{background:var(--gold);color:var(--onacc)}
+.badge{background:transparent;border:1px solid var(--gold-dim);color:var(--gold);font-size:11px;text-transform:uppercase;font-weight:500}
+.b-prov{border-color:var(--high);color:var(--high)}.b-unv{border-color:var(--crit);color:var(--crit)}.b-ver{border-color:var(--ok);color:var(--ok)}.b-fc{border-color:var(--gold);color:var(--gold)}
+.sev{color:#1b1500;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.note{border:0;border-left:4px solid var(--gold);background:var(--panel2);padding:8px 12px}
+.note.warn{border-left-color:var(--high)}
+.take{margin:12px 0 0;padding:10px 14px;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--gold);font-size:15px;max-width:90ch}
+.take b{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:2px;font-weight:500}
+.disc{border:1px solid var(--line);border-left:4px solid var(--high)}
+details.ev summary:hover{background:var(--panel2)}
+.tl>li::before{border-radius:0;border:2px solid var(--dot);background:var(--bg)}
+footer{font-family:var(--mono);font-size:12px}
 </style>
 
-<nav class="versions edge" aria-label="Site"><a class="brand" href="https://stone-island-sitrep.tiiny.site/">Stone Island SITREP</a><a href="https://stone-island-sitrep.tiiny.site/">Latest report</a> <a href="https://stone-island-sitrep.tiiny.site/resources.html">Resources</a> <a href="https://stone-island-sitrep.tiiny.site/stone-island-flood-dashboard.html" class="vcur" aria-current="page">Flood dashboard</a> <a href="https://stone-island-sitrep.tiiny.site/terms.html">Terms of use</a></nav>
 <div class="banner edge">OPEN SOURCE // STONE ISLAND FLOOD MONITORING</div>
+<nav class="versions edge" aria-label="Site"><a class="brand" href="https://stone-island-sitrep.tiiny.site/">Stone Island SITREP</a><div class="right"><a href="https://stone-island-sitrep.tiiny.site/">Latest report</a> <a href="https://stone-island-sitrep.tiiny.site/resources.html">Resources</a> <a href="https://stone-island-sitrep.tiiny.site/stone-island-flood-dashboard.html" class="vcur" aria-current="page">Flood dashboard</a> <a href="https://stone-island-sitrep.tiiny.site/terms.html">Terms of use</a></div></nav>
 <nav class="top" aria-label="Sections"><div class="in">
 <a class="brand" href="#overview">Stone Island Flood History</a>
 <ul id="navlist">
 <li><a href="#overview" class="on">Overview</a></li><li><a href="#sec-current">Current Conditions</a></li><li><a href="#sec-hist">Historical Floods</a></li><li><a href="#sec-enso">El Niño &amp; La Niña</a></li><li><a href="#sec-sim">Flood Simulator</a></li><li><a href="#sec-trends">Long-Term Trends</a></li><li><a href="#sec-data">Data &amp; Sources</a></li>
 </ul>
 <span class="spacer"></span>
-<button class="tbtn" id="themeBtn" type="button" aria-label="Switch light or dark mode">Theme</button>
 <button class="tbtn burger" id="burger" type="button" aria-expanded="false" aria-controls="navlist">Menu</button>
 </div></nav>
 <div class="wrap">
 <header class="hero" id="overview">
 <h1>Stone Island Flood History &amp; Risk Analysis</h1>
+<dl class="meta"><div><dt>Product</dt><dd>Flood history dashboard</dd></div><div><dt>Area of operations</dt><dd>Stone Island, Volusia County, FL (near Enterprise, on Lake Monroe)</dd></div><div><dt>Gauge</dt><dd>St. Johns River near Sanford, NWS SNFF1 / USGS 02234500</dd></div><div><dt>Data verified</dt><dd>28 NOV 2026 (NOAA NWPS, CPC)</dd></div></dl>
 <p class="lede">Stone Island, Enterprise, Florida, on the Lake Monroe stretch of the St. Johns River. Past crests at the Sanford gauge (NWS SNFF1 / USGS 02234500), how they line up with El Niño and La Niña, a simulator, and live river readings. <a href="https://stone-island-sitrep.tiiny.site/">Back to the Stone Island SITREP</a>.</p>
 <p class="small"><span class="badge b-ver">Verified</span> NOAA crest record and thresholds read from the NWPS API on 28 Nov 2026. <span class="badge b-prov">Provisional</span> The 2026 flood is still under way. <span class="badge b-stat">Statistical</span> Calculated in your browser from the data below.</p>
 <div class="kpis" id="kpis" aria-live="polite"></div>
 <p class="note warn" id="kpiNote"></p>
 </header>
 
-<section id="sec-current"><h2>Current Conditions</h2>
+<section id="sec-current"><h2><span class="no">01</span> Current Conditions</h2>
 <p class="sub">Live stage at NOAA gauge SNFF1, St. Johns River near Sanford. NWS uses this gauge for Lake Monroe, Enterprise and Stone Island impacts.</p>
 <div class="ctl"><button class="btn" id="refreshBtn" type="button">Refresh readings</button><span class="status" id="liveStatus" role="status">Loading…</span><span class="small" id="liveStamp"></span></div>
 <div class="live" id="liveCards"></div>
@@ -171,7 +193,7 @@ button.btn.alt{background:var(--panel2);color:var(--ink);border-color:var(--line
 <div class="panel"><h3>Official flood warnings</h3><div id="alerts" class="small">Loading…</div><p class="note">Warnings come from NWS Melbourne via api.weather.gov. This page is not an official warning system. For emergencies call 911.</p></div></div>
 </section>
 
-<section id="sec-hist"><h2>Historical Floods</h2>
+<section id="sec-hist"><h2><span class="no">02</span> Historical Floods</h2>
 <p class="sub">Peak stage at the Sanford gauge for each identified flood year, 1994 to 2026. Years with no bar have no flood-stage crest (5.5 ft or higher) in the NOAA crest list. That is a gap in the identified record, not proof that no water came up.</p>
 <div class="panel">
 <div class="ctl">
@@ -199,7 +221,7 @@ button.btn.alt{background:var(--panel2);color:var(--ink);border-color:var(--line
 <div class="tablewrap"><table id="tbl"><caption class="small" style="text-align:left;padding:6px 10px">Flood crests at the Sanford gauge. Click a column heading to sort.</caption><thead></thead><tbody></tbody></table></div>
 </section>
 
-<section id="sec-enso"><h2>El Niño &amp; La Niña</h2>
+<section id="sec-enso"><h2><span class="no">03</span> El Niño &amp; La Niña</h2>
 <p class="sub">Each flood is matched to the Oceanic Niño Index (ONI) for the three-month season centered on the month of the crest. ONI of +0.5 or higher is El Niño, −0.5 or lower is La Niña, and in between is neutral. A flood is marked Transitional when the seasons just before or after fall in a different phase.</p>
 <div class="grid2">
 <div class="panel"><h3>Floods by ENSO phase at the crest</h3><div class="cv"><canvas id="cE1" role="img" aria-label="Number of floods by ENSO phase"></canvas></div><p class="take" id="tk_cE1"></p></div>
@@ -216,7 +238,7 @@ button.btn.alt{background:var(--panel2);color:var(--ink);border-color:var(--line
 </div>
 </section>
 
-<section id="sec-sim"><h2>Flood Simulator</h2>
+<section id="sec-sim"><h2><span class="no">04</span> Flood Simulator</h2>
 <p class="sub">Move the slider to see what NWS says happens at each gauge height, and how that height compares with past floods.</p>
 <div class="sim">
 <div class="panel"><div class="simh" id="simH">7.0 ft</div><div id="simSev" class="small"></div>
@@ -230,7 +252,7 @@ button.btn.alt{background:var(--panel2);color:var(--ink);border-color:var(--line
 </div>
 </section>
 
-<section id="sec-trends"><h2>Long-Term Trends</h2>
+<section id="sec-trends"><h2><span class="no">05</span> Long-Term Trends</h2>
 <p class="sub">Flood-stage crests (5.5 ft or higher) in NOAA's crest list for the Sanford gauge, which reaches back to the 1940s. The list has long gaps, so read decades with care.</p>
 <div class="grid2">
 <div class="panel"><h3>Flood years by decade</h3><div class="cv"><canvas id="cT1" role="img" aria-label="Number of flood years per decade"></canvas></div><p class="take" id="tk_cT1"></p></div>
@@ -241,7 +263,7 @@ button.btn.alt{background:var(--panel2);color:var(--ink);border-color:var(--line
 <div class="panel" style="margin-top:14px"><h3>Highest listed crest per year, with trend line</h3><div class="cv tall"><canvas id="cT5" role="img" aria-label="Annual highest listed crest with linear trend"></canvas></div><p class="take" id="tk_cT5"></p><div id="trendNote" class="note"></div></div>
 </section>
 
-<section id="sec-data"><h2>Data &amp; Sources</h2>
+<section id="sec-data"><h2><span class="no">06</span> Data &amp; Sources</h2>
 <div class="grid2">
 <div class="panel"><h3>Sources</h3><ul class="src small" style="font-size:14px;color:var(--ink);padding-left:18px">
 <li><a href="https://water.noaa.gov/gauges/SNFF1" target="_blank" rel="noopener noreferrer">NOAA National Water Prediction Service, gauge SNFF1</a> <span class="badge b-ver">Verified</span> stage, flood categories, impact statements and historic crest list.</li>
@@ -430,7 +452,7 @@ function renderEnso(){
   const o1=baseOpts();o1.plugins.legend={display:false};o1.scales.y.ticks.precision=0;o1.scales.y.title={display:true,text:'Floods (count)',color:css('--ink')};
   mk('cE1',{type:'bar',data:{labels:phases,datasets:[{data:phases.map(p=>g[p].length),backgroundColor:phases.map(p=>colors[p])}]},options:o1});
   const o2=baseOpts();o2.scales.y.min=0;o2.scales.y.title={display:true,text:'Crest (ft)',color:css('--ink')};
-  mk('cE2',{type:'bar',data:{labels:phases,datasets:[{label:'Average',data:phases.map(p=>g[p].length?mean(g[p].map(e=>e.height)):null),backgroundColor:css('--river')},{label:'Highest',data:phases.map(p=>g[p].length?Math.max(...g[p].map(e=>e.height)):null),backgroundColor:css('--teal')}]},options:o2});
+  mk('cE2',{type:'bar',data:{labels:phases,datasets:[{label:'Average',data:phases.map(p=>g[p].length?mean(g[p].map(e=>e.height)):null),backgroundColor:css('--river')},{label:'Highest',data:phases.map(p=>g[p].length?Math.max(...g[p].map(e=>e.height)):null),backgroundColor:css('--high')}]},options:o2});
   const o3=baseOpts();o3.plugins.legend={display:false};o3.scales.x={type:'linear',title:{display:true,text:'ONI at crest (°C)',color:css('--ink')},ticks:{color:css('--ink')},grid:{color:css('--grid')}};o3.scales.y.title={display:true,text:'Crest (ft)',color:css('--ink')};o3.scales.y.min=5;
   o3.plugins.tooltip={callbacks:{label:i=>{const e=EV[i.dataIndex];return e.year+': '+fmt(e.height)+' ft, ONI '+fmt(e.enso.v)+', '+e.enso.phase}}};
   const xs=EV.map(e=>e.enso.v),ys=EV.map(e=>e.height);const lr=linreg(xs,ys);const x0=Math.min(...xs),x1=Math.max(...xs);
@@ -587,7 +609,6 @@ function applyTheme(t){if(t)document.documentElement.dataset.theme=t;else delete
 function renderAll(){renderKpis();renderHist();renderTable();renderTimeline();renderEnso();renderTrends();renderSim();drawLive()}
 function init(){
   try{const t=localStorage.getItem('si-theme');if(t)applyTheme(t)}catch(e){}
-  $('themeBtn').onclick=()=>{const dark=document.documentElement.dataset.theme!=='light';const n=dark?'light':'dark';applyTheme(n);try{localStorage.setItem('si-theme',n)}catch(e){}renderAll()};
   $('burger').onclick=()=>{const o=$('navlist').classList.toggle('open');$('burger').setAttribute('aria-expanded',o)};
   document.querySelectorAll('#navlist a').forEach(a=>a.addEventListener('click',()=>{$('navlist').classList.remove('open');$('burger').setAttribute('aria-expanded','false')}));
   fillYearSelects();
