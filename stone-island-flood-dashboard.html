@@ -4,25 +4,21 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <style>
 /* Layout: a river-gauge monitoring console. Sticky section nav, KPI strip, one chart/panel per question. Navy and river blue, teal accent, orange and red kept for flood severity only. */
 :root{
---bg:#f2f6fa;--panel:#ffffff;--panel2:#e8eff6;--line:#cbd8e5;--ink:#0b1f3a;--muted:#4b6177;
---navy:#0b1f3a;--river:#1f7fbf;--teal:#0e9488;--minor:#2f7fd0;--mod:#d9780f;--major:#c9322b;--gold:#a8761a;
---water:#4aa3df;--water2:#2b7fb6;--ground:#c9b88f;--sky:#dcecf8;--grid:#d5e0ea;
---display:"Space Grotesk","Segoe UI",system-ui,sans-serif;--body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
---navbg:#0b1f3a;--navink:#e6f0f8;
-}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
---bg:#07121f;--panel:#0d1f33;--panel2:#12293f;--line:#24425f;--ink:#e6f0f8;--muted:#9bb3c8;
---minor:#5aa2f0;--mod:#f19a3e;--major:#ff6b61;--teal:#2dd4c2;--river:#4aa3df;--gold:#e0b04a;
---water:#2d79ad;--water2:#1d5d8a;--ground:#6b6244;--sky:#0f2a42;--grid:#1b3550;--navbg:#040c16;color-scheme:dark}}
-:root[data-theme="dark"]{
---bg:#07121f;--panel:#0d1f33;--panel2:#12293f;--line:#24425f;--ink:#e6f0f8;--muted:#9bb3c8;
---minor:#5aa2f0;--mod:#f19a3e;--major:#ff6b61;--teal:#2dd4c2;--river:#4aa3df;--gold:#e0b04a;
---water:#2d79ad;--water2:#1d5d8a;--ground:#6b6244;--sky:#0f2a42;--grid:#1b3550;--navbg:#040c16;color-scheme:dark}
+--bg:#051b30;--panel:#0a2a48;--panel2:#0d3358;--line:#21507c;--ink:#f4f1e4;--muted:#a3b8cc;
+--navy:#0d3358;--river:#4d9be0;--teal:#d3af37;--minor:#6cc3d5;--mod:#f4a340;--major:#ff7a6b;--gold:#ffe08a;
+--water:#1f6fa8;--water2:#4d9be0;--ground:#6b5d3a;--sky:#0d3358;--grid:#1a4670;
+--display:"Barlow Condensed","Arial Narrow",sans-serif;--body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+--navbg:#0d3358;--navink:#f4f1e4;--onacc:#1b1500;color-scheme:dark}
+/* The SITREP is dark only. The Theme button offers a light view for printing or bright rooms. */
+:root[data-theme="light"]{
+--bg:#f4f1e4;--panel:#ffffff;--panel2:#ebe7d6;--line:#c8c2a8;--ink:#0b1f3a;--muted:#4b6177;
+--navy:#0b1f3a;--river:#1f6fb0;--teal:#9c7600;--minor:#2a8aa0;--mod:#c76a0a;--major:#c9322b;--gold:#9c7600;
+--water:#4aa3df;--water2:#2b7fb6;--ground:#c9b88f;--sky:#dcecf8;--grid:#d5d0bb;--navbg:#0a2a48;--navink:#f4f1e4;--onacc:#ffffff;color-scheme:light}
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.55;padding-block:0;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--navbg);z-index:30}
@@ -114,8 +110,41 @@ footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);font-si
 @media (prefers-reduced-motion:no-preference){.kpi,.panel{animation:rise .5s ease both}@keyframes rise{from{opacity:.0;transform:translateY(6px)}to{opacity:1;transform:none}}}
 @media print{nav.top,.ctl,.tbtn,.burger,#sec-sim,#sec-current,#sec-enso .cv,#sec-trends .cv,#sec-hist .cv,.noprint{display:none!important}body{background:#fff;color:#000}.panel,.kpi{break-inside:avoid;animation:none}details.ev{display:block}details.ev[open] .body,details.ev .body{display:grid}}
 .printview nav.top,.printview .ctl{display:none}
+
+/* SITREP branding: Barlow Condensed caps headings, IBM Plex, gold accents, square corners, mono labels */
+h1{font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:.02em;line-height:1;font-size:clamp(34px,6vw,56px)}
+h2{font-family:var(--display);font-weight:600;text-transform:uppercase;letter-spacing:.08em;font-size:26px;border-bottom:1px solid var(--line);padding-bottom:6px}
+h3{font-family:var(--display);font-weight:600;text-transform:uppercase;letter-spacing:.06em;font-size:19px}
+a{color:var(--teal)}
+:root[data-theme="light"] a{color:var(--river)}
+.edge{margin-left:calc(-1*max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1*max(16px,env(safe-area-inset-right,0px)))}
+.versions{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:center;background:var(--navbg);border-bottom:1px solid var(--line);padding:8px 12px;font-family:var(--mono);font-size:12px;letter-spacing:.06em}
+.versions a{color:var(--navink);text-decoration:underline;text-underline-offset:3px}
+.versions a:hover,.versions a:focus-visible{color:var(--teal)}
+.versions a.brand{font-weight:500;color:var(--teal)}
+.versions a.vcur{color:var(--teal);font-weight:500}
+.banner{background:#d3af37;color:#1b1500;font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-align:center;padding:6px 12px;font-weight:500}
+nav.top .brand{font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:17px}
+nav.top ul a{font-family:var(--mono);font-size:12px;letter-spacing:.05em;text-transform:uppercase}
+.panel,.kpi,details.ev,.tablewrap,.disc,select,input[type=search],input[type=number],button.btn,.seg,.seg button,.status,svg.xs,.stat div,.imp li,.tbtn,.badge,.sev{border-radius:0}
+.kpi{border-top:0;border-left:4px solid var(--river)}
+.kpi.red{border-left-color:var(--major)}.kpi.teal{border-left-color:var(--teal)}.kpi.org{border-left-color:var(--mod)}
+.kpi .k,th,.badge,.small.mono,.ctl label{font-family:var(--mono);letter-spacing:.08em}
+.kpi .v,.simh,.stat b,details.ev summary .yr{font-family:var(--display);text-transform:uppercase;letter-spacing:.03em}
+.kpi .v{font-size:34px}
+button.btn{background:var(--teal);color:var(--onacc);border-color:var(--teal);font-weight:600}
+button.btn.alt{background:var(--panel2);color:var(--ink);border-color:var(--line);font-weight:500}
+.seg button[aria-pressed=true]{background:var(--teal);color:var(--onacc)}
+.sev{color:#1b1500}
+:root[data-theme="light"] .sev{color:#fff}
+.note{border-left:4px solid var(--teal);background:var(--panel2);padding:8px 12px}
+.take{margin:12px 0 0;padding:10px 12px;border-left:4px solid var(--teal);background:var(--panel2);font-size:14px;color:var(--ink);max-width:90ch}
+.take b{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);display:block;margin-bottom:2px}
+.disc{border:1px solid var(--line);border-left:4px solid var(--mod)}
 </style>
 
+<nav class="versions edge" aria-label="Site"><a class="brand" href="https://stone-island-sitrep.tiiny.site/">Stone Island SITREP</a><a href="https://stone-island-sitrep.tiiny.site/">Latest report</a> <a href="https://stone-island-sitrep.tiiny.site/resources.html">Resources</a> <a href="https://stone-island-sitrep.tiiny.site/stone-island-flood-dashboard.html" class="vcur" aria-current="page">Flood dashboard</a> <a href="https://stone-island-sitrep.tiiny.site/terms.html">Terms of use</a></nav>
+<div class="banner edge">OPEN SOURCE // STONE ISLAND FLOOD MONITORING</div>
 <nav class="top" aria-label="Sections"><div class="in">
 <a class="brand" href="#overview">Stone Island Flood History</a>
 <ul id="navlist">
@@ -138,7 +167,7 @@ footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);font-si
 <p class="sub">Live stage at NOAA gauge SNFF1, St. Johns River near Sanford. NWS uses this gauge for Lake Monroe, Enterprise and Stone Island impacts.</p>
 <div class="ctl"><button class="btn" id="refreshBtn" type="button">Refresh readings</button><span class="status" id="liveStatus" role="status">Loading…</span><span class="small" id="liveStamp"></span></div>
 <div class="live" id="liveCards"></div>
-<div class="grid2"><div class="panel"><h3>Recent trend</h3><div class="cv"><canvas id="cLive" role="img" aria-label="Recent river stage at Sanford with forecast"></canvas></div><p class="note" id="liveTrendNote"></p></div>
+<div class="grid2"><div class="panel"><h3>Recent trend</h3><div class="cv"><canvas id="cLive" role="img" aria-label="Recent river stage at Sanford with forecast"></canvas></div><p class="take" id="tk_cLive"></p><p class="note" id="liveTrendNote"></p></div>
 <div class="panel"><h3>Official flood warnings</h3><div id="alerts" class="small">Loading…</div><p class="note">Warnings come from NWS Melbourne via api.weather.gov. This page is not an official warning system. For emergencies call 911.</p></div></div>
 </section>
 
@@ -154,7 +183,7 @@ footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);font-si
 <div class="seg" role="group" aria-label="Order"><button type="button" id="oChron" aria-pressed="true">By year</button><button type="button" id="oRank" aria-pressed="false">By height</button></div>
 <span class="chk"><input type="checkbox" id="fThr" checked><label for="fThr" style="display:inline">Flood-stage lines</label></span>
 </div>
-<div class="cv tall"><canvas id="cHist" role="img" aria-label="Historical flood crest heights by year at the Sanford gauge. The full data is in the table below."></canvas></div>
+<div class="cv tall"><canvas id="cHist" role="img" aria-label="Historical flood crest heights by year at the Sanford gauge. The full data is in the table below."></canvas></div><p class="take" id="tk_cHist"></p>
 <div class="legend"><span><i style="background:var(--minor)"></i>Minor 5.5 to 6.9 ft</span><span><i style="background:var(--mod)"></i>Moderate 7.0 to 7.9 ft</span><span><i style="background:var(--major)"></i>Major 8.0 ft and up</span><span><i style="background:repeating-linear-gradient(45deg,var(--major),var(--major) 3px,var(--panel) 3px,var(--panel) 6px)"></i>Current flood, provisional</span><span><i style="background:transparent;border:2px solid var(--gold)"></i>Highest verified crest</span></div>
 <p class="note">Stage is the gauge reading in feet, not water depth on a property. See Data &amp; Sources.</p>
 </div>
@@ -173,12 +202,12 @@ footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);font-si
 <section id="sec-enso"><h2>El Niño &amp; La Niña</h2>
 <p class="sub">Each flood is matched to the Oceanic Niño Index (ONI) for the three-month season centered on the month of the crest. ONI of +0.5 or higher is El Niño, −0.5 or lower is La Niña, and in between is neutral. A flood is marked Transitional when the seasons just before or after fall in a different phase.</p>
 <div class="grid2">
-<div class="panel"><h3>Floods by ENSO phase at the crest</h3><div class="cv"><canvas id="cE1" role="img" aria-label="Number of floods by ENSO phase"></canvas></div></div>
-<div class="panel"><h3>Average and highest crest by phase</h3><div class="cv"><canvas id="cE2" role="img" aria-label="Average and maximum flood height by ENSO phase"></canvas></div></div>
-<div class="panel"><h3>ENSO strength vs. crest height</h3><div class="cv"><canvas id="cE3" role="img" aria-label="Scatter of ONI value against flood crest height"></canvas></div></div>
-<div class="panel"><h3>Share of years with a flood, by wet-season phase</h3><div class="cv"><canvas id="cE4" role="img" aria-label="Percent of years 1994 to 2026 with a flood, by August to October ENSO phase"></canvas></div></div>
+<div class="panel"><h3>Floods by ENSO phase at the crest</h3><div class="cv"><canvas id="cE1" role="img" aria-label="Number of floods by ENSO phase"></canvas></div><p class="take" id="tk_cE1"></p></div>
+<div class="panel"><h3>Average and highest crest by phase</h3><div class="cv"><canvas id="cE2" role="img" aria-label="Average and maximum flood height by ENSO phase"></canvas></div><p class="take" id="tk_cE2"></p></div>
+<div class="panel"><h3>ENSO strength vs. crest height</h3><div class="cv"><canvas id="cE3" role="img" aria-label="Scatter of ONI value against flood crest height"></canvas></div><p class="take" id="tk_cE3"></p></div>
+<div class="panel"><h3>Share of years with a flood, by wet-season phase</h3><div class="cv"><canvas id="cE4" role="img" aria-label="Percent of years 1994 to 2026 with a flood, by August to October ENSO phase"></canvas></div><p class="take" id="tk_cE4"></p></div>
 </div>
-<div class="panel" style="margin-top:14px"><h3>ENSO timeline with flood crests</h3><div class="cv tall"><canvas id="cE5" role="img" aria-label="Oceanic Niño Index 1994 to 2026 with flood crests overlaid"></canvas></div><p class="note">Line: ONI (left axis). Dots: flood crest height (right axis).</p></div>
+<div class="panel" style="margin-top:14px"><h3>ENSO timeline with flood crests</h3><div class="cv tall"><canvas id="cE5" role="img" aria-label="Oceanic Niño Index 1994 to 2026 with flood crests overlaid"></canvas></div><p class="take" id="tk_cE5"></p><p class="note">Line: ONI (left axis). Dots: flood crest height (right axis).</p></div>
 <div class="panel" style="margin-top:14px"><h3>What the numbers can and cannot say</h3><div id="ensoStats" class="stat"></div>
 <p class="note warn" id="ensoCaveat"></p></div>
 <div class="grid2" style="margin-top:14px">
@@ -193,7 +222,8 @@ footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);font-si
 <div class="panel"><div class="simh" id="simH">7.0 ft</div><div id="simSev" class="small"></div>
 <input type="range" id="slider" min="4" max="10" step="0.1" value="7.0" aria-label="Simulated river height in feet">
 <div class="small" style="display:flex;justify-content:space-between"><span>4.0 ft</span><span>10.0 ft</span></div>
-<svg class="xs" id="xs" viewBox="0 0 800 380" role="img" aria-label="Illustrative cross-section of the river, shoreline, road and houses with rising water"></svg>
+<svg class="xs" id="xs" viewBox="0 0 800 380" role="img" aria-label="Illustrative cross-section of the river, shoreline and the Causeway at 7 ft with rising water"></svg>
+<p class="take" id="tk_xs"></p>
 <p class="note warn">Illustrative drawing only. It is not a property-specific elevation survey or flood inundation model. Ground heights shown are invented for the picture.</p></div>
 <div class="panel"><h3>At this height</h3><div class="stat" id="simStats" style="margin-top:0"></div>
 <h3 style="margin-top:14px">NWS impacts at or below this height</h3><ul class="imp" id="simImp"></ul></div>
@@ -203,12 +233,12 @@ footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);font-si
 <section id="sec-trends"><h2>Long-Term Trends</h2>
 <p class="sub">Flood-stage crests (5.5 ft or higher) in NOAA's crest list for the Sanford gauge, which reaches back to the 1940s. The list has long gaps, so read decades with care.</p>
 <div class="grid2">
-<div class="panel"><h3>Flood years by decade</h3><div class="cv"><canvas id="cT1" role="img" aria-label="Number of flood years per decade"></canvas></div></div>
-<div class="panel"><h3>Average peak by decade</h3><div class="cv"><canvas id="cT2" role="img" aria-label="Average flood peak height per decade"></canvas></div></div>
-<div class="panel"><h3>Years between flood years</h3><div class="cv"><canvas id="cT3" role="img" aria-label="Gap in years between consecutive flood years"></canvas></div></div>
-<div class="panel"><h3>Rolling 10-year flood count</h3><div class="cv"><canvas id="cT4" role="img" aria-label="Rolling ten year count of flood years"></canvas></div></div>
+<div class="panel"><h3>Flood years by decade</h3><div class="cv"><canvas id="cT1" role="img" aria-label="Number of flood years per decade"></canvas></div><p class="take" id="tk_cT1"></p></div>
+<div class="panel"><h3>Average peak by decade</h3><div class="cv"><canvas id="cT2" role="img" aria-label="Average flood peak height per decade"></canvas></div><p class="take" id="tk_cT2"></p></div>
+<div class="panel"><h3>Years between flood years</h3><div class="cv"><canvas id="cT3" role="img" aria-label="Gap in years between consecutive flood years"></canvas></div><p class="take" id="tk_cT3"></p></div>
+<div class="panel"><h3>Rolling 10-year flood count</h3><div class="cv"><canvas id="cT4" role="img" aria-label="Rolling ten year count of flood years"></canvas></div><p class="take" id="tk_cT4"></p></div>
 </div>
-<div class="panel" style="margin-top:14px"><h3>Highest listed crest per year, with trend line</h3><div class="cv tall"><canvas id="cT5" role="img" aria-label="Annual highest listed crest with linear trend"></canvas></div><div id="trendNote" class="note"></div></div>
+<div class="panel" style="margin-top:14px"><h3>Highest listed crest per year, with trend line</h3><div class="cv tall"><canvas id="cT5" role="img" aria-label="Annual highest listed crest with linear trend"></canvas></div><p class="take" id="tk_cT5"></p><div id="trendNote" class="note"></div></div>
 </section>
 
 <section id="sec-data"><h2>Data &amp; Sources</h2>
@@ -280,6 +310,7 @@ const CHANGES=[
 const MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const $=id=>document.getElementById(id);
 const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const tk=(id,h)=>{const e=document.getElementById('tk_'+id);if(e)e.innerHTML='<b>Key takeaway</b>'+h};
 const fmt=(v,d=2)=>v==null||isNaN(v)?'n/a':Number(v).toFixed(d);
 function sevOf(h){return h>=THRESH.major?'Major':h>=THRESH.moderate?'Moderate':h>=THRESH.minor?'Minor':'Below flood stage'}
 const sevColor=s=>s==='Major'?css('--major'):s==='Moderate'?css('--mod'):css('--minor');
@@ -362,6 +393,12 @@ function renderHist(){
   o.plugins.tooltip={callbacks:{title:i=>{const e=evs[i[0].dataIndex];return e?String(e.year):labels[i[0].dataIndex]},label:i=>{const e=evs[i.dataIndex];return e?['Crest '+fmt(e.height)+' ft, '+e.severity+(e.provisional?' (provisional)':''),'Date: '+e.date]:'No flood-stage crest in the NOAA list'},afterBody:i=>{const e=evs[i[0].dataIndex];if(!e)return'Missing from the identified record, not confirmed as no flood.';return['Event: '+e.weather,'ENSO: '+e.enso.phase+' ('+e.enso.strength+', ONI '+fmt(e.enso.v)+')'].map(s=>s.length>90?s.slice(0,88)+'…':s)}}};
   const isLine=hs.type==='line'&&hs.order==='year';
   mk('cHist',{type:isLine?'line':'bar',data:{labels,datasets:[{label:'Crest',data,backgroundColor:bg,borderColor:isLine?css('--river'):bd,borderWidth:isLine?2:bw,pointBackgroundColor:evs.map(e=>e?sevColor(e.severity):'transparent'),pointRadius:evs.map(e=>e?(e.provisional||e.year===rec.year?8:5):0),pointBorderColor:evs.map(e=>e&&e.year===rec.year?css('--gold'):e&&e.provisional?css('--ink'):'transparent'),pointBorderWidth:3,spanGaps:false,tension:0,maxBarThickness:46}]},options:o,plugins:[thrPlugin]});
+  (function(){const ys=list.map(e=>e.year);if(!list.length){tk('cHist','No floods match these filters.');return}
+    const top=[...list].sort((a,b)=>b.height-a.height)[0];const mods=list.filter(e=>e.height>=THRESH.moderate),mins=list.filter(e=>e.height<THRESH.moderate);
+    let s=list.length+' flood year'+(list.length>1?'s':'')+' shown, highest '+fmt(top.height)+' ft in '+top.year+'.';
+    if(mods.length&&mins.length){const fm=Math.min(...mods.map(e=>e.year)),lm=Math.max(...mins.map(e=>e.year));s+=lm<fm?' Every flood since '+fm+' reached Moderate (7.0 ft) or higher; the '+mins.length+' Minor floods all came by '+lm+'.':' Moderate or higher floods: '+mods.length+' of '+list.length+'.'}
+    else if(mods.length)s+=' All of them reached Moderate (7.0 ft) or higher.';else s+=' None reached Moderate (7.0 ft).';
+    tk('cHist',s+' Missing years are gaps in the NOAA list, not proof of dry years.')})();
   if(hs.type==='line'&&hs.order==='rank'){$('tLine').title='Line view needs the year order'}
 }
 function fillYearSelects(){const ys=[];for(let y=1994;y<=2026;y++)ys.push(y);['fFrom','fTo'].forEach((id,i)=>{$(id).innerHTML=ys.map(y=>'<option'+((i===0&&y===1994)||(i===1&&y===2026)?' selected':'')+'>'+y+'</option>').join('')})}
@@ -393,7 +430,7 @@ function renderEnso(){
   const o1=baseOpts();o1.plugins.legend={display:false};o1.scales.y.ticks.precision=0;o1.scales.y.title={display:true,text:'Floods (count)',color:css('--ink')};
   mk('cE1',{type:'bar',data:{labels:phases,datasets:[{data:phases.map(p=>g[p].length),backgroundColor:phases.map(p=>colors[p])}]},options:o1});
   const o2=baseOpts();o2.scales.y.min=0;o2.scales.y.title={display:true,text:'Crest (ft)',color:css('--ink')};
-  mk('cE2',{type:'bar',data:{labels:phases,datasets:[{label:'Average',data:phases.map(p=>g[p].length?mean(g[p].map(e=>e.height)):null),backgroundColor:css('--river')},{label:'Highest',data:phases.map(p=>g[p].length?Math.max(...g[p].map(e=>e.height)):null),backgroundColor:css('--navy')==='#0b1f3a'&&document.documentElement.dataset.theme!=='dark'?css('--navy'):css('--teal')}]},options:o2});
+  mk('cE2',{type:'bar',data:{labels:phases,datasets:[{label:'Average',data:phases.map(p=>g[p].length?mean(g[p].map(e=>e.height)):null),backgroundColor:css('--river')},{label:'Highest',data:phases.map(p=>g[p].length?Math.max(...g[p].map(e=>e.height)):null),backgroundColor:css('--teal')}]},options:o2});
   const o3=baseOpts();o3.plugins.legend={display:false};o3.scales.x={type:'linear',title:{display:true,text:'ONI at crest (°C)',color:css('--ink')},ticks:{color:css('--ink')},grid:{color:css('--grid')}};o3.scales.y.title={display:true,text:'Crest (ft)',color:css('--ink')};o3.scales.y.min=5;
   o3.plugins.tooltip={callbacks:{label:i=>{const e=EV[i.dataIndex];return e.year+': '+fmt(e.height)+' ft, ONI '+fmt(e.enso.v)+', '+e.enso.phase}}};
   const xs=EV.map(e=>e.enso.v),ys=EV.map(e=>e.height);const lr=linreg(xs,ys);const x0=Math.min(...xs),x1=Math.max(...xs);
@@ -413,6 +450,16 @@ function renderEnso(){
   o5.plugins.tooltip={callbacks:{label:i=>i.dataset.label==='Flood crest'?(EV[i.dataIndex].year+': '+fmt(EV[i.dataIndex].height)+' ft, '+EV[i.dataIndex].enso.phase):'ONI '+fmt(i.parsed.y)}};
   const bandPlugin={id:'band',beforeDatasetsDraw(c){const{ctx,chartArea:a,scales:{y}}=c;ctx.save();const y1=y.getPixelForValue(.5),y2=y.getPixelForValue(-.5);ctx.fillStyle=css('--panel2');ctx.fillRect(a.left,y1,a.right-a.left,y2-y1);ctx.restore()}};
   mk('cE5',{type:'line',data:{datasets:[{label:'ONI',type:'line',data:pts,borderColor:css('--river'),borderWidth:1.5,pointRadius:0,yAxisID:'y'},{label:'Flood crest',type:'scatter',data:EV.map(e=>({x:+e.date.slice(0,4)+(+e.date.slice(5,7)-1)/12,y:e.height})),backgroundColor:EV.map(e=>sevColor(e.severity)),pointRadius:8,pointBorderColor:css('--ink'),pointBorderWidth:1.5,yAxisID:'y2'}]},options:o5,plugins:[bandPlugin]});
+  (function(){const N=EV.length,P=['El Niño','La Niña','Neutral'];const big=phases.map(p=>[p,g[p].length]).sort((a,b)=>b[1]-a[1])[0];
+    tk('cE1','Floods happened in every phase: El Niño '+g['El Niño'].length+', La Niña '+g['La Niña'].length+', Neutral '+g['Neutral'].length+(g['Transitional'].length?', Transitional '+g['Transitional'].length:'')+' (of '+N+'). '+(big[1]/N<0.5?'No single phase accounts for most of them.':big[0]+' accounts for '+Math.round(big[1]/N*100)+'% of them.'));
+    const av=P.filter(p=>g[p].length).map(p=>[p,mean(g[p].map(e=>e.height))]);const hi=[...av].sort((a,b)=>b[1]-a[1]);const top=EV.reduce((a,b)=>b.height>a.height?b:a);
+    tk('cE2',hi[0][0]+' floods average highest at '+fmt(hi[0][1])+' ft versus '+fmt(hi[hi.length-1][1])+' ft for '+hi[hi.length-1][0]+', a spread of '+fmt(hi[0][1]-hi[hi.length-1][1])+' ft. Samples are small, so treat the gap as a hint only. The current flood is the highest on the chart ('+fmt(top.height)+' ft, '+top.enso.phase+').');
+    const rr=pearson(EV.map(e=>e.enso.v),EV.map(e=>e.height));
+    tk('cE3',rr?'A stronger ENSO signal does not reliably mean a higher crest: r='+rr.r.toFixed(2)+', p='+(rr.p<0.001?'<0.001':rr.p.toFixed(3))+' across '+rr.n+' floods. '+(rr.p<0.05?'That is statistically significant, but it rests on very few events.':'That is not statistically significant.'):'Not enough data.');
+    const rate=P.map(p=>[p,yp[p].n?yp[p].f/yp[p].n:0,yp[p].f,yp[p].n]);const tp=[...rate].sort((a,b)=>b[1]-a[1])[0];
+    tk('cE4','Aug to Oct phase and flood years: '+rate.map(r=>r[0]+' '+r[2]+' of '+r[3]+' ('+Math.round(r[1]*100)+'%)').join(', ')+'. '+tp[0]+' wet seasons had the highest flood rate, but the counts are small and Neutral years are the most common.');
+    const ev=EV.filter(e=>e.enso.v!=null);const mn=ev.reduce((a,b)=>b.enso.v<a.enso.v?b:a),mx=ev.reduce((a,b)=>b.enso.v>a.enso.v?b:a);
+    tk('cE5','Flood crests show up at ONI values from '+fmt(mn.enso.v)+' ('+mn.year+') to '+fmt(mx.enso.v)+' ('+mx.year+'), so floods here are not tied to one ENSO state. The grey band marks Neutral (-0.5 to +0.5).')})();
   // stats text
   const comp=EV.filter(e=>!e.provisional&&e.enso.v!=null);
   const all=EV.filter(e=>e.enso.v!=null);
@@ -437,14 +484,11 @@ function drawXs(h){
   let wx=800;for(let x=0;x<=800;x++){if(ground(x)>=h){wx=x;break}}
   const wy=SY(h);let water='';
   if(h>ground(0)){const wp=[];for(let x=0;x<=wx;x+=5)wp.push([x,SY(ground(x))]);water='<path d="M0,'+wy+' L'+wx+','+wy+' '+wp.reverse().map(p=>'L'+p[0]+','+p[1]).join(' ')+' Z" fill="'+css('--water')+'" opacity=".85"/><line x1="0" x2="'+wx+'" y1="'+wy+'" y2="'+wy+'" stroke="'+css('--water2')+'" stroke-width="2"/>'}
-  const houses=[{x:470,n:'A',fl:0.0},{x:590,n:'B',fl:0.4},{x:720,n:'C',fl:0.3}];
-  let hs2='';houses.forEach(H=>{const g=ground(H.x),floor=g+0.6;const flooded=h>=g,inside=h>=floor;const y0=SY(g);const col=inside?css('--major'):flooded?css('--mod'):css('--ink');
-    hs2+='<g><rect x="'+(H.x-34)+'" y="'+(y0-46)+'" width="68" height="46" fill="'+css('--panel')+'" stroke="'+col+'" stroke-width="2.5"/><polygon points="'+(H.x-40)+','+(y0-46)+' '+H.x+','+(y0-72)+' '+(H.x+40)+','+(y0-46)+'" fill="'+css('--panel2')+'" stroke="'+col+'" stroke-width="2.5"/><text x="'+H.x+'" y="'+(y0-20)+'" text-anchor="middle" font-size="13" fill="'+css('--ink')+'" font-family="sans-serif">House '+H.n+'</text></g>'});
-  const rg=ground(560),ry=SY(rg);
-  const road='<rect x="520" y="'+(SY(ground(540))-4)+'" width="80" height="6" fill="'+css('--ink')+'" opacity=".55"/><text x="560" y="'+(SY(ground(540))+20)+'" text-anchor="middle" font-size="12" fill="'+css('--ink')+'" font-family="sans-serif">Road</text>';
+  const cy=SY(7.0),under=h>7.0,ccol=under?css('--major'):css('--ink');
+  const road='<rect x="500" y="'+(cy-4)+'" width="150" height="8" fill="'+ccol+'" opacity="'+(under?'.95':'.8')+'"/><line x1="500" x2="650" y1="'+cy+'" y2="'+cy+'" stroke="'+css('--ink')+'" stroke-width="1" stroke-dasharray="2 4" opacity=".6"/><text x="575" y="'+(cy-10)+'" text-anchor="middle" font-size="13" font-weight="600" fill="'+css('--ink')+'" font-family="sans-serif">Causeway (7 ft)'+(under?' under water':'')+'</text>';
   let grid='';[4,5,6,7,8,9,10].forEach(v=>{grid+='<line x1="0" x2="800" y1="'+SY(v)+'" y2="'+SY(v)+'" stroke="'+css('--grid')+'" stroke-dasharray="3 5"/><text x="6" y="'+(SY(v)-4)+'" font-size="11" fill="'+css('--muted')+'" font-family="sans-serif">'+v+' ft</text>'});
   const marks=[[THRESH.minor,'Flood stage',css('--minor')],[THRESH.moderate,'Moderate',css('--mod')],[THRESH.major,'Major',css('--major')]].map(m=>'<line x1="640" x2="800" y1="'+SY(m[0])+'" y2="'+SY(m[0])+'" stroke="'+m[2]+'" stroke-width="1.5" stroke-dasharray="6 4"/>').join('');
-  svg.innerHTML='<rect width="800" height="380" fill="'+css('--sky')+'"/>'+grid+'<path d="'+terr+'" fill="'+css('--ground')+'"/>'+water+road+hs2+'<text x="12" y="368" font-size="12" fill="'+css('--ink')+'" font-family="sans-serif">River</text><text x="788" y="368" text-anchor="end" font-size="12" fill="'+css('--ink')+'" font-family="sans-serif">Illustrative only: not a survey</text><text x="'+Math.max(wx/2,40)+'" y="'+(wy-8)+'" text-anchor="middle" font-size="13" font-weight="600" fill="'+css('--ink')+'" font-family="sans-serif">'+h.toFixed(1)+' ft</text>';
+  svg.innerHTML='<rect width="800" height="380" fill="'+css('--sky')+'"/>'+grid+'<path d="'+terr+'" fill="'+css('--ground')+'"/>'+water+road+'<text x="12" y="368" font-size="12" fill="'+css('--ink')+'" font-family="sans-serif">River</text><text x="788" y="368" text-anchor="end" font-size="12" fill="'+css('--ink')+'" font-family="sans-serif">Illustrative only: not a survey</text><text x="'+Math.max(wx/2,40)+'" y="'+(wy-8)+'" text-anchor="middle" font-size="13" font-weight="600" fill="'+css('--ink')+'" font-family="sans-serif">'+h.toFixed(1)+' ft</text>';
 }
 function renderSim(){
   const h=+$('slider').value;const rec=EV.filter(e=>!e.provisional).reduce((a,b)=>b.height>a.height?b:a);
@@ -454,6 +498,8 @@ function renderSim(){
   const d1=h-THRESH.minor,d2=h-rec.height;
   $('simStats').innerHTML='<div><b>'+(d1>=0?'+':'')+d1.toFixed(1)+' ft</b>vs. official flood stage (5.5 ft)</div><div><b>'+(d2>=0?'+':'')+d2.toFixed(2)+' ft</b>vs. verified record ('+fmt(rec.height)+' ft, '+rec.year+')</div><div><b>'+ex.length+' of '+n+'</b>identified floods peaked higher'+(ex.length?': '+ex.map(e=>e.year).sort().join(', '):'')+'</div><div><b>'+Math.round(ex.length/n*100)+'%</b>of identified floods exceeded this height</div>';
   $('simImp').innerHTML=[...IMPACTS].filter(i=>i[0]<=13).map(i=>'<li class="'+(i[0]<=h?'hit':'')+'"><b>'+i[0]+' ft</b> '+i[1]+'</li>').join('');
+  const hit=[...IMPACTS].filter(i=>i[0]<=h&&i[0]<=13).pop();
+  tk('xs','At '+h.toFixed(1)+' ft ('+sv.toLowerCase()+'), '+ex.length+' of '+n+' identified floods peaked higher. '+(hit?'Closest NWS impact at or below this height ('+hit[0]+' ft): '+hit[1]:'No NWS impact statement is listed at or below this height.')+' The Causeway line sits at 7 ft, so it is '+(h>7?'under water':h===7?'level with the water':'above the water')+' in this view.');
   drawXs(h)}
 
 /* ===== trends ===== */
@@ -483,6 +529,15 @@ function renderTrends(){
   o5.plugins.tooltip={callbacks:{label:i=>i.dataset.label==='Trend'?'Trend':i.parsed.x+': '+fmt(i.parsed.y)+' ft'}};
   const refl=(v,c)=>({type:'line',data:[{x:1940,y:v},{x:2028,y:v}],borderColor:c,borderDash:[6,4],borderWidth:1.2,pointRadius:0,label:'ref'});
   mk('cT5',{type:'scatter',data:{datasets:[{label:'Crest',data:ay.map(y=>({x:y,y:am[y]})),backgroundColor:ay.map(y=>sevColor(sevOf(am[y])==='Below flood stage'?'Minor':sevOf(am[y]))),pointRadius:5},{label:'Trend',type:'line',data:[{x:1940,y:lr.a+lr.b*1940},{x:2026,y:lr.a+lr.b*2026}],borderColor:css('--ink'),borderWidth:2,pointRadius:0},refl(THRESH.minor,css('--minor')),refl(THRESH.moderate,css('--mod')),refl(THRESH.major,css('--major'))]},options:o5});
+  (function(){const T=(d)=>fy.filter(y=>y>=d&&y<d+10).length;const bi=cnt.indexOf(Math.max(...cnt));
+    tk('cT1',dec[bi]+'s have the most flood years in the list ('+cnt[bi]+'). The 2010s have '+T(2010)+' and the 2020s already have '+T(2020)+'. Older decades may be undercounted because the NOAA list has gaps.');
+    const ai=avg.map((v,i)=>[v,i]).filter(x=>x[0]!=null).sort((a,b)=>b[0]-a[0])[0];const a20=avg[dec.indexOf(2020)];
+    tk('cT2','The highest average peak is in the '+dec[ai[1]]+'s ('+fmt(ai[0])+' ft).'+(a20!=null&&dec[ai[1]]!==2020?' The 2020s are averaging '+fmt(a20)+' ft so far.':dec[ai[1]]===2020?' That is the current decade, so it is based on only '+cnt[dec.indexOf(2020)]+' flood years to date.':'')+' Decades with few floods give shaky averages.');
+    const sg=[...gaps].sort((a,b)=>a-b),md=sg[Math.floor(sg.length/2)],mxg=Math.max(...gaps),mi=gaps.indexOf(mxg);
+    tk('cT3','Flood years typically come '+md+' years apart (average '+fmt(mean(gaps),1)+'). The longest gap was '+mxg+' years, '+fy[mi]+' to '+fy[mi+1]+'. The most recent gap was '+gaps[gaps.length-1]+' year'+(gaps[gaps.length-1]>1?'s':'')+'.');
+    const rm=Math.max(...roll.map(r=>r.y)),ry=roll.filter(r=>r.y===rm).map(r=>r.x);const rn=roll[roll.length-1].y;
+    tk('cT4','The count of flood years in the prior 10 is '+rn+' now, against a high of '+rm+' (first reached in '+ry[0]+'). '+(rn>=rm?'Today matches the highest level in this record.':'Today is below that high.'))})();
+  tk('cT5','The listed crests trend up about '+(lr.b*10).toFixed(2)+' ft per decade (r='+(rr?rr.r.toFixed(2):'n/a')+', p='+(rr?(rr.p<0.001?'<0.001':rr.p.toFixed(3)):'n/a')+'). The record has gaps, so this describes the list and does not prove the river is changing.');
   const early=fy.filter(y=>y<1994).length,late=fy.filter(y=>y>=1994).length;
   $('trendNote').innerHTML='<b>Observed:</b> '+fy.length+' flood years are listed since 1940 ('+early+' before 1994, '+late+' from 1994 on). The two highest crests, 2008 and 2022, and the current flood are all recent. A straight-line fit through the listed annual crests rises about '+(lr.b*10).toFixed(2)+' ft per decade (r='+(rr?rr.r.toFixed(2):'n/a')+', p='+(rr?(rr.p<0.001?'<0.001':rr.p.toFixed(3)):'n/a')+'). <b>Limits:</b> the NOAA list has no entries for many years between 1957 and 1993 and is not a complete series of annual peaks, so the quiet middle decades may partly be missing records. Annual peaks that were not listed are left out. The fit is descriptive and does not show a cause.'}
 
@@ -495,8 +550,10 @@ function liveCards(src,d){
    ['Forecast crest',d.fc?fmt(d.fc.crest,1)+' ft':'n/a',d.fc?ts(d.fc.crestTime)+' (forecast issued '+ts(d.fc.issued)+')':''],['End of forecast',d.fc?fmt(d.fc.end,1)+' ft':'n/a',d.fc?ts(d.fc.endTime):'']];
   $('liveCards').innerHTML=rows.map((r,i)=>'<div class="kpi '+(i===0?'teal':i===4?'org':'')+'"><div class="k">'+r[0]+'</div><div class="v" style="font-size:24px">'+r[1]+'</div><div class="n">'+r[2]+'</div></div>').join('')}
 let liveChartData=null;
+function liveTake(){const c=current();const fc=LIVE?LIVE.fc:CACHED.fc;const rec=EV.filter(e=>!e.provisional).reduce((a,b)=>b.height>a.height?b:a);const d=c.stage-rec.height;
+  tk('cLive','The river is at '+fmt(c.stage)+' ft, '+(d>=0?fmt(d)+' ft above':fmt(-d)+' ft below')+' the verified record of '+fmt(rec.height)+' ft ('+rec.year+'), in the '+sevOf(c.stage).toLowerCase()+' flood category.'+(fc?' NOAA forecasts a crest near '+fmt(fc.crest,1)+' ft and about '+fmt(fc.end,1)+' ft at the end of the forecast, so the water is not expected to fall quickly.':''))}
 function drawLive(){
-  const d=liveChartData;if(!d){if(CH.cLive){CH.cLive.destroy()}$('liveTrendNote').textContent='Live trend data is not available. Showing the last verified numbers only. Use the NOAA gauge page for the chart.';return}
+  const d=liveChartData;if(!d){if(CH.cLive){CH.cLive.destroy()}liveTake();$('liveTrendNote').textContent='Live trend data is not available. Showing the last verified numbers only. Use the NOAA gauge page for the chart.';return}
   const o=baseOpts();o.scales.x={type:'linear',ticks:{color:css('--ink'),maxTicksLimit:7,callback:v=>new Date(v).toLocaleDateString([], {month:'short',day:'numeric',timeZone:'America/New_York'})},grid:{color:css('--grid')}};o.scales.y.title={display:true,text:'Stage (ft)',color:css('--ink')};
   mk('cLive',{type:'line',data:{datasets:[{label:'Observed',data:d.obs,borderColor:css('--river'),pointRadius:0,borderWidth:2.5},{label:'Forecast',data:d.fc,borderColor:css('--mod'),borderDash:[6,4],pointRadius:0,borderWidth:2.5}]},options:o});
   $('liveTrendNote').textContent='Observed readings from the last 30 days (hourly) and the latest NOAA forecast. Major flood begins at 8.0 ft.'}
@@ -512,7 +569,7 @@ async function loadLive(){
     const cat=last.primary>=8?'major':last.primary>=7?'moderate':last.primary>=5.5?'minor':'below flood stage';
     LIVE={stage:last.primary,time:last.validTime,high,cat,ch24:a24?last.primary-a24.primary:null,ch72:a72?last.primary-a72.primary:null,fc:fcd.length?{crest:cr.primary,crestTime:cr.validTime,issued:sf.forecast.issuedTime,end:fcd[fcd.length-1].primary,endTime:fcd[fcd.length-1].validTime}:null};
     liveChartData={obs:obs.filter((r,i)=>i%4===0||i===obs.length-1).map(r=>({x:new Date(r.validTime).getTime(),y:r.primary})),fc:[{x:t,y:last.primary}].concat(fcd.map(r=>({x:new Date(r.validTime).getTime(),y:r.primary})))};
-    liveCards('live',LIVE);$('liveStatus').className='status ok';$('liveStatus').textContent='Live NOAA data';$('liveStamp').textContent='Retrieved '+new Date().toLocaleTimeString()+'. Reading time '+ts(last.validTime);
+    liveCards('live',LIVE);liveTake();$('liveStatus').className='status ok';$('liveStatus').textContent='Live NOAA data';$('liveStamp').textContent='Retrieved '+new Date().toLocaleTimeString()+'. Reading time '+ts(last.validTime);
   }catch(e){
     LIVE=null;liveChartData=null;
     liveCards('cache',{stage:CACHED.stage,time:CACHED.time,cat:CACHED.cat,ch24:null,ch72:null,fc:CACHED.fc});
@@ -530,8 +587,7 @@ function applyTheme(t){if(t)document.documentElement.dataset.theme=t;else delete
 function renderAll(){renderKpis();renderHist();renderTable();renderTimeline();renderEnso();renderTrends();renderSim();drawLive()}
 function init(){
   try{const t=localStorage.getItem('si-theme');if(t)applyTheme(t)}catch(e){}
-  $('themeBtn').onclick=()=>{const dark=document.documentElement.dataset.theme?document.documentElement.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;const n=dark?'light':'dark';applyTheme(n);try{localStorage.setItem('si-theme',n)}catch(e){}renderAll()};
-  matchMedia('(prefers-color-scheme:dark)').addEventListener&&matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>setTimeout(renderAll,50));
+  $('themeBtn').onclick=()=>{const dark=document.documentElement.dataset.theme!=='light';const n=dark?'light':'dark';applyTheme(n);try{localStorage.setItem('si-theme',n)}catch(e){}renderAll()};
   $('burger').onclick=()=>{const o=$('navlist').classList.toggle('open');$('burger').setAttribute('aria-expanded',o)};
   document.querySelectorAll('#navlist a').forEach(a=>a.addEventListener('click',()=>{$('navlist').classList.remove('open');$('burger').setAttribute('aria-expanded','false')}));
   fillYearSelects();
