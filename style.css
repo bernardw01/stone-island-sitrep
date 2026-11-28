@@ -215,3 +215,20 @@ dialog.modal::backdrop { background: rgba(2, 10, 6, .78); }
 .reslist li>a,.reslist li>strong{font-weight:600}
 .reslist li>span{color:var(--muted);font-size:14px;max-width:80ch}
 .versions .right a[aria-current="page"]{color:var(--gold)}
+
+/* ---- Status cards: icon header, 200 character summary, more link, source list (new class names, archives keep their look) ---- */
+.tile-x { cursor: pointer; }
+.tile-x .k .kl { display: inline-flex; align-items: center; gap: 8px; }
+.tile-x .tico, .tileh .tico { flex: none; color: var(--gold); }
+.tile-x .d { overflow-wrap: anywhere; }
+.tile-x .more { background: none; border: 0; padding: 0; margin: 0; font: inherit; font-family: var(--mono); font-size: 12.5px; color: var(--gold); text-decoration: underline; cursor: pointer; white-space: nowrap; }
+.tile-x .more:hover { color: var(--ink); }
+.tile-x .more:focus-visible, .tile-x .go:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.tile-x .go { background: none; border: 0; padding: 0; text-align: left; cursor: pointer; }
+.tile-x .go:hover { text-decoration: underline; }
+.modal .tileh { display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink); }
+.modal .srclist { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; max-width: 70ch; }
+.modal .srclist li { font-size: 14px; border-left: 2px solid var(--gold-dim); padding-left: 10px; }
+.modal .srclist a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 2px; }
+.modal .srclist .srcmeta { display: block; font-family: var(--mono); font-size: 11px; letter-spacing: .06em; color: var(--muted); margin-top: 2px; }
+.modal .pill.lvl-crit { color: var(--crit); } .modal .pill.lvl-high { color: var(--high, var(--gold)); }
