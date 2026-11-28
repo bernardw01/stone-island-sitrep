@@ -15,31 +15,8 @@ window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
 gtag('config', 'G-DH580G33ST', { transport_type: 'beacon' });
-(function () {
-  function txt(el) { return ((el.getAttribute('aria-label') || el.innerText || el.value || el.alt || '') + '').replace(/\s+/g, ' ').trim().slice(0, 100); }
-  document.addEventListener('click', function (e) {
-    try {
-      var el = e.target.closest('a, button, input, select, summary, [role="button"], [data-act], .card, .tile, .chip');
-      if (!el) return;
-      var card = el.closest('.card'), tile = el.closest('.tile'), sec = el.closest('section');
-      var href = el.href || (el.closest('a') && el.closest('a').href) || '';
-      var out = href && href.indexOf(location.host) < 0;
-      gtag('event', 'ui_click', {
-        click_text: txt(el),
-        click_tag: el.tagName.toLowerCase(),
-        click_id: el.id || '',
-        click_action: el.getAttribute('data-act') || '',
-        link_url: href.slice(0, 200),
-        outbound: out ? 'yes' : 'no',
-        card_id: card ? (card.getAttribute('data-id') || '') : '',
-        tile_key: tile ? (tile.getAttribute('data-key') || '') : '',
-        section: sec ? sec.id : '',
-        page_path: location.pathname
-      });
-    } catch (err) {}
-  }, true);
-})();
 </script>
+<script src="/analytics.js" defer></script>
 </head>
 <body>
 <div class="banner">OPEN SOURCE // STONE ISLAND FLOOD MONITORING</div>
@@ -1570,6 +1547,7 @@ modal.scrollTop = 0;
 function openModal(id) {
 var it = byId(id); if (!it) return;
 modalId = id;
+document.getElementById("mcontent").setAttribute("data-id", id);
 var rd = state.read[id];
 var topics = it.tags.map(function (t) { return '<span class="badge alt">' + esc(TOPIC_LABEL[t]) + '</span>'; }).join("");
 var link = it.url ? '<a class="btn primary" href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer">Open original source</a>' : '<span class="btn" aria-disabled="true">No public link</span>';
