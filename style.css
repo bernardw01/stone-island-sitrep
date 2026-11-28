@@ -202,3 +202,16 @@ dialog.modal::backdrop { background: rgba(2, 10, 6, .78); }
 .modal .sum .moreln:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 .bluf .moreln { color: var(--gold); font-family: var(--mono); font-size: 13px; text-decoration: underline; white-space: nowrap; }
 .bluf .moreln:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+/* Resources page */
+.reslead{margin:0;max-width:70ch;color:var(--muted)}
+.rescards{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 14px;scroll-snap-type:x proximity}
+.rescard{flex:0 0 250px;scroll-snap-align:start;display:flex;flex-direction:column;gap:6px;background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--gold);padding:14px;text-decoration:none;color:var(--ink);min-width:0}
+.rescard:hover,.rescard:focus-visible{background:var(--panel-2);border-top-color:var(--high)}
+.rescard .rt{font-family:var(--display);font-weight:600;font-size:21px;letter-spacing:.03em;text-transform:uppercase;line-height:1.1;color:var(--gold)}
+.rescard .rd{font-size:13.5px;color:var(--muted)}
+.reslist{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.reslist li{background:var(--panel);border:1px solid var(--line);padding:10px 14px;display:grid;gap:2px}
+.reslist li>a,.reslist li>strong{font-weight:600}
+.reslist li>span{color:var(--muted);font-size:14px;max-width:80ch}
+.versions .right a[aria-current="page"]{color:var(--gold)}

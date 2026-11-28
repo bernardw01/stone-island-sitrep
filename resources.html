@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resources | Stone Island SITREP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DH580G33ST"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-DH580G33ST', { transport_type: 'beacon' });
+(function () {
+  function txt(el) { return ((el.getAttribute('aria-label') || el.innerText || el.value || el.alt || '') + '').replace(/\s+/g, ' ').trim().slice(0, 100); }
+  document.addEventListener('click', function (e) {
+    try {
+      var el = e.target.closest('a, button, input, select, summary, [role="button"], [data-act], .card, .tile, .chip');
+      if (!el) return;
+      var card = el.closest('.card'), tile = el.closest('.tile'), sec = el.closest('section');
+      var href = el.href || (el.closest('a') && el.closest('a').href) || '';
+      var out = href && href.indexOf(location.host) < 0;
+      gtag('event', 'ui_click', {
+        click_text: txt(el),
+        click_tag: el.tagName.toLowerCase(),
+        click_id: el.id || '',
+        click_action: el.getAttribute('data-act') || '',
+        link_url: href.slice(0, 200),
+        outbound: out ? 'yes' : 'no',
+        card_id: card ? (card.getAttribute('data-id') || '') : '',
+        tile_key: tile ? (tile.getAttribute('data-key') || '') : '',
+        section: sec ? sec.id : '',
+        page_path: location.pathname
+      });
+    } catch (err) {}
+  }, true);
+})();
+</script>
+</head>
+<body>
+<div class="banner">OPEN SOURCE // STONE ISLAND FLOOD MONITORING</div>
+<nav class="versions" aria-label="Site"><a class="brand" href="/">Stone Island SITREP</a><div class="right"><a href="/">Latest report</a> <a href="/resources.html" aria-current="page" class="vcur">Resources</a> <a href="/stone-island-flood-dashboard.html">Flood dashboard</a> <a href="/terms.html">Terms of use</a></div></nav>
+<div class="wrap">
+<header class="title"><h1>Resources</h1><p class="reslead">Key links for Stone Island residents during the St. Johns River flooding. Scroll the cards sideways on a phone. Always call 911 in an emergency.</p></header>
+<section><h2>Key resources</h2>
+<div class="rescards" role="list" tabindex="0" aria-label="Key resources, scroll sideways">
+<a class="rescard" href="https://crisistrack.juvare.com/public/volusiaFL/request.html" target="_blank" rel="noopener noreferrer"><span class="rt">Report flood damage</span><span class="rd">Volusia County&#x27;s online form for reporting flood damage to your home. Do it now so the county can document losses.</span></a>
+<a class="rescard" href="https://www.disasterassistance.gov/" target="_blank" rel="noopener noreferrer"><span class="rt">Apply for FEMA aid</span><span class="rd">Register at disasterassistance.gov or 1-800-621-3362 so you are on file if household aid is approved for Volusia.</span></a>
+<a class="rescard" href="https://www.volusia.gov/emergency" target="_blank" rel="noopener noreferrer"><span class="rt">Volusia Emergency Management</span><span class="rd">County alerts, road closures, boat ramp status and news releases. Download the county emergency app too.</span></a>
+<a class="rescard" href="https://www.volusia.gov/sandbags" target="_blank" rel="noopener noreferrer"><span class="rt">Sandbag locations</span><span class="rd">Where the county hands out sand and bags in Volusia, with hours and what to bring.</span></a>
+<a class="rescard" href="https://www.volusia.org/news/news-releases.stml?portalProcess_dd_0_1_1=showPublicEvent&amp;calendar_entry_id=93241" target="_blank" rel="noopener noreferrer"><span class="rt">Resource center, Daytona Beach</span><span class="rd">State multi-agency center at Dickerson Community Center, 308 S. Dr. MLK Jr. Blvd. Open 7 AM to 7 PM daily through 11 Dec.</span></a>
+<a class="rescard" href="https://www.volusia.org/news/news-releases.stml?portalProcess_dd_0_1_1=showPublicEvent&amp;calendar_entry_id=93244" target="_blank" rel="noopener noreferrer"><span class="rt">SBA disaster loans</span><span class="rd">Low-interest loans for small businesses and nonprofits hurt by the flooding. Volusia was added 28 Nov. No physical damage needed.</span></a>
+<a class="rescard" href="https://water.noaa.gov/gauges/SNFF1" target="_blank" rel="noopener noreferrer"><span class="rt">Live river gauge (Sanford)</span><span class="rd">NOAA&#x27;s official stage, forecast crest and flood category for the St. Johns River near Sanford (SNFF1). Updated through the day.</span></a>
+<a class="rescard" href="https://www.weather.gov/mlb/" target="_blank" rel="noopener noreferrer"><span class="rt">NWS Melbourne</span><span class="rd">Flood warnings, forecast discussions and the rain outlook for east central Florida, including Volusia and Seminole.</span></a>
+<a class="rescard" href="https://www.floridadisaster.org/disaster-updates/fall-flooding/" target="_blank" rel="noopener noreferrer"><span class="rt">Florida flood recovery</span><span class="rd">State of Florida page for the fall 2026 flooding: declarations, assistance programs and updates.</span></a>
+<a class="rescard" href="https://www.seminolecountyfl.gov/departments-services/prepare-seminole/emergency-event/flooding" target="_blank" rel="noopener noreferrer"><span class="rt">Seminole County flooding</span><span class="rd">Seminole County emergency information for the river flooding, including road closures near Sanford and Geneva.</span></a>
+<a class="rescard" href="https://www.cfldr.com/florida-flooding" target="_blank" rel="noopener noreferrer"><span class="rt">Florida flooding tracker</span><span class="rd">CFLDR keeps a running log of gauge readings, forecasts and local reports across the flooded counties.</span></a>
+<a class="rescard" href="https://www.instagram.com/volusia.sheriff/reel/DgLUeZrNlB3/" target="_blank" rel="noopener noreferrer"><span class="rt">Livestock and animal rescue</span><span class="rd">Florida Cattlemen&#x27;s Foundation line for livestock and animals at imminent risk: 833-264-6250. Deputies help with high-water trucks.</span></a>
+<a class="rescard" href="/stone-island-flood-dashboard.html"><span class="rt">Flood history dashboard</span><span class="rd">Stone Island&#x27;s past floods, El Nino and La Nina patterns, a flood simulator and live river readings in one place.</span></a>
+<a class="rescard" href="https://www.facebook.com/groups/697895013629750" target="_blank" rel="noopener noreferrer"><span class="rt">Stone Island Estates group</span><span class="rd">Private Facebook group where neighbors share road conditions, rides, supplies and offers of help. Members only.</span></a>
+</div></section>
+<section><h2>Emergency and household aid</h2><ul class="reslist"><li><strong>911</strong><span>Call early if anyone is in danger. HOA notices say regular fire trucks may not reach the island, so response can take longer. Take no risks on flooded roads.</span></li><li><a href="https://www.disasterassistance.gov/" target="_blank" rel="noopener noreferrer">FEMA registration</a><span>Even though individual assistance is not authorized for Volusia yet, the county asks everyone to apply so their information is on file. If the site says your address is not eligible, continue the application.</span></li><li><a href="https://crisistrack.juvare.com/public/volusiaFL/request.html" target="_blank" rel="noopener noreferrer">Document your damage</a><span>Take dated photos and video of water in the home, keep receipts and report the damage to the county form above.</span></li></ul></section>
+<section><h2>Cleanup and recovery</h2><ul class="reslist"><li><a href="https://www.wftv.com/news/local/volusia-county/free-cleanup-services-offered-flood-victims-via-crisis-cleanup-hotline/2I2JC25O65AATA7OPZDGP4XOKI/" target="_blank" rel="noopener noreferrer">Free cleanup help</a><span>Volusia County points residents to a free cleanup hotline run through Crisis Cleanup (reported by WFTV).</span></li><li><a href="https://www.wftv.com/news/local/financial-help-resource-center-now-open-volusia-county-flood-victims/MQEOQ5INMFB3VIP5EXOCPV6ICI/" target="_blank" rel="noopener noreferrer">Financial help center</a><span>Volusia County opened a financial help resource center for flood victims (WFTV).</span></li><li><strong>Water, sewer and drains</strong><span>Water and sewer are shut off on the island. Keep all water out of household drains and use the comfort stations at Stone Island Road and Timber Trail (HOA notices).</span></li></ul></section>
+<section><h2>Monitoring the river</h2><ul class="reslist"><li><a href="https://water.noaa.gov/gauges/SNFF1" target="_blank" rel="noopener noreferrer">NOAA gauge SNFF1</a><span>Official stage and forecast for the St. Johns River near Sanford, the gauge NWS uses for Lake Monroe, Enterprise and Stone Island.</span></li><li><a href="https://waterdata.usgs.gov/monitoring-location/02234500/" target="_blank" rel="noopener noreferrer">USGS Water Data</a><span>USGS monitoring location 02234500, the same station, with discharge and long-term records.</span></li><li><a href="https://www.sjrwmd.com/" target="_blank" rel="noopener noreferrer">St. Johns River Water Management District</a><span>District flood outlooks and river data (the site can block automated readers).</span></li></ul></section>
+<p class="srcline">This is an informational community page, not an official emergency notice. Check official county and NOAA sources for current instructions. Last reviewed 28 NOV 2026.</p>
+</div>
+</body>
+</html>
