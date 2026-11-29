@@ -203,7 +203,7 @@ footer{font-family:var(--mono);font-size:12px}
 </section>
 
 <section id="sec-hist"><h2><span class="no">02</span> Historical Floods</h2>
-<p class="sub">Peak stage at the Sanford gauge for each identified flood year, 1994 to 2026. Years with no bar have no flood-stage crest (5.5 ft or higher) in the NOAA crest list. That is a gap in the identified record, not proof that no water came up.</p>
+<p class="sub">Peak stage at the Sanford gauge for each identified flood year, 1941 to 2026. Years with no bar have no flood-stage crest (5.5 ft or higher) in the NOAA crest list. That is a gap in the identified record, not proof that no water came up.</p>
 <div class="panel">
 <div class="ctl">
 <label>From<select id="fFrom"></select></label><label>To<select id="fTo"></select></label>
@@ -236,9 +236,9 @@ footer{font-family:var(--mono);font-size:12px}
 <div class="panel"><h3>Floods by ENSO phase at the crest</h3><div class="cv"><canvas id="cE1" role="img" aria-label="Number of floods by ENSO phase"></canvas></div><p class="take" id="tk_cE1"></p></div>
 <div class="panel"><h3>Average and highest crest by phase</h3><div class="cv"><canvas id="cE2" role="img" aria-label="Average and maximum flood height by ENSO phase"></canvas></div><p class="take" id="tk_cE2"></p></div>
 <div class="panel"><h3>ENSO strength vs. crest height</h3><div class="cv"><canvas id="cE3" role="img" aria-label="Scatter of ONI value against flood crest height"></canvas></div><p class="take" id="tk_cE3"></p></div>
-<div class="panel"><h3>Share of years with a flood, by wet-season phase</h3><div class="cv"><canvas id="cE4" role="img" aria-label="Percent of years 1994 to 2026 with a flood, by August to October ENSO phase"></canvas></div><p class="take" id="tk_cE4"></p></div>
+<div class="panel"><h3>Share of years with a flood, by wet-season phase</h3><div class="cv"><canvas id="cE4" role="img" aria-label="Percent of years 1950 to 2026 with a flood, by August to October ENSO phase"></canvas></div><p class="take" id="tk_cE4"></p></div>
 </div>
-<div class="panel" style="margin-top:14px"><h3>ENSO timeline with flood crests</h3><div class="cv tall"><canvas id="cE5" role="img" aria-label="Oceanic Niño Index 1994 to 2026 with flood crests overlaid"></canvas></div><p class="take" id="tk_cE5"></p><p class="note">Line: ONI (left axis). Dots: flood crest height (right axis).</p></div>
+<div class="panel" style="margin-top:14px"><h3>ENSO timeline with flood crests</h3><div class="cv tall"><canvas id="cE5" role="img" aria-label="Oceanic Niño Index 1950 to 2026 with flood crests overlaid"></canvas></div><p class="take" id="tk_cE5"></p><p class="note">Line: ONI (left axis). Dots: flood crest height (right axis).</p></div>
 <div class="panel" style="margin-top:14px"><h3>What the numbers can and cannot say</h3><div id="ensoStats" class="stat"></div>
 <p class="note warn" id="ensoCaveat"></p></div>
 <div class="grid2" style="margin-top:14px">
@@ -314,6 +314,11 @@ const LINK_USGS={label:'USGS station 02234500',url:'https://waterdata.usgs.gov/m
 const LINK_SITREP={label:'Stone Island SITREP (2026 flood)',url:'https://stone-island-sitrep.tiiny.site/'};
 // One object per flood year. Add new floods here.
 const EVENTS=[
+{year:1943,date:'1943-10-11',height:5.60,reported:'Not in preliminary list',weather:'Research required',wx:'unv',status:'Verified (added in this build)',impacts:'No local impact report located for this build.',links:[LINK_GAUGE],added:true},
+{year:1944,date:'1944-10-30',height:5.61,reported:'Not in preliminary list',weather:'Research required',wx:'unv',status:'Verified (added in this build)',impacts:'No local impact report located for this build.',links:[LINK_GAUGE],added:true},
+{year:1949,date:'1949-10-11',height:5.82,reported:'Not in preliminary list',weather:'Research required',wx:'unv',status:'Verified (added in this build)',impacts:'No local impact report located for this build.',links:[LINK_GAUGE],added:true},
+{year:1950,date:'1950-10-29',height:5.57,reported:'Not in preliminary list',weather:'Research required',wx:'unv',status:'Verified (added in this build)',impacts:'No local impact report located for this build.',links:[LINK_GAUGE],added:true},
+{year:1956,date:'1956-11-04',height:5.73,reported:'Not in preliminary list',weather:'Research required',wx:'unv',status:'Verified (added in this build)',impacts:'No local impact report located for this build.',links:[LINK_GAUGE],added:true},
 {year:1994,date:'1994-11-26',height:6.55,reported:'Minor',weather:'Heavy rainfall (Tropical Storm Gordon crossed Florida in mid-November 1994)',wx:'unv',status:'Verified',impacts:'No local impact report located for this build.',links:[LINK_GAUGE,LINK_USGS]},
 {year:1995,date:'1995-10-24',height:5.90,reported:'Minor',weather:'Research required. Late-season heavy rain; a second crest of 5.80 ft followed on 25 Oct.',wx:'unv',status:'Verified',impacts:'No local impact report located for this build.',links:[LINK_GAUGE,LINK_USGS]},
 {year:1998,date:'1998-03-09',height:6.35,reported:'Minor',weather:'Strong El Niño winter rains (1997-98). A 5.43 ft crest also occurred 9 Jan 1998.',wx:'doc',status:'Verified',impacts:'No local impact report located for this build.',links:[LINK_GAUGE,LINK_USGS]},
@@ -329,12 +334,13 @@ const EVENTS=[
 ];
 const CHANGES=[
 '2026 crest: your preliminary 8.85 ft (27 Nov) is replaced by the NOAA reading, 8.98 ft on 28 Nov, with a 9.2 ft forecast crest. It stays provisional until NOAA reviews it.',
+'1943, 1944, 1949, 1950 and 1956 added: NOAA\'s crest list shows five flood-stage crests (5.5 ft or higher) from 1943 to 1956. The charts now start at 1941, the first year in the NOAA list. ENSO charts start in 1950, when the Oceanic Niño Index begins, so 1943, 1944 and 1949 show no ENSO phase. Their weather causes are not researched.',
 '2001 added: NOAA lists a 5.84 ft crest on 25 Sept 2001, above flood stage and missing from the preliminary list.',
 'All ten earlier heights match NOAA\'s crest list exactly, and the severity labels match NOAA\'s thresholds (minor 5.5, moderate 7.0, major 8.0 ft).',
 'The preliminary impact table is replaced by the NWS impact statements published for this gauge. NWS puts "water completely surrounds many homes" at 6.2 ft and "road into Stone Island becomes impassable" at 6.5 ft.',
 'Second crests found: 5.80 ft (25 Oct 1995), 7.20 ft (8 Oct 2017, provisional) and 7.0 ft (10 Nov 2022, provisional). Each year is counted once, at its highest crest.',
 '2026 ENSO status is verified: the August-October 2026 ONI is +2.46, a very strong El Niño. The November season is not published yet.',
-'Weather links for 1994, 1995, 1999, 2001 and 2002 are not independently confirmed here and are marked Unverified.'
+'Weather links for 1943, 1944, 1949, 1950, 1956, 1994, 1995, 1999, 2001 and 2002 are not independently confirmed here and are marked Unverified.'
 ];
 /* ===== END DATA ===== */
 
@@ -353,6 +359,7 @@ const phaseOf=v=>v==null?'Unverified':v>=0.5?'El Niño':v<=-0.5?'La Niña':'Neut
 function strength(v){if(v==null)return 'n/a';const a=Math.abs(v);return a<0.5?'Neutral':a<1?'Weak':a<1.5?'Moderate':a<2?'Strong':'Very strong'}
 function ensoFor(ev){
   const y=+ev.date.slice(0,4),m=+ev.date.slice(5,7);
+  if(y<1950)return{v:null,phase:'Unverified',base:'Unverified',strength:'n/a',prov:false,note:'The ONI record starts in 1950, so no ENSO phase is assigned.'};
   let v=oniAt(y,m),prov=false,note='';
   if(v==null){const L=latestOni();v=L.v;prov=true;note='Season for the crest month is not published yet. Latest season used: '+MONTHS[L.m-1]+' '+L.y+'.';}
   const p=phaseOf(v);const pr=phaseOf(oniAt(y,m-1)),nx=phaseOf(oniAt(y,m+1));
@@ -388,7 +395,7 @@ function renderKpis(){
   const last10=EV.filter(e=>e.year>refYear-10).length;
   const diff=cur.stage-rec.height;
   const k=[
-   ['Flood years identified',EV.length,'','1994 to 2026','' ],
+   ['Flood years identified',EV.length,'','1941 to 2026','' ],
    ['Highest verified crest',fmt(rec.height),'ft',rec.year+' ('+rec.date+')','red'],
    ['Year of record',rec.year,'','Hurricane Ian','red'],
    ['Latest river height',fmt(cur.stage),'ft',(cur.live?'Live ':'Cached ')+new Date(cur.time).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}),'teal'],
@@ -407,7 +414,7 @@ function mk(id,cfg){if(CH[id])CH[id].destroy();const c=$(id);if(!c||!window.Char
 function baseOpts(){const ink=css('--ink'),grid=css('--grid');Chart.defaults.color=ink;Chart.defaults.font.family=css('--body');Chart.defaults.borderColor=grid;
  return{responsive:true,maintainAspectRatio:false,animation:{duration:matchMedia('(prefers-reduced-motion:reduce)').matches?0:500},plugins:{legend:{labels:{color:ink}}},scales:{x:{ticks:{color:ink},grid:{color:grid}},y:{ticks:{color:ink},grid:{color:grid}}}}}
 function hatch(color){const c=document.createElement('canvas');c.width=c.height=10;const g=c.getContext('2d');g.fillStyle=css('--panel');g.fillRect(0,0,10,10);g.strokeStyle=color;g.lineWidth=3;g.beginPath();g.moveTo(-2,12);g.lineTo(12,-2);g.stroke();return g.createPattern(c,'repeat')}
-const hs={yFrom:1994,yTo:2026,sev:{Minor:true,Moderate:true,Major:true},type:'bar',order:'year',thr:true};
+const hs={yFrom:1941,yTo:2026,sev:{Minor:true,Moderate:true,Major:true},type:'bar',order:'year',thr:true};
 const thrPlugin={id:'thr',afterDatasetsDraw(chart){if(!hs.thr||chart.canvas.id!=='cHist')return;const{ctx,chartArea:a,scales:{y}}=chart;ctx.save();ctx.setLineDash([6,4]);ctx.lineWidth=1.5;ctx.font='12px '+css('--body');
  [['Flood stage 5.5',THRESH.minor,css('--minor')],['Moderate 7.0',THRESH.moderate,css('--mod')],['Major 8.0',THRESH.major,css('--major')]].forEach(([l,v,c])=>{const yy=y.getPixelForValue(v);ctx.strokeStyle=c;ctx.fillStyle=c;ctx.beginPath();ctx.moveTo(a.left,yy);ctx.lineTo(a.right,yy);ctx.stroke();ctx.setLineDash([]);ctx.fillText(l+' ft',a.left+6,yy-5);ctx.setLineDash([6,4])});ctx.restore()}};
 function renderHist(){
@@ -432,7 +439,7 @@ function renderHist(){
     tk('cHist',s+' Missing years are gaps in the NOAA list, not proof of dry years.')})();
   if(hs.type==='line'&&hs.order==='rank'){$('tLine').title='Line view needs the year order'}
 }
-function fillYearSelects(){const ys=[];for(let y=1994;y<=2026;y++)ys.push(y);['fFrom','fTo'].forEach((id,i)=>{$(id).innerHTML=ys.map(y=>'<option'+((i===0&&y===1994)||(i===1&&y===2026)?' selected':'')+'>'+y+'</option>').join('')})}
+function fillYearSelects(){const ys=[];for(let y=1941;y<=2026;y++)ys.push(y);['fFrom','fTo'].forEach((id,i)=>{$(id).innerHTML=ys.map(y=>'<option'+((i===0&&y===1941)||(i===1&&y===2026)?' selected':'')+'>'+y+'</option>').join('')})}
 
 /* ===== table ===== */
 const COLS=[['year','Year'],['date','Crest date'],['height','Peak (ft)'],['severity','Severity'],['phase','ENSO phase'],['strength','ENSO intensity'],['weather','Weather event'],['status','Verification'],['links','Sources']];
@@ -463,19 +470,19 @@ function renderEnso(){
   const o2=baseOpts();o2.scales.y.min=0;o2.scales.y.title={display:true,text:'Crest (ft)',color:css('--ink')};
   mk('cE2',{type:'bar',data:{labels:phases,datasets:[{label:'Average',data:phases.map(p=>g[p].length?mean(g[p].map(e=>e.height)):null),backgroundColor:css('--river')},{label:'Highest',data:phases.map(p=>g[p].length?Math.max(...g[p].map(e=>e.height)):null),backgroundColor:css('--high')}]},options:o2});
   const o3=baseOpts();o3.plugins.legend={display:false};o3.scales.x={type:'linear',title:{display:true,text:'ONI at crest (°C)',color:css('--ink')},ticks:{color:css('--ink')},grid:{color:css('--grid')}};o3.scales.y.title={display:true,text:'Crest (ft)',color:css('--ink')};o3.scales.y.min=5;
-  o3.plugins.tooltip={callbacks:{label:i=>{const e=EV[i.dataIndex];return e.year+': '+fmt(e.height)+' ft, ONI '+fmt(e.enso.v)+', '+e.enso.phase}}};
-  const xs=EV.map(e=>e.enso.v),ys=EV.map(e=>e.height);const lr=linreg(xs,ys);const x0=Math.min(...xs),x1=Math.max(...xs);
-  mk('cE3',{type:'scatter',data:{datasets:[{data:EV.map(e=>({x:e.enso.v,y:e.height})),backgroundColor:EV.map(e=>sevColor(e.severity)),pointRadius:7},{type:'line',data:[{x:x0,y:lr.a+lr.b*x0},{x:x1,y:lr.a+lr.b*x1}],borderColor:css('--muted'),borderDash:[6,4],pointRadius:0}]},options:o3});
-  // wet-season (Aug-Oct) phase for every year 1994-2026
-  const yrs=[];for(let y=1994;y<=2026;y++)yrs.push(y);
+  o3.plugins.tooltip={callbacks:{label:i=>{const e=EVO[i.dataIndex];return e.year+': '+fmt(e.height)+' ft, ONI '+fmt(e.enso.v)+', '+e.enso.phase}}};
+  const EVO=EV.filter(e=>e.enso.v!=null);const xs=EVO.map(e=>e.enso.v),ys=EVO.map(e=>e.height);const lr=linreg(xs,ys);const x0=Math.min(...xs),x1=Math.max(...xs);
+  mk('cE3',{type:'scatter',data:{datasets:[{data:EVO.map(e=>({x:e.enso.v,y:e.height})),backgroundColor:EVO.map(e=>sevColor(e.severity)),pointRadius:7},{type:'line',data:[{x:x0,y:lr.a+lr.b*x0},{x:x1,y:lr.a+lr.b*x1}],borderColor:css('--muted'),borderDash:[6,4],pointRadius:0}]},options:o3});
+  // wet-season (Aug-Oct) phase for every year 1950-2026 (ONI starts in 1950)
+  const yrs=[];for(let y=1950;y<=2026;y++)yrs.push(y);
   const flood=new Set(EV.map(e=>e.year));const yp={};phases.slice(0,3).forEach(p=>yp[p]={n:0,f:0});
   yrs.forEach(y=>{const v=oniAt(y,9);const p=phaseOf(v);if(yp[p]){yp[p].n++;if(flood.has(y))yp[p].f++}});
   const o4=baseOpts();o4.plugins.legend={display:false};o4.scales.y.min=0;o4.scales.y.max=100;o4.scales.y.title={display:true,text:'% of years with a flood',color:css('--ink')};
   o4.plugins.tooltip={callbacks:{label:i=>{const p=['El Niño','La Niña','Neutral'][i.dataIndex];return yp[p].f+' of '+yp[p].n+' years'}}};
   mk('cE4',{type:'bar',data:{labels:['El Niño','La Niña','Neutral'].map(p=>p+' (n='+yp[p].n+')'),datasets:[{data:['El Niño','La Niña','Neutral'].map(p=>yp[p].n?yp[p].f/yp[p].n*100:null),backgroundColor:['El Niño','La Niña','Neutral'].map(p=>colors[p])}]},options:o4});
   // timeline
-  const pts=[];for(let y=1994;y<=2026;y++)for(let m=1;m<=12;m++){const v=oniAt(y,m);if(v!=null)pts.push({x:y+(m-1)/12,y:v})}
-  const o5=baseOpts();o5.scales.x={type:'linear',min:1994,max:2027,ticks:{color:css('--ink'),stepSize:2,callback:v=>String(v)},grid:{color:css('--grid')}};
+  const pts=[];for(let y=1950;y<=2026;y++)for(let m=1;m<=12;m++){const v=oniAt(y,m);if(v!=null)pts.push({x:y+(m-1)/12,y:v})}
+  const o5=baseOpts();o5.scales.x={type:'linear',min:1950,max:2027,ticks:{color:css('--ink'),stepSize:5,callback:v=>String(v)},grid:{color:css('--grid')}};
   o5.scales.y={title:{display:true,text:'ONI (°C)',color:css('--ink')},min:-3,max:3,ticks:{color:css('--ink')},grid:{color:css('--grid')}};
   o5.scales.y2={position:'right',min:0,max:10,title:{display:true,text:'Crest (ft)',color:css('--ink')},ticks:{color:css('--ink')},grid:{drawOnChartArea:false}};
   o5.plugins.tooltip={callbacks:{label:i=>i.dataset.label==='Flood crest'?(EV[i.dataIndex].year+': '+fmt(EV[i.dataIndex].height)+' ft, '+EV[i.dataIndex].enso.phase):'ONI '+fmt(i.parsed.y)}};
@@ -485,7 +492,7 @@ function renderEnso(){
     tk('cE1','Floods happened in every phase: El Niño '+g['El Niño'].length+', La Niña '+g['La Niña'].length+', Neutral '+g['Neutral'].length+(g['Transitional'].length?', Transitional '+g['Transitional'].length:'')+' (of '+N+'). '+(big[1]/N<0.5?'No single phase accounts for most of them.':big[0]+' accounts for '+Math.round(big[1]/N*100)+'% of them.'));
     const av=P.filter(p=>g[p].length).map(p=>[p,mean(g[p].map(e=>e.height))]);const hi=[...av].sort((a,b)=>b[1]-a[1]);const top=EV.reduce((a,b)=>b.height>a.height?b:a);
     tk('cE2',hi[0][0]+' floods average highest at '+fmt(hi[0][1])+' ft versus '+fmt(hi[hi.length-1][1])+' ft for '+hi[hi.length-1][0]+', a spread of '+fmt(hi[0][1]-hi[hi.length-1][1])+' ft. Samples are small, so treat the gap as a hint only. The current flood is the highest on the chart ('+fmt(top.height)+' ft, '+top.enso.phase+').');
-    const rr=pearson(EV.map(e=>e.enso.v),EV.map(e=>e.height));
+    const rr=pearson(EVO.map(e=>e.enso.v),EVO.map(e=>e.height));
     tk('cE3',rr?'A stronger ENSO signal does not reliably mean a higher crest: r='+rr.r.toFixed(2)+', p='+(rr.p<0.001?'<0.001':rr.p.toFixed(3))+' across '+rr.n+' floods. '+(rr.p<0.05?'That is statistically significant, but it rests on very few events.':'That is not statistically significant.'):'Not enough data.');
     const rate=P.map(p=>[p,yp[p].n?yp[p].f/yp[p].n:0,yp[p].f,yp[p].n]);const tp=[...rate].sort((a,b)=>b[1]-a[1])[0];
     tk('cE4','Aug to Oct phase and flood years: '+rate.map(r=>r[0]+' '+r[2]+' of '+r[3]+' ('+Math.round(r[1]*100)+'%)').join(', ')+'. '+tp[0]+' wet seasons had the highest flood rate, but the counts are small and Neutral years are the most common.');
@@ -499,7 +506,7 @@ function renderEnso(){
   const p3=p=>p<0.001?'<0.001':p.toFixed(3);
   $('ensoStats').innerHTML=
    '<div><b>'+(r1?r1.r.toFixed(2):'n/a')+'</b>ONI at crest vs. crest height, '+(r1?'n='+r1.n+', p='+p3(r1.p):'')+'</div>'+
-   '<div><b>'+(r2?r2.r.toFixed(2):'n/a')+'</b>Aug-Oct ONI vs. flood or no flood, 1994-2025'+(r2?', n='+r2.n+', p='+p3(r2.p):'')+'</div>'+
+   '<div><b>'+(r2?r2.r.toFixed(2):'n/a')+'</b>Aug-Oct ONI vs. flood or no flood, 1950-2025'+(r2?', n='+r2.n+', p='+p3(r2.p):'')+'</div>'+
    '<div><b>'+g['El Niño'].length+' / '+g['La Niña'].length+' / '+g['Neutral'].length+' / '+(g['Transitional'].length+g['Unverified'].length)+'</b>Floods in El Niño / La Niña / Neutral / Transitional or unverified</div>';
   $('ensoCaveat').textContent='Treat these as a first look. There are only '+EV.length+' identified floods, the no-flood years are inferred from the NOAA crest list, and ENSO is one of many influences on Florida rain. A correlation here would not show cause. A p-value above 0.05 means the pattern could easily be chance; even a small p-value from so few events would not prove a link.';
 }
