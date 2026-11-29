@@ -1,0 +1,29 @@
+/* Phone app layer for Stone Island SITREP. Loaded on every page; only acts on small screens or when installed. */
+:root{--pwa-bar:#0b1c13;--pwa-line:#2f6a45;--pwa-gold:#c3a66f;--pwa-ink:#f6f1e3;--pwa-muted:#b4c7b8}
+.pwa-tabs,.pwa-banner,.pwa-toast{display:none}
+@media (max-width:700px){
+  body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+  .pwa-tabs{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--pwa-bar);border-top:1px solid var(--pwa-line);padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
+  .pwa-tabs a{flex:1;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--pwa-muted);text-decoration:none;font:600 12px/1 "IBM Plex Sans",system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+  .pwa-tabs a[aria-current="page"]{color:var(--pwa-gold)}
+  .pwa-tabs svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .pwa-tabs a:focus-visible{outline:3px solid var(--pwa-gold);outline-offset:-3px;border-radius:8px}
+  html{scroll-padding-top:12px}
+  .modal{max-height:calc(100dvh - 12px)}
+}
+@media (max-width:700px){
+  .pwa-banner{display:flex;position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:70;flex-direction:column;gap:10px;background:#173523;color:var(--pwa-ink);border:1px solid var(--pwa-gold);border-radius:14px;padding:14px;box-shadow:0 8px 28px rgba(0,0,0,.5);font:14px/1.4 "IBM Plex Sans",system-ui,sans-serif}
+  .pwa-banner[hidden]{display:none}
+  .pwa-banner b{font:700 20px/1.1 "Barlow Condensed",system-ui,sans-serif;text-transform:uppercase;letter-spacing:.02em}
+  .pwa-banner .row{display:flex;gap:8px}
+  .pwa-banner button{flex:1;min-height:44px;border-radius:12px;font:600 15px "IBM Plex Sans",system-ui,sans-serif;cursor:pointer}
+  .pwa-banner .go{background:var(--pwa-gold);color:#10251a;border:0}
+  .pwa-banner .no{background:transparent;color:var(--pwa-ink);border:1px solid var(--pwa-line)}
+}
+.pwa-toast{position:fixed;left:12px;right:12px;top:calc(8px + env(safe-area-inset-top));z-index:80;background:#173523;color:var(--pwa-ink);border:1px solid var(--pwa-gold);border-radius:12px;padding:10px 14px;font:13px/1.4 "IBM Plex Sans",system-ui,sans-serif;text-align:center}
+.pwa-toast.show{display:block}
+@media (display-mode:standalone){
+  .banner{display:none}
+  body{padding-top:env(safe-area-inset-top);overscroll-behavior-y:contain}
+}
+@media (max-width:700px){.banner{display:none}}
