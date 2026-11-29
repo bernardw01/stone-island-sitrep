@@ -27,3 +27,37 @@
   body{padding-top:env(safe-area-inset-top);overscroll-behavior-y:contain}
 }
 @media (max-width:700px){.banner{display:none}}
+
+.apphome{display:none}
+@media (max-width:700px){
+  body.pwa-home header.title{display:none}
+  body.pwa-home .versions .right>a,body.pwa-home .versions .right>.vcur{display:none}
+  body.pwa-home .versions{padding:10px 16px}
+  .apphome{display:flex;flex-direction:column;gap:12px;padding:16px 0 4px;font-family:"IBM Plex Sans",system-ui,sans-serif;color:var(--pwa-ink)}
+  .apphome .ah-card,.apphome .ah-tile{background:#173523;border:1px solid var(--pwa-line);border-radius:14px}
+  .apphome .ah-card{padding:16px}
+  .apphome .ah-row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .apphome .ah-eyebrow{font-size:12px;letter-spacing:.08em;color:var(--pwa-muted);font-weight:600}
+  .apphome .ah-eyebrow.gold{font:700 15px/1 "Barlow Condensed",system-ui,sans-serif;letter-spacing:.1em;color:var(--pwa-gold)}
+  .apphome .ah-small{font-size:12px;color:var(--pwa-muted);line-height:1.4}
+  .apphome .ah-num{display:flex;flex-wrap:wrap;align-items:flex-end;gap:4px 10px;margin-top:6px}
+  .apphome .ah-big{font:700 76px/.9 "Barlow Condensed",system-ui,sans-serif}
+  .apphome .ah-unit{font:600 28px/1 "Barlow Condensed",system-ui,sans-serif;color:var(--pwa-muted);padding-bottom:6px}
+  .apphome .ah-pill{margin-left:auto;margin-bottom:8px;max-width:100%;box-sizing:border-box;color:#10251a;font-weight:700;font-size:12px;letter-spacing:.06em;padding:6px 10px;border-radius:999px;white-space:nowrap}
+  .apphome .ah-desc{margin:8px 0 0;font-size:14px;line-height:1.45}
+  .apphome .ah-scale{position:relative;height:10px;margin-top:18px;border-radius:5px;background:linear-gradient(90deg,#7fd17f 0%,#7fd17f 25%,#f4a340 25%,#f4a340 50%,#ff8a6b 50%,#ff8a6b 66.7%,#d9534f 66.7%,#d9534f 100%)}
+  .apphome .ah-now{position:absolute;top:-5px;width:4px;height:20px;margin-left:-2px;background:#f6f1e3;border-radius:2px}
+  .apphome .ah-rec{position:absolute;top:10px;width:2px;height:6px;margin-left:-1px;background:var(--pwa-gold)}
+  .apphome .ah-labs{display:flex;justify-content:space-between;margin-top:12px;font-size:11px}
+  .apphome .ah-bluf{background:#1e4430;border-radius:14px;padding:14px 16px}
+  .apphome .ah-bluf p{margin:4px 0 0;font-size:15px;line-height:1.45}
+  .apphome .ah-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .apphome .ah-tile{padding:12px 14px;min-width:0}
+  .apphome .ah-val{font:700 28px/1.05 "Barlow Condensed",system-ui,sans-serif;margin:4px 0 2px;overflow-wrap:anywhere}
+  .apphome .ah-cta{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:12px;background:var(--pwa-gold);color:#10251a;font-weight:600;font-size:16px;text-decoration:none}
+  .apphome .ah-links{display:flex;flex-direction:column;border:1px solid var(--pwa-line);border-radius:14px;overflow:hidden;background:#173523}
+  .apphome .ah-links a{display:flex;align-items:center;min-height:52px;padding:0 16px;color:var(--pwa-ink);text-decoration:none;font-size:15px;border-top:1px solid var(--pwa-line)}
+  .apphome .ah-links a:first-child{border-top:0}
+  .apphome .ah-links a::after{content:"\203A";margin-left:auto;color:var(--pwa-muted);font-size:22px}
+  .apphome .ah-divider{font:700 14px/1 "Barlow Condensed",system-ui,sans-serif;letter-spacing:.16em;color:var(--pwa-muted);text-align:center;padding:14px 0 0;border-top:1px solid var(--pwa-line);margin-top:6px}
+}

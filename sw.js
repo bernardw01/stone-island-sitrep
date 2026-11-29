@@ -1,6 +1,6 @@
 /* Stone Island SITREP service worker.
    Reports change twice a day, so pages are network-first and fall back to the last saved copy when offline. */
-const VERSION = 'si-v1';
+const VERSION = 'si-v3';
 const SHELL = ['/', '/resources.html', '/stone-island-flood-dashboard.html', '/terms.html', '/style.css', '/analytics.js', '/pwa.css', '/pwa.js', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png', '/icons/apple-touch-icon.png'];
 
 self.addEventListener('install', (e) => {
@@ -23,6 +23,13 @@ self.addEventListener('fetch', (e) => {
         return res;
       }).catch(() => caches.match(req, { ignoreSearch: true }).then((m) => m || caches.match('/')))
     );
+    return;
+  }
+  if (req.destination === 'script' || req.destination === 'style') { /* app code: fresh first so fixes show on the next open */
+    e.respondWith(fetch(req).then((res) => {
+      if (res.ok) { const copy = res.clone(); caches.open(VERSION).then((c) => c.put(req, copy)); }
+      return res;
+    }).catch(() => caches.match(req)));
     return;
   }
   e.respondWith(

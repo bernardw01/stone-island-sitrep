@@ -20,6 +20,59 @@
   window.addEventListener('offline', offlineNote);
   window.addEventListener('online', function () { toast.classList.remove('show'); });
 
+  /* App home: a phone-first summary built from the live report on the page, so it never goes stale. */
+  function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+  function q1(sel) { return document.querySelector(sel); }
+  function metricAt(i) { var m = document.querySelectorAll('#metrics .metric')[i]; if (!m) return null; var b = m.querySelector('.big'), d = m.querySelector('.d'), k = m.querySelector('.k'); return { k: k ? k.textContent : '', big: b ? b.textContent.replace(/(\d)(ft)$/, '$1 $2') : '', d: d ? d.textContent : '' }; }
+  function buildHome() {
+    var wrap = q1('.wrap'), cur = metricAt(0);
+    if (!wrap || !cur || !q1('header.title')) return;
+    var stage = parseFloat(cur.big);
+    var home = el('section', 'apphome'); home.id = 'apphome';
+    var cats = [[8, 'MAJOR FLOOD', '#ff8a6b'], [7, 'MODERATE FLOOD', '#ff8a6b'], [5.5, 'MINOR FLOOD', '#f4a340'], [4.2, 'ACTION STAGE', '#f4a340'], [-99, 'BELOW ACTION', '#7fd17f']];
+    var cat = cats.filter(function (c) { return stage >= c[0]; })[0] || cats[4];
+    var no = q1('#sitrepno'), dtg = q1('#dtg');
+    var hero = el('div', 'ah-card');
+    var top = el('div', 'ah-row'); top.appendChild(el('span', 'ah-eyebrow', 'NOAA GAUGE SNFF1, SANFORD')); top.appendChild(el('span', 'ah-small', (no ? no.textContent : '') + (dtg ? ' · ' + dtg.textContent : '')));
+    hero.appendChild(top);
+    var num = el('div', 'ah-num'); num.appendChild(el('span', 'ah-big', isNaN(stage) ? cur.big : stage.toFixed(2))); num.appendChild(el('span', 'ah-unit', 'ft'));
+    var pill = el('span', 'ah-pill', cat[1]); pill.style.background = cat[2]; num.appendChild(pill); hero.appendChild(num);
+    hero.appendChild(el('p', 'ah-desc', cur.d));
+    if (!isNaN(stage)) {
+      var pct = function (v) { return Math.max(0, Math.min(100, (v - 4) / 6 * 100)); };
+      var bar = el('div', 'ah-scale'); var now = el('i', 'ah-now'); now.style.left = pct(stage) + '%'; bar.appendChild(now);
+      var rec = el('i', 'ah-rec'); rec.style.left = pct(8.96) + '%'; bar.appendChild(rec); hero.appendChild(bar);
+      var lab = el('div', 'ah-small ah-labs'); ['Minor 5.5', 'Moderate 7.0', 'Major 8.0', 'Record 8.96'].forEach(function (t) { lab.appendChild(el('span', '', t)); }); hero.appendChild(lab);
+    }
+    home.appendChild(hero);
+    var bp = q1('#bluf .bluf p');
+    if (bp) {
+      var t = bp.textContent.replace(/\s+/g, ' ').trim(), out = '', parts = t.split(/(?<=[.!?])\s+/);
+      for (var i = 0; i < parts.length && (out + ' ' + parts[i]).length < 300; i++) out = (out + ' ' + parts[i]).trim();
+      var bl = el('div', 'ah-bluf'); bl.appendChild(el('div', 'ah-eyebrow gold', 'BOTTOM LINE')); bl.appendChild(el('p', '', out || parts[0])); home.appendChild(bl);
+    }
+    var grid = el('div', 'ah-grid');
+    function tile(k, v, sub, color) { var d = el('div', 'ah-tile'); d.appendChild(el('div', 'ah-eyebrow', k.toUpperCase())); var vv = el('div', 'ah-val', v); if (color) vv.style.color = color; d.appendChild(vv); if (sub) d.appendChild(el('div', 'ah-small', sub)); grid.appendChild(d); }
+    var cr = metricAt(1), cd = metricAt(2), du = metricAt(4);
+    if (cr) tile('Forecast crest', cr.big, cd ? cd.big : '');
+    if (du) tile('Expected duration', du.big, 'Per county and NOAA');
+    var at = q1('#tiles .tile[data-key="access"]');
+    if (at) {
+      var pl = at.querySelector('.pill'), av = at.querySelector('.v'), ak = at.querySelector('.kl span:last-child');
+      var lv = /lvl-crit/.test(at.className) ? '#ff8a6b' : /lvl-high/.test(at.className) ? '#f4a340' : '';
+      tile(ak ? ak.textContent : 'Access', pl ? pl.textContent.charAt(0) + pl.textContent.slice(1).toLowerCase() : (av ? av.textContent : ''), av ? av.textContent : '', lv);
+    }
+    tile('Updates', 'Twice daily', 'About 7 AM and 5 PM ET');
+    home.appendChild(grid);
+    var cta = el('a', 'ah-cta', 'Report flood damage'); cta.href = '/resources.html'; home.appendChild(cta);
+    var links = el('div', 'ah-links');
+    [['Stone Island flood history', '/stone-island-flood-dashboard.html'], ['Resources and aid', '/resources.html']].forEach(function (l) { var a = el('a', '', l[0]); a.href = l[1]; links.appendChild(a); });
+    home.appendChild(links);
+    home.appendChild(el('div', 'ah-divider', 'FULL REPORT'));
+    wrap.insertBefore(home, wrap.firstChild);
+    document.body.classList.add('pwa-home');
+  }
+
   /* Bottom tabs */
   var icons = {
     status: '<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/>',
@@ -29,7 +82,7 @@
   };
   var onHome = path === '/' || path === '/index.html';
   var tabs = [
-    { id: 'status', label: 'Status', href: '/', hash: 'bluf', icon: icons.status },
+    { id: 'status', label: 'Status', href: '/', hash: 'apphome', icon: icons.status },
     { id: 'gauge', label: 'Gauge', href: '/#metrics', hash: 'metrics', icon: icons.gauge },
     { id: 'feed', label: 'Feed', href: '/#feed-sec', hash: 'feed-sec', icon: icons.feed },
     { id: 'help', label: 'Help', href: '/resources.html', icon: icons.help }
@@ -45,12 +98,13 @@
     });
   }
   function init() {
+    if (onHome) { try { buildHome(); } catch (e) {} }
     document.body.appendChild(nav); document.body.appendChild(toast);
     offlineNote();
     if (path.indexOf('resources') > -1) setActive('help');
     else if (onHome) {
       setActive('status');
-      var map = { bluf: 'status', metrics: 'gauge', status: 'gauge', timeline: 'gauge', 'feed-sec': 'feed' };
+      var map = { apphome: 'status', bluf: 'status', metrics: 'gauge', status: 'gauge', timeline: 'gauge', 'feed-sec': 'feed' };
       var lock = 0, tick = false;
       function current() {
         var best = 'status', y = window.innerHeight * 0.4;
