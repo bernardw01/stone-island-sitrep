@@ -73,6 +73,35 @@
     document.body.classList.add('pwa-home');
   }
 
+  /* Source feed: phone layout hooks (rows tagged for CSS, friendlier dates, collapsible extra filters). */
+  var MON = { JAN: 'Jan', FEB: 'Feb', MAR: 'Mar', APR: 'Apr', MAY: 'May', JUN: 'Jun', JUL: 'Jul', AUG: 'Aug', SEP: 'Sep', OCT: 'Oct', NOV: 'Nov', DEC: 'Dec' };
+  function niceDtg(t) {
+    var m = /^(\d{2})(\d{2})(\d{2})R?\s+([A-Z]{3})\s+\d{2}$/.exec(t.trim());
+    if (m) { var h = +m[2], ap = h >= 12 ? 'PM' : 'AM'; h = h % 12 || 12; return +m[1] + ' ' + (MON[m[4]] || m[4]) + ', ' + h + ':' + m[3] + ' ' + ap; }
+    m = /^(\d{2})\s+([A-Z]{3})\s+\d{2}$/.exec(t.trim());
+    return m ? +m[1] + ' ' + (MON[m[2]] || m[2]) : t;
+  }
+  function fixDates() {
+    document.querySelectorAll('#feed .card .top span:nth-child(2)').forEach(function (n) {
+      if (n.getAttribute('data-raw')) return;
+      var raw = n.textContent; n.setAttribute('data-raw', raw); n.textContent = niceDtg(raw); n.title = raw;
+    });
+  }
+  function tuneFeed() {
+    var sec = q1('#feed-sec'), feed = q1('#feed'); if (!sec || !feed) return;
+    var rows = { 'fs-search': '#q', 'fs-outlet': '#outlets', 'fs-topic': '#topics', 'fs-order': '#sort' };
+    Object.keys(rows).forEach(function (c) { var n = q1(rows[c]); var r = n && (n.closest('.row') && n.closest('.row').parentElement.classList.contains('controls') ? n.closest('.row') : n.parentElement); if (r) r.classList.add(c); });
+    var ctl = q1('#feed-sec .controls');
+    if (ctl) {
+      var more = el('button', 'fs-more', 'More filters'); more.type = 'button'; more.setAttribute('aria-expanded', 'false');
+      more.addEventListener('click', function () { var o = ctl.classList.toggle('fs-open'); more.setAttribute('aria-expanded', o ? 'true' : 'false'); more.textContent = o ? 'Fewer filters' : 'More filters'; });
+      var o = q1('.fs-outlet'); if (o) ctl.insertBefore(more, o); else ctl.appendChild(more);
+      var qi = q1('#q'); if (qi) qi.placeholder = 'Search sources';
+    }
+    fixDates();
+    new MutationObserver(fixDates).observe(feed, { childList: true });
+  }
+
   /* Bottom tabs */
   var icons = {
     status: '<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/>',
@@ -98,7 +127,7 @@
     });
   }
   function init() {
-    if (onHome) { try { buildHome(); } catch (e) {} }
+    if (onHome) { try { buildHome(); } catch (e) {} try { tuneFeed(); } catch (e) {} }
     document.body.appendChild(nav); document.body.appendChild(toast);
     offlineNote();
     if (path.indexOf('resources') > -1) setActive('help');
