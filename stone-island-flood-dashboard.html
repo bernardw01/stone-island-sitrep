@@ -311,14 +311,17 @@ const CACHED={stage:8.98,time:'2026-11-28T14:30:00Z',high:8.99,cat:'major',verif
  warning:'Flood Warning, St. Johns River near Sanford (Seminole County). NWS Melbourne, reissued 8:28 AM ET 28 Nov 2026: record flood stage, crest 9.2 ft this weekend, steady 9.0 to 9.2 ft into next week.'};
 const LINK_GAUGE={label:'NWPS gauge page',url:NWPS_URL};
 const LINK_USGS={label:'USGS station 02234500',url:'https://waterdata.usgs.gov/monitoring-location/02234500/'};
+const LINK_WSP1530={label:'USGS Water-Supply Paper 1530, Floods of 1956',url:'https://pubs.usgs.gov/wsp/1530/report.pdf'};
+const LINK_H1944={label:'1944 Cuba-Florida hurricane (Wikipedia)',url:'https://en.wikipedia.org/wiki/1944_Cuba%E2%80%93Florida_hurricane'};
+const LINK_KING={label:'Hurricane King, 1950 (Wikipedia)',url:'https://en.wikipedia.org/wiki/Hurricane_King'};
 const LINK_SITREP={label:'Stone Island SITREP (2026 flood)',url:'https://stone-island-sitrep.tiiny.site/'};
 // One object per flood year. Add new floods here.
 const EVENTS=[
-{year:1943,date:'1943-10-11',height:5.60,reported:'Not in preliminary list',weather:'Research required',wx:'unv',status:'Verified (added in this build)',impacts:'No local impact report located for this build.',links:[LINK_GAUGE],added:true},
-{year:1944,date:'1944-10-30',height:5.61,reported:'Not in preliminary list',weather:'Research required',wx:'unv',status:'Verified (added in this build)',impacts:'No local impact report located for this build.',links:[LINK_GAUGE],added:true},
-{year:1949,date:'1949-10-11',height:5.82,reported:'Not in preliminary list',weather:'Research required',wx:'unv',status:'Verified (added in this build)',impacts:'No local impact report located for this build.',links:[LINK_GAUGE],added:true},
-{year:1950,date:'1950-10-29',height:5.57,reported:'Not in preliminary list',weather:'Research required',wx:'unv',status:'Verified (added in this build)',impacts:'No local impact report located for this build.',links:[LINK_GAUGE],added:true},
-{year:1956,date:'1956-11-04',height:5.73,reported:'Not in preliminary list',weather:'Research required',wx:'unv',status:'Verified (added in this build)',impacts:'No local impact report located for this build.',links:[LINK_GAUGE],added:true},
+{year:1943,date:'1943-10-11',height:5.60,reported:'Not in preliminary list',weather:'Cause not identified. Searches of NOAA and Wikipedia hurricane records found no tropical system affecting Florida in 1943, and no rainfall record was located for this crest.',wx:'unv',status:'Verified (added in this build)',impacts:'No local impact report located for this build.',links:[LINK_GAUGE],added:true},
+{year:1944,date:'1944-10-30',height:5.61,reported:'Not in preliminary list',weather:'Likely the Oct 18-19, 1944 hurricane that crossed the Florida peninsula (landfall near Sarasota, exit near Jacksonville) with heavy rain. The crest came about 11 days later, which fits the slow St. Johns response, but no source ties this crest to that storm.',wx:'unv',status:'Verified (added in this build)',impacts:'No local impact report located for this build.',links:[LINK_GAUGE,LINK_H1944],added:true},
+{year:1949,date:'1949-10-11',height:5.82,reported:'Not in preliminary list',weather:'Cause not identified. The Aug 25-28, 1949 Florida hurricane is the only major storm found, but it was about six weeks before the Oct 11 crest, so no link is claimed.',wx:'unv',status:'Verified (added in this build)',impacts:'No local impact report located for this build.',links:[LINK_GAUGE],added:true},
+{year:1950,date:'1950-10-29',height:5.57,reported:'Not in preliminary list',weather:'Likely Hurricane King, Oct 17-18, 1950, which moved up the central Florida peninsula. The crest came about 11 days later, but no source ties this crest to that storm. Hurricane Easy (early Sept 1950) is a less likely contributor.',wx:'unv',status:'Verified (added in this build)',impacts:'No local impact report located for this build.',links:[LINK_GAUGE,LINK_KING],added:true},
+{year:1956,date:'1956-11-04',height:5.73,reported:'Not in preliminary list',weather:'Oct 13-17, 1956 heavy rain from a coastal storm over east-central Florida (15 to 16 in. reported in the Osceola County area) after a dry spell. The Nov 4 crest lagged the rain by about three weeks, consistent with the slow upper basin.',wx:'doc',status:'Verified (added in this build)',impacts:'No local impact report located for this build.',links:[LINK_GAUGE,LINK_WSP1530],added:true},
 {year:1994,date:'1994-11-26',height:6.55,reported:'Minor',weather:'Heavy rainfall (Tropical Storm Gordon crossed Florida in mid-November 1994)',wx:'unv',status:'Verified',impacts:'No local impact report located for this build.',links:[LINK_GAUGE,LINK_USGS]},
 {year:1995,date:'1995-10-24',height:5.90,reported:'Minor',weather:'Research required. Late-season heavy rain; a second crest of 5.80 ft followed on 25 Oct.',wx:'unv',status:'Verified',impacts:'No local impact report located for this build.',links:[LINK_GAUGE,LINK_USGS]},
 {year:1998,date:'1998-03-09',height:6.35,reported:'Minor',weather:'Strong El Niño winter rains (1997-98). A 5.43 ft crest also occurred 9 Jan 1998.',wx:'doc',status:'Verified',impacts:'No local impact report located for this build.',links:[LINK_GAUGE,LINK_USGS]},
@@ -334,13 +337,13 @@ const EVENTS=[
 ];
 const CHANGES=[
 '2026 crest: your preliminary 8.85 ft (27 Nov) is replaced by the NOAA reading, 8.98 ft on 28 Nov, with a 9.2 ft forecast crest. It stays provisional until NOAA reviews it.',
-'1943, 1944, 1949, 1950 and 1956 added: NOAA\'s crest list shows five flood-stage crests (5.5 ft or higher) from 1943 to 1956. The charts now start at 1941, the first year in the NOAA list. ENSO charts start in 1950, when the Oceanic Niño Index begins, so 1943, 1944 and 1949 show no ENSO phase. Their weather causes are not researched.',
+'1943, 1944, 1949, 1950 and 1956 added: NOAA\'s crest list shows five flood-stage crests (5.5 ft or higher) from 1943 to 1956. The charts now start at 1941, the first year in the NOAA list. ENSO charts start in 1950, when the Oceanic Niño Index begins, so 1943, 1944 and 1949 show no ENSO phase. Weather causes were researched afterwards: 1956 is documented by USGS, 1944 and 1950 have likely hurricane associations that are not confirmed, and no cause was found for 1943 or 1949.',
 '2001 added: NOAA lists a 5.84 ft crest on 25 Sept 2001, above flood stage and missing from the preliminary list.',
 'All ten earlier heights match NOAA\'s crest list exactly, and the severity labels match NOAA\'s thresholds (minor 5.5, moderate 7.0, major 8.0 ft).',
 'The preliminary impact table is replaced by the NWS impact statements published for this gauge. NWS puts "water completely surrounds many homes" at 6.2 ft and "road into Stone Island becomes impassable" at 6.5 ft.',
 'Second crests found: 5.80 ft (25 Oct 1995), 7.20 ft (8 Oct 2017, provisional) and 7.0 ft (10 Nov 2022, provisional). Each year is counted once, at its highest crest.',
 '2026 ENSO status is verified: the August-October 2026 ONI is +2.46, a very strong El Niño. The November season is not published yet.',
-'Weather links for 1943, 1944, 1949, 1950, 1956, 1994, 1995, 1999, 2001 and 2002 are not independently confirmed here and are marked Unverified.'
+'Weather links for 1943, 1944, 1949, 1950, 1994, 1995, 1999, 2001 and 2002 are not independently confirmed here and are marked Unverified.'
 ];
 /* ===== END DATA ===== */
 
