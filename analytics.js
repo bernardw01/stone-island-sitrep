@@ -4,7 +4,13 @@
   function txt(el) { return clip(el.getAttribute('aria-label') || el.innerText || el.value || el.alt || ''); }
   function item(el) {
     var host = el.closest('.card[data-id], #mcontent[data-id]');
-    if (!host) return { id: '', title: '', outlet: '' };
+    if (!host) {
+      /* Links outside a card (source lines, tile modal source list, Resources page): use the link text as the title. */
+      var lk = el.closest('a');
+      if (!lk) return { id: '', title: '', outlet: '' };
+      var li = lk.closest('li'), bd = li && li.querySelector('.badge');
+      return { id: '', title: txt(lk), outlet: clip(bd && bd.textContent) };
+    }
     var h = host.querySelector('h3'), b = host.querySelector('.badge');
     return { id: host.getAttribute('data-id') || '', title: clip(h && h.textContent), outlet: clip(b && b.textContent) };
   }

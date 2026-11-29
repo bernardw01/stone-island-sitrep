@@ -1643,6 +1643,7 @@ var list = srcs.map(function (it) {
 var ttl = it.url ? '<a href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer">' + esc(it.title) + '</a>' : '<span>' + esc(it.title) + ' (no public link)</span>';
 return '<li><span class="badge">' + esc(it.outlet) + '</span> ' + ttl + ' <span class="srcmeta">' + esc(dtg(it)) + ' &middot; ' + esc(it.rating) + '</span></li>';
 }).join("");
+document.getElementById("mcontent").removeAttribute("data-id");
 document.getElementById("mcontent").innerHTML =
 '<div class="mtop"><span class="tileh">' + tileSvg(t.key) + '<span>' + esc(t.k) + '</span></span><span class="pill lvl-' + t.lvl + '">' + esc(t.pill) + '</span></div>' +
 '<h3 id="mtitle">' + esc(t.v) + '</h3>' +
