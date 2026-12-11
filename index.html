@@ -27,6 +27,7 @@ gtag('config', 'G-DH580G33ST', { transport_type: 'beacon' });
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="stylesheet" href="/pwa.css">
 <script src="/pwa.js" defer></script>
+<script src="/live-river.js" defer></script>
 </head>
 <body>
 <div class="banner">OPEN SOURCE // STONE ISLAND FLOOD MONITORING</div>
@@ -116,6 +117,7 @@ gtag('config', 'G-DH580G33ST', { transport_type: 'beacon' });
 <h2><span class="no">02</span>Key metrics</h2>
 <p class="gauge-name">GAUGE: ST. JOHNS RIVER NEAR SANFORD (NWS SNFF1 / USGS 02234500). THE GAUGE NWS USES FOR LAKE MONROE, ENTERPRISE AND STONE ISLAND IMPACTS.</p>
 <!-- KPI RULE (Bernard, 28 NOV): each of the 5 key metric cards keeps its .d text to 150 characters or fewer. -->
+<!-- LIVE (Bernard, 10 DEC): /live-river.js updates the "Current stage" and "Above flood stage" cards and the chart's "now" point from NOAA NWPS SNFF1 in the browser. Keep those card labels and the chart classes (obs, fc, pt-now, val "now"). Published numbers are the fallback. -->
 <div class="metrics">
 <div class="metric crit"><span class="k">Current stage</span><span class="big">8.71<small>ft</small></span><span class="d">NOAA, 6:30 PM ET 10 DEC; 24-hour high 8.83 ft. Under the 2022 record of 8.96 ft. Major flood starts at 8.0 ft.</span></div>
 <div class="metric"><span class="k">Target crest height</span><span class="big">~9.2<small>ft</small></span><span class="d">NOAA forecast 7:37 PM ET 10 DEC: no new crest (9.2 ft reached 1 Dec). Same as the morning run, leveling off at 8.5 ft.</span></div>
