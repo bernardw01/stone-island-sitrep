@@ -8,7 +8,7 @@ KEY="${TIINYHOST_API_KEY:-}"
 [ -z "$KEY" ] && [ -f .tiiny-key ] && KEY="$(tr -d '[:space:]' < .tiiny-key)"
 [ -z "$KEY" ] && { echo "No API key. Put it in .tiiny-key or set TIINYHOST_API_KEY." >&2; exit 1; }
 ZIP="$(mktemp -t sitrep.XXXXXX).zip"
-zip -qr "$ZIP" index.html analytics.js live-river.js style.css terms.html resources.html stone-island-flood-dashboard.html archive collection-status manifest.webmanifest sw.js pwa.css pwa.js icons
+zip -qr "$ZIP" index.html analytics.js live-river.js style.css terms.html resources.html stone-island-flood-dashboard.html archive manifest.webmanifest sw.js pwa.css pwa.js icons
 curl -fsS -X POST https://ext.tiiny.host/v1/upload \
   -H "x-api-key: $KEY" \
   -F "files=@$ZIP" \
