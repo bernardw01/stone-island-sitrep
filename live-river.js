@@ -28,11 +28,11 @@
   }
   function setBig(el, v) { if (el) el.innerHTML = v.toFixed(2) + '<small>ft</small>'; }
 
-  /* Chart geometry from the published SVG: x = 48 at 13 Nov 00:00 ET, 50.47 px per 3 days; y = 220 at 4 ft, 40 px per ft. */
+  /* Chart geometry from the published SVG: x = 48 at 13 Nov 00:00 ET, 44 px per 3 days; y = 220 at 4 ft, 40 px per ft. */
   function chartX(d) {
     var p = etParts(d);
     var days = (Date.UTC(p.y, p.mo - 1, p.d) - Date.UTC(2026, 10, 13)) / 864e5 + (p.h + p.mi / 60) / 24;
-    return 48 + days * (50.47 / 3);
+    return 48 + days * (44 / 3);
   }
   function chartY(v) { return 220 - (v - 4) * 40; }
   function updateChart(v, d) {
