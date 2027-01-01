@@ -31,7 +31,7 @@ Each run of the scheduled task:
 | A | NOAA National Water Prediction Service: gauges SNFF1 (Sanford), GENF1, DLAF1, ASTF1, COCF1 |
 | B | NWS Melbourne flood warning and forecast discussion |
 | C | WESH 2, WFTV 9, WKMG News 6, FOX 35, Spectrum News 13, Orlando Sentinel, Daytona Beach News-Journal |
-| D | Volusia County, City of Deltona, Seminole County, Florida Division of Emergency Management, FEMA |
+| D | Volusia County (news releases and the Stone Island Wastewater Service Updates page, https://www.volusia.org/services/public-works/water-resources-and-utilities/stone-island-wastewater-service-updates.stml), City of Deltona, Seminole County, Florida Division of Emergency Management, FEMA |
 | E | cfldr.com flood tracker, St. Johns River Water Management District |
 | F | Gmail: HOA updates and anything from the county |
 | G | Facebook groups and pages and Instagram accounts, read through Chrome |
